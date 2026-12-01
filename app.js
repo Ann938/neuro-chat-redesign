@@ -160,21 +160,21 @@ align-items: flex-start;</pre></div>
 function render(){
   $$('.seg').forEach(s => $$('button', s).forEach(b => b.classList.toggle('on', st[s.dataset.key] === b.dataset.v)));
   const stage = $('#stage'); stage.innerHTML = '';
-  const views = st.view === 'compare' ? ['before','after'] : [st.view];
-  views.forEach(v => {
-    const col = document.createElement('div'); col.className = 'col';
-    col.innerHTML = `<span class="col-label ${v==='before'?'b':'a'}">${v==='before'?'До — как сейчас':'После — предложение'}</span>`;
-    const d = document.createElement('div');
-    d.className = `device ${st.device} theme-${st.theme} ${st.pins?'':'nopins'}`;
-    d.innerHTML = v === 'before' ? before() : after();
-    col.appendChild(d); stage.appendChild(col);
-    bind(d, v);
-    if (v === 'after') runGen(d);
-  });
+  st.device = window.innerWidth <= 760 ? 'mv' : 'dv';
+  document.body.className = 'theme-' + st.theme;
+  const v = st.view;
+  const d = document.createElement('div');
+  d.className = `device site ${st.device} theme-${st.theme} nopins`;
+  d.innerHTML = v === 'before' ? before() : after();
+  stage.appendChild(d);
+  bind(d, v);
+  if (v === 'after') runGen(d);
   fit();
   save();
 }
 function fit(){
+  document.documentElement.style.setProperty('--barh', $('.bar').offsetHeight + 'px');
+  return;
   const cols = $$('#stage .col'); if(!cols.length) return;
   const avail = window.innerWidth - 32 - (cols.length-1)*32;
   cols.forEach(c => { const d = $('.device', c); const w = st.device==='dv' ? 1440 : 375; const z = Math.min(1, (avail/cols.length)/w); d.style.zoom = z; if (st.device==='dv') d.style.height = Math.max(700, (window.innerHeight - 150)/z) + 'px'; });
@@ -315,6 +315,7 @@ async function send(d, text){
 
 /* ---------- toolbar ---------- */
 $$('.seg').forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st[s.dataset.key] = b.dataset.v; render(); }));
-window.addEventListener('resize', fit);
+let _bp = window.innerWidth <= 760;
+window.addEventListener('resize', () => { fit(); const bp = window.innerWidth <= 760; if (bp !== _bp) { _bp = bp; render(); } });
 render();
 })();

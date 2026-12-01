@@ -305,3 +305,23 @@ pre{font-family:'JetBrains Mono',monospace;font-size:14px;line-height:22px;paddi
 .mv .before .pl{overflow-x:auto}
 .mv .before table{width:480px}
 .mv .before .bdock{padding:8px}
+/* ---------- site mode ---------- */
+html,body{height:100%}
+body{overflow:hidden}
+#stage{display:block;padding:0}
+.device.site{width:100%;height:calc(100dvh - var(--barh,60px));border-radius:0;box-shadow:none;border:0}
+.dv .col-chat{width:min(800px,calc(100% - 48px))}
+.dv .body{width:auto;flex:1;max-width:720px}
+.dv .dock-in{width:min(800px,calc(100% - 48px))}
+.dv .before .col-chat{width:min(856px,calc(100% - 48px))}
+.dv .before .aiw{width:min(660px,100%)}
+.dv .before .bcomp{width:min(856px,calc(100% - 48px))}
+.dv .magic,.dv .errbox{width:min(560px,100%)}
+.bar{padding:10px 20px}
+@media (max-width:760px){
+  .bar{padding:8px 12px;gap:8px}
+  .bar-title span{display:none}
+  .bar-title b{font-size:16px}
+  .seg button{padding:6px 10px;font-size:13px}
+}
+@media (max-width:1100px){.dv .side{width:240px}}
