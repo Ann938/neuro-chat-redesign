@@ -30,23 +30,6 @@ const I = {
   mail:'<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="14" height="10" rx="2"/><path d="M3.5 6l6.5 5 6.5-5"/></svg>',
   warn:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v4.5M12 16v.01"/></svg>',
 };
-const HERO = `<svg class="hero-svg" viewBox="0 0 32 32" fill="none" xmlns="http://www.w3.org/2000/svg">
-<path d="M29 11.8C29 6.9 25.07 3 20.22 3H12C7.03 3 3 7.03 3 12v8c0 4.97 4.03 9 9 9h8c4.97 0 9-4.03 9-9z" fill="url(#nh0)"/>
-<g class="h-face">
-<path d="M14.43 3.52s-.57-1.02.27-2.12C15.53.31 17.85-.4 20.76.43c2.9.83 4.11 2.03 4.65 3.3.53 1.28.34 2.44-1.8 3.06-2.18.63-7.32-.14-9.18-3.27z" fill="url(#nh1)"/>
-<path d="M5.4 5.64c.83-2.64 7.31-4.94 14.43-3.27 7.12 1.67 11.93 6.53 11.34 9.31-.25 1.15-1.13 2.07-2.44 2.74l-1.12 1.81-.42.63c-.67.96-1.54 2.2-2.2 2.97-.55.67-1.43 1.42-2.48 2.02-.65.37-2.11.88-3 1.05-4.55.97-11.55-.11-11.55-.11-.48-.08-.84-.44-.55-.97l1.54-2.35c-.57-.77-.95-1.65-1.34-2.71-.7-1.91-.98-4.55-1.08-5.53l-.31-2.12c-.84-1.16-1.17-2.36-.82-3.47z" fill="url(#nh2)"/>
-<path d="M17.5 5.51c-4.36-.77-9.86-.38-10.53 1.6-.28.84.18 1.51.73 1.97l.23 1.54c.08.74.36 2.85.74 4.32 1.03 5.12 10.17 7.62 14.51-.77.41-.83.78-1.55.78-1.55 1-.24 1.81-.76 2.01-1.62.4-1.77-2.83-4.22-8.47-5.49z" fill="url(#nh3)"/>
-<g class="h-eyes"><path class="h-eye" d="M20.34 12.2c.32-1.35-.07-2.58-.88-2.75-.8-.18-1.71.77-2.03 2.12-.32 1.34.07 2.57.88 2.75.8.17 1.71-.77 2.03-2.12z" fill="url(#nh4)"/><path class="h-eye h-eye-l" d="M12.61 11.14c.32-1.34-.04-2.57-.81-2.74-.77-.16-1.66.79-1.98 2.14-.32 1.34.05 2.57.82 2.74.77.17 1.65-.79 1.97-2.14z" fill="url(#nh5)"/></g>
-</g>
-<defs>
-<linearGradient id="nh0" x1="24" y1="-2.75" x2="19.3" y2="33.8" gradientUnits="userSpaceOnUse"><stop stop-color="#148FF0"/><stop offset=".52" stop-color="#3864F0"/><stop offset="1" stop-color="#6045DF"/></linearGradient>
-<linearGradient id="nh1" x1="20.49" y1="0" x2="19.24" y2="8.15" gradientUnits="userSpaceOnUse"><stop stop-color="#148FF0"/><stop offset=".52" stop-color="#3864F0"/><stop offset="1" stop-color="#6045DF"/></linearGradient>
-<linearGradient id="nh2" x1="21.23" y1="-1.49" x2="10.64" y2="33.8" gradientUnits="userSpaceOnUse"><stop stop-color="#ADF7FB"/><stop offset=".43" stop-color="#50DFF7"/><stop offset=".85" stop-color="#369BFD"/></linearGradient>
-<linearGradient id="nh3" x1="17" y1="4.83" x2="14.6" y2="22.12" gradientUnits="userSpaceOnUse"><stop stop-color="#148FF0"/><stop offset=".52" stop-color="#3864F0"/><stop offset="1" stop-color="#6045DF"/></linearGradient>
-<linearGradient id="nh4" x1="22.05" y1="7.4" x2="19.8" y2="16.94" gradientUnits="userSpaceOnUse"><stop stop-color="#ADF7FB"/><stop offset=".43" stop-color="#50DFF7"/><stop offset=".85" stop-color="#369BFD"/></linearGradient>
-<linearGradient id="nh5" x1="14.46" y1="6.72" x2="12.46" y2="16.69" gradientUnits="userSpaceOnUse"><stop stop-color="#ADF7FB"/><stop offset=".43" stop-color="#50DFF7"/><stop offset=".85" stop-color="#369BFD"/></linearGradient>
-</defs></svg>`;
-const FILM = `<div class="film"><div class="film-track">${Array.from({length:12},(_,i)=>`<span class="fr" style="--i:${i}"></span>`).join('')}</div></div>`;
 const NOTES = [
   ['Вложения внутри бабла; длинный текст свёрнут с затуханием и кнопкой «Развернуть», без счётчика символов','07 · 11'],
   ['Рассуждения свёрнуты в строку «Думала 14 с · 15 шагов», по клику — таймлайн','10'],
@@ -130,15 +113,12 @@ gap: var(--s-gap-elementsExtra, 12px);</pre></div>
   <div class="me" data-msg><div class="bubble anchor">${pin(8)}<div class="voice"><span class="pb">${I.play}</span><span class="wave">${[10,18,26,14,22,30,16,24,12,20,28,14,18,10,22,16].map(h=>`<i style="height:${h}px"></i>`).join('')}</span><small>0:12</small></div><button class="pill-in" data-voice><span>Показать текст</span></button></div></div>
   <div class="ai" data-msg data-gen><span class="ava think">${I.star}</span><div class="body">
     <span class="live anchor" data-status><span class="d"></span><span class="shimmer">Создаю видео · ≈ 20 с</span></span>
-    <div class="anchor magic-wrap">${pin(9)}<div class="magic"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
-      ${FILM}${[[12,22],[78,18],[88,72]].map(([x,y],i)=>`<span class="sp" style="left:${x}%;top:${y}%;animation-delay:${i*.7}s">${I.star}</span>`).join('')}
-      <div class="hero"><div class="say">Мотор!</div>${HERO}</div>
-      <img class="reveal" src="img/giraffe.jpg" alt=""><span class="play">${I.play}</span>
-      <div class="cap">Жираф на закате, плавный пролёт камеры<small>≈ 20 с</small></div></div></div>
+    <div class="anchor magic-wrap">${pin(9)}<div class="magic"></div></div>
+    <div class="genvar"><small>Вариант заглушки:</small><button data-gv="story">1 · Раскадровка</button><button data-gv="noise">2 · Шум → кадр</button><button data-gv="count">3 · Обратный отсчёт</button></div>
     <div class="gen-actions" hidden>${actionsAI()}</div>
   </div></div>
 </div></div>
-<div class="dock anchor">${pin(10).replace('class="pin"','class="pin" style="left:-36px;top:-34px"')}
+<div class="dock anchor">${pin(10).replace('class="pin"','class="pin" style="left:max(4px, calc(50% - 436px));top:-34px"')}
   <div class="dock-in">
     <button class="newans" data-newans>${I.arrowDown}Новый ответ</button>
     <div class="composer anchor">${pin(11).replace('class="pin"','class="pin" style="left:-36px;top:12px"')}
@@ -256,6 +236,7 @@ function bind(d, v){
         document.startViewTransition ? document.startViewTransition(open) : open(); return; }
       if (t.closest('[data-dl]')) { return; }
       if (t.closest('[data-newans]')) { const sc = $('.scroll', d); sc.scrollTop = sc.scrollHeight; return; }
+      if ((b = t.closest('[data-gv]'))) { st.gv = b.dataset.gv; save(); runGen(d); return; }
       if (t.closest('[data-retrygen]')) { runGen(d); return; }
       if ((b = t.closest('[data-go]'))) { if (d._streaming) { d._stop = true; return; } const ta = $('textarea', d); if (ta.value.trim()) { send(d, ta.value.trim()); ta.value=''; ta.style.height=''; updGo(d); } else { b.classList.toggle('on'); } return; }
     } else {
@@ -289,27 +270,43 @@ function updGo(d){
 /* ---------- generation magic ---------- */
 function runGen(d, fail){
   const wrap = $('[data-gen]', d); if (!wrap) return;
-  (wrap._timers||[]).forEach(clearTimeout); wrap._timers = [];
+  (wrap._timers||[]).forEach(clearTimeout); wrap._timers = []; cancelAnimationFrame(wrap._raf);
   const body = $('.body', wrap), ava = $('.ava', wrap);
   const err = $('.errbox', body); if (err) err.remove();
-  let m = $('.magic', body), status = $('[data-status]', body), acts = $('.gen-actions', body);
-  m.style.display=''; m.className = 'magic';
-  const say = $('.say', m); const setSay = t => { if (!say) return; say.classList.remove('pop'); void say.offsetWidth; say.textContent = t; say.classList.add('pop'); };
-  setSay('Мотор!'); acts.hidden = true; ava.className = 'ava think';
-  status.innerHTML = '<span class="d"></span><span class="shimmer">Создаю видео · ≈ 20 с</span>';
+  const m = $('.magic', body), status = $('[data-status]', body), acts = $('.gen-actions', body);
+  const gv = st.gv || 'story';
+  $$('[data-gv]', body).forEach(x => x.classList.toggle('on', x.dataset.gv === gv));
+  m.style.display = ''; m.className = 'magic v-' + gv; m.style.removeProperty('--p');
+  acts.hidden = true; ava.className = 'ava think';
+  const setStatus = t => { status.innerHTML = `<span class="d"></span><span class="shimmer">${t}</span>`; };
   const T = (ms, f) => wrap._timers.push(setTimeout(f, ms));
+  const DUR = 6400;
+  if (gv === 'story') {
+    m.innerHTML = `<div class="sb">${[0,1,2,3,4,5].map(i => `<i style="--i:${i};background-position:${(i%3)*50}% ${Math.floor(i/3)*100}%"><b>${String(i+1).padStart(2,'0')}</b></i>`).join('')}</div><div class="cap">Жираф на закате, плавный пролёт камеры<small>Раскадровка · 6 сцен</small></div><span class="play">${I.play}</span>`;
+    for (let i = 0; i < 6; i++) T(300 + i*420, () => setStatus(`Рисую раскадровку · кадр ${i+1} из 6`));
+    T(3000, () => { m.classList.add('color'); setStatus('Оживляю кадры…'); });
+    T(4300, () => { m.classList.add('merge'); setStatus('Склеиваю в видео…'); });
+  }
+  if (gv === 'noise') {
+    m.innerHTML = `<img class="nimg" src="img/giraffe.jpg" alt=""><canvas class="grain" width="192" height="108"></canvas><div class="lb t"><span class="rec"><i></i>REC</span><span class="tc">00:00:00</span></div><div class="lb b"><div class="tl"><div class="tlf"></div>${Array.from({length:9},(_,i)=>`<span class="kf" style="left:${(i+1)*10}%"></span>`).join('')}</div></div><span class="play">${I.play}</span>`;
+    const cv = $('canvas', m), cx = cv.getContext('2d'), img = cx.createImageData(cv.width, cv.height); const t0 = performance.now();
+    const loop = (now) => { const p = Math.min(1, (now - t0) / DUR); m.style.setProperty('--p', p.toFixed(3));
+      for (let i = 0; i < img.data.length; i += 4) { const v = Math.random()*255; img.data[i] = v*.85; img.data[i+1] = v*.9; img.data[i+2] = v; img.data[i+3] = 255; }
+      cx.putImageData(img, 0, 0); const tc = $('.tc', m); if (tc) { const f = Math.floor(p*8*24); tc.textContent = `00:00:${String(Math.floor(f/24)).padStart(2,'0')}:${String(f%24).padStart(2,'0')}`; }
+      if (p < 1) wrap._raf = requestAnimationFrame(loop); };
+    wrap._raf = requestAnimationFrame(loop);
+    setStatus('Генерирую кадры из шума…'); T(2400, () => setStatus('Проявляю движение…')); T(4400, () => setStatus('Довожу детали…'));
+  }
+  if (gv === 'count') {
+    m.innerHTML = `<img class="cimg" src="img/giraffe.jpg" alt=""><div class="leader"><span class="ring r1"></span><span class="ring r2"></span><span class="wedge"></span><span class="cross h"></span><span class="cross v"></span><b class="num">5</b></div><div class="scratch"></div><div class="cap">Жираф на закате, плавный пролёт камеры<small>≈ 6 с</small></div><span class="play">${I.play}</span>`;
+    [5,4,3,2,1].forEach((n, i) => T(i*1150, () => { const el = $('.num', m); if (!el) return; el.textContent = n; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); setStatus(`Создаю видео · ≈ ${n} с`); const c = $('.cap small', m); if (c) c.textContent = `≈ ${n} с`; }));
+  }
   if (fail) {
-    T(2200, () => { m.style.display='none'; ava.className='ava'; status.innerHTML = '<span style="color:var(--error)">Не получилось создать видео</span>';
-      body.insertAdjacentHTML('beforeend', `<div class="errbox"><span class="ic">${I.warn}</span><b>Не получилось создать видео</b><p>Сервис сейчас перегружен. Обычно помогает повторить через минуту.</p><span class="tok">Токены не списаны</span><button class="btnp" data-retrygen>${I.retry.replace('viewBox','width="18" height="18" viewBox')}Попробовать снова</button></div>`); });
+    T(2200, () => { m.style.display = 'none'; ava.className = 'ava'; status.innerHTML = '<span style="color:var(--error)">Не получилось создать видео</span>';
+      body.insertAdjacentHTML('beforeend', `<div class="errbox"><span class="ic">${I.warn}</span><b>Не получилось создать видео</b><p>Сервис сейчас перегружен. Обычно помогает повторить через минуту.</p><span class="tok">Токены не списаны</span><button class="btnp" data-retrygen>${I.retry.replace('viewBox','width="18" height="18" viewBox')}Попробовать снова</button></div>`); wrap._timers.forEach(clearTimeout); cancelAnimationFrame(wrap._raf); });
     return;
   }
-  let s = 20; const tick = () => { s -= 2; if (s > 4) { const sh = $('.shimmer', status); if (sh) sh.textContent = `Создаю видео · ≈ ${s} с`; $('.cap small', m).textContent = `≈ ${s} с`; T(700, tick); } };
-  T(700, tick);
-  T(1300, () => setSay('Снимаю сцену 1…'));
-  T(2500, () => setSay('Снимаю сцену 2…'));
-  T(3600, () => { setSay('Монтирую…'); m.classList.add('phase2'); status.innerHTML = '<span class="d"></span><span class="shimmer">Проявляю детали…</span>'; $('.cap', m).firstChild.textContent = 'Проявляю детали…'; });
-  T(5300, () => { setSay('Готово!'); m.classList.add('wink'); });
-  T(5600, () => { m.classList.remove('phase2'); m.classList.add('done'); ava.className='ava'; status.innerHTML = '<span style="color:var(--accent)">Видео готово · 0:08</span>'; acts.hidden = false; if (d.classList.contains('ideas')) burst(m); });
+  T(DUR, () => { m.classList.add('done'); ava.className = 'ava'; status.innerHTML = '<span style="color:var(--accent)">Видео готово · 0:08</span>'; acts.hidden = false; if (d.classList.contains('ideas')) burst(m); });
 }
 
 /* ---------- streaming answer ---------- */
