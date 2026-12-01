@@ -359,9 +359,11 @@ body{overflow:hidden}
 .v-glow .mdot{position:absolute;border-radius:50%;background:linear-gradient(135deg,#148FF0,#6045DF);z-index:2;animation:float 6s ease-in-out infinite;transition:opacity .9s}
 .v-glow .d1{width:12px;height:12px;left:31%;top:52%}
 .v-glow .d2{width:8px;height:8px;left:66%;top:30%;animation-delay:-2s}
-.v-glow .reveal{opacity:0;filter:none;transform:none;transition:opacity 1.2s ease;z-index:3}
+.v-glow .reveal{opacity:0;filter:none;transform:none;transition:opacity 3s cubic-bezier(.4,0,.2,1);z-index:3}
 .v-glow.done .reveal{opacity:1}
 .v-glow.done .sp,.v-glow.done .mdot,.v-glow.done .mglow{opacity:0}
 .pline{position:absolute;left:0;right:0;bottom:0;height:3px;background:rgba(255,255,255,.12);z-index:4;transition:opacity .4s}
 .pline i{display:block;height:100%;width:calc(var(--p,0) * 100%);background:linear-gradient(90deg,#50DFF7,#8C99FF,#B26BFF);box-shadow:0 0 10px #50DFF7}
 .magic.done .pline{opacity:0}
+.v-glow .sp,.v-glow .mdot,.v-glow .mglow{transition:opacity 2.4s ease}
+.v-glow .play{transition:opacity .6s 2.4s}
