@@ -1,0 +1,324 @@
+(() => {
+const I = {
+  copy:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="7" y="7" width="10" height="10" rx="2.5"/><path d="M13 7V5.5A2.5 2.5 0 0 0 10.5 3h-5A2.5 2.5 0 0 0 3 5.5v5A2.5 2.5 0 0 0 5.5 13H7"/></svg>',
+  check:'<svg class="ck" viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 10.5l4 4 8-9"/></svg>',
+  share:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M11 4l6 5.5-6 5.5v-3.2C6.5 11.8 4.5 13.5 3 16c.5-4.5 3-8 8-8.6z"/></svg>',
+  download:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 3v10m0 0l-4-4m4 4l4-4M4 16h12"/></svg>',
+  full:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 8V3h5M17 8V3h-5M3 12v5h5M17 12v5h-5"/></svg>',
+  retry:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 10a6 6 0 1 1-1.8-4.3M16 4v3.5h-3.5"/></svg>',
+  more:'<svg viewBox="0 0 20 20" fill="currentColor"><circle cx="4.5" cy="10" r="1.6"/><circle cx="10" cy="10" r="1.6"/><circle cx="15.5" cy="10" r="1.6"/></svg>',
+  like:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6.5 9l3-6a2 2 0 0 1 2 2v3h4.2a1.5 1.5 0 0 1 1.5 1.8l-1.1 5.5a1.5 1.5 0 0 1-1.5 1.2H6.5M6.5 9v7.5M6.5 9H4a1 1 0 0 0-1 1v5.5a1 1 0 0 0 1 1h2.5"/></svg>',
+  pen:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M13.5 3.5l3 3L7 16H4v-3z"/></svg>',
+  plus:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>',
+  mic:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg>',
+  send:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5m0 0l-6 6m6-6l6 6"/></svg>',
+  stop:'<svg viewBox="0 0 24 24" fill="currentColor"><rect x="7" y="7" width="10" height="10" rx="2"/></svg>',
+  filter:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M6 4v16M12 4v16M18 4v16"/><circle cx="6" cy="14" r="2" fill="var(--card)"/><circle cx="12" cy="8" r="2" fill="var(--card)"/><circle cx="18" cy="15" r="2" fill="var(--card)"/></svg>',
+  down:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8l5 5 5-5"/></svg>',
+  arrowDown:'<svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M10 4v12m0 0l-5-5m5 5l5-5"/></svg>',
+  close:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 5l10 10M15 5L5 15"/></svg>',
+  menu:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>',
+  play:'<svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor"><path d="M8 5.5v13l11-6.5z"/></svg>',
+  doc:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><path d="M5 2.5h6.5L16 7v10.5H5z"/><path d="M11 2.5V7h5"/></svg>',
+  link:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><path d="M8.5 11.5a3 3 0 0 0 4.2 0l2.6-2.6a3 3 0 0 0-4.2-4.2l-.8.8M11.5 8.5a3 3 0 0 0-4.2 0L4.7 11.1a3 3 0 0 0 4.2 4.2l.8-.8"/></svg>',
+  md:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="15" height="10" rx="2"/><path d="M5.5 12.5v-5l2 2.5 2-2.5v5M13 7.5v5m0 0l-1.8-1.8M13 12.5l1.8-1.8"/></svg>',
+  post:'<svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"><rect x="3" y="3" width="14" height="14" rx="3"/><path d="M6.5 7h7M6.5 10h7M6.5 13h4" stroke-linecap="round"/></svg>',
+  star:'<svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 0c.8 6.4 5.6 11.2 12 12-6.4.8-11.2 5.6-12 12-.8-6.4-5.6-11.2-12-12C6.4 11.2 11.2 6.4 12 0z"/></svg>',
+  chat:'<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="14" height="10" rx="3"/><path d="M7 14l-2 3"/></svg>',
+  img:'<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="3" width="14" height="14" rx="3"/><circle cx="8" cy="8" r="1.5"/><path d="M3 14l4-4 6 6"/></svg>',
+  vid:'<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="4" width="14" height="12" rx="3"/><path d="M8.5 8v4l3.5-2z" fill="currentColor"/></svg>',
+  mail:'<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="14" height="10" rx="2"/><path d="M3.5 6l6.5 5 6.5-5"/></svg>',
+  warn:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v4.5M12 16v.01"/></svg>',
+};
+const NOTES = [
+  ['Вложения внутри бабла; длинный текст свёрнут с затуханием и кнопкой «Развернуть», без счётчика символов','07 · 11'],
+  ['Рассуждения свёрнуты в строку «Думала 14 с · 15 шагов», по клику — таймлайн','10'],
+  ['Ответ без бабла, как статья. Текст 16/24 вместо 14/20','01 · 04'],
+  ['Таблица — блок внутри ответа: своя поверхность, копировать / скачать / на весь экран','04'],
+  ['Сноска на источник прямо у утверждения, превью по ховеру','06'],
+  ['Источники свёрнуты в плашку со стопкой favicon, по клику — панель (ДВ) или шторка (МВ)','06'],
+  ['Одна панель действий на весь ответ: 36 px ДВ / 44 px МВ, галочка при копировании, оценка ответа, «Ещё» = экспорт','02 · 03 · 08'],
+  ['Голосовое: длительность и «Показать текст»','нашла сама'],
+  ['Генерация: цветные пятна → размытое превью → проявление. Живой статус со временем','12'],
+  ['«Новый ответ ↓» над композером, если ответ пришёл ниже экрана','нашла сама'],
+  ['Композер — белая карточка с тенью; во время генерации по контуру бежит градиент, кнопка «Стоп»; микрофон ↔ отправить по наличию текста','05'],
+  ['Дисклеймер 13 px, бейдж модели кликабельный','нашла сама'],
+];
+const LONG = 'Текст написан очень длинный, например всё длиннее и длиннее, о нет, он стал длиннее чем одна строка. А теперь добавили фото, видео и файл. А теперь погнали разная вёрстка: заголовок, жирный, зачёркнутый, подчёркнутый. В коде предлагаю сохранить только отступы и писать обычным шрифтом, а ссылки на макеты оставить внизу сообщения — так их проще найти и скопировать.';
+const SRC = [['#2BB673','pikabu.ru','Почему рвутся блины: 5 ошибок, которые делают все','@baker_mom · рейтинг +1 240 · 86 комментариев'],['#FF6B00','eda.ru','Блины на молоке — классический рецепт','Мука, молоко, яйца, сахар — пошаговый рецепт с фото'],['#5060D9','povar.ru','Сколько должно стоять тесто для блинов','15–20 минут достаточно, чтобы клейковина набухла']];
+const st = {view:'compare', device:'dv', theme:'light', pins:true};
+try { Object.assign(st, JSON.parse(localStorage.getItem('ncr')||'{}')); } catch(e){}
+const save = () => { try{ localStorage.setItem('ncr', JSON.stringify(st)); }catch(e){} };
+const $ = (s, r=document) => r.querySelector(s);
+const $$ = (s, r=document) => [...r.querySelectorAll(s)];
+const pin = n => `<span class="pin" data-pin="${n}">${n}<span class="pt">${NOTES[n-1][0]}<br><i style="opacity:.6">пункт ${NOTES[n-1][1]}</i></span></span>`;
+const ib = (k, attr='', tip='') => `<button class="ib" ${attr} aria-label="${tip}">${I[k]}${tip?`<span class="tip">${tip}</span>`:''}</button>`;
+
+const side = () => `<aside class="side">
+  <div class="logo"><span class="ava">${I.star}</span><span><small>пикабу</small>НЕЙРО</span></div>
+  <a>${I.plus.replace('viewBox','width="20" height="20" viewBox')} Новый чат</a><a>${I.chat} Ассистенты</a><a>${I.img} Изображения</a><a>${I.vid} Видео</a><a>${I.mail} Поддержка</a>
+  <div class="cap">Недавние</div>
+  <div class="recent">И тд, я вот не понимаю что это значит</div><div class="recent">Расскажи про пост пикабу от 2021 года</div><div class="recent on">Как дела?</div>
+  <div class="promo"><b>Генерируй больше</b><small style="font-size:12px;color:var(--muted)">Осталось 100 токенов</small><div class="line"></div><button>Подключить ПРО</button></div>
+</aside>`;
+const topbar = () => `<div class="topbar">${ib('menu','','Меню')}<div class="t"><span class="ava">${I.star}</span>Пикабу Нейро</div>${ib('plus','','Новый чат')}</div>`;
+
+const actionsAI = () => `<div class="actions anchor">${ib('retry','data-retry','Повторить')}${ib('copy','data-copy','Копировать')}${ib('share','data-share','Поделиться')}${ib('like','data-like','Хороший ответ')}<span style="display:inline-flex;transform:rotate(180deg)">${ib('like','data-like','Плохой ответ')}</span>${ib('more','data-more','Ещё')}</div>`;
+
+const after = () => `<div class="app after">${side()}<div class="main">${topbar()}
+<div class="scroll"><div class="col-chat">
+  <div class="me" data-msg>
+    <div class="bubble anchor">${pin(1)}
+      <div class="grid"><img src="img/sea.jpg" alt=""><img src="img/forest.jpg" alt=""></div>
+      <div class="fchip"><span class="k">PDF</span><span><b>FileName.pdf</b><small>PDF · 2,4 МБ</small></span></div>
+      <div class="tx clamp" data-text>${LONG}</div>
+      <button class="pill-in" data-expand><span>Развернуть</span>${I.down}</button>
+    </div>
+    <div class="actions">${ib('copy','data-copy','Копировать')}${ib('pen','','Редактировать')}</div>
+  </div>
+  <div class="ai" data-msg>
+    <span class="ava">${I.star}</span>
+    <div class="body">
+      <button class="think-t anchor" data-think>${pin(2)}<span>Думала 14 с · 15 шагов</span>${I.down}</button>
+      <div class="timeline"><div><b>Поиск в интернете</b>Нашла 12 рецептов на pikabu.ru и eda.ru</div><div><b>Мышление</b>Сравниваю время готовки и сложность</div><div><b>Поиск по Пикабу</b>Смотрю посты с рейтингом выше 500</div><div><b>Мышление</b>Отбираю три самых быстрых</div><div><b>Составляю таблицу</b></div><div class="more">Показать ещё 10</div></div>
+      <p class="anchor" data-text>${pin(3)}Вот три десерта на выходные — все готовятся меньше чем за полтора часа. Если нужно быстрее, берите блины: их можно сделать за 30 минут.</p>
+      <h3>Что приготовить</h3>
+      <div class="block anchor" data-table>${pin(4)}
+        <div class="block-h"><span>Таблица</span>${ib('copy','data-copy-block','Копировать таблицу')}${ib('download','data-dl','Скачать .xlsx')}${ib('full','data-full','На весь экран')}</div>
+        <div class="tscroll"><table><tr><th>Десерт</th><th>Время</th><th>Ингредиенты</th><th>Сложность</th></tr><tr><td>Классические блины</td><td>30 мин</td><td>Мука, яйца, молоко, сахар</td><td>легко</td></tr><tr><td>Шоколадный кекс</td><td>45 мин</td><td>Яблоки, корица, слоёное тесто</td><td>сложно</td></tr><tr><td>Яблочный пирог</td><td>1 ч 15 мин</td><td>Яблоки, корица, слоёное тесто</td><td>сложно</td></tr></table><div class="tshadow"></div></div>
+      </div>
+      <p data-text>Главное — дать тесту для блинов постоять 15–20 минут: клейковина набухнет, и блины не будут рваться. <span class="cite anchor" data-src="0">${pin(5)}<i style="background:#2BB673"></i>pikabu.ru<span class="pv"><small>pikabu.ru · @baker_mom · рейтинг +1 240</small><b>Почему рвутся блины: 5 ошибок, которые делают все</b>Главная причина — тесто не постояло. Клейковине нужно 15–20 минут…</span></span></p>
+      <div class="block"><div class="block-h"><span>css</span>${ib('copy','data-copy-block','Копировать код')}</div><pre>display: flex;
+padding: var(--table-vertical, 12px);
+align-items: flex-start;
+gap: var(--s-gap-elementsExtra, 12px);</pre></div>
+      <div class="media"><img src="img/giraffe.jpg" alt="Жирафы в саванне"><span class="play">${I.play}</span></div>
+      <button class="srcpill anchor" data-src="-1">${pin(6)}<span class="stk"><i style="background:#2BB673"></i><i style="background:#FF6B00"></i><i style="background:#5060D9"></i></span>3 источника</button>
+      <div class="anchor">${pin(7)}${actionsAI()}</div>
+    </div>
+  </div>
+  <div class="me" data-msg>
+    <div class="bubble"><div class="fchip"><span class="k">PDF</span><span><b>Рецепты_бабушки.pdf</b><small>PDF · 2,4 МБ</small></span></div><div class="tx" data-text>Нарисуй постер в стиле fashion по мотивам этого файла</div></div>
+    <div class="actions">${ib('copy','data-copy','Копировать')}${ib('pen','','Редактировать')}</div>
+  </div>
+  <div class="ai" data-msg><span class="ava">${I.star}</span><div class="body">
+    <p data-text>Готово — постер в чёрно-белой графике, формат 3:4.</p>
+    <div class="poster"><img src="img/fashion.jpg" alt="Постер Fashion Icon"></div>
+    ${actionsAI()}
+  </div></div>
+  <div class="me" data-msg><div class="bubble anchor">${pin(8)}<div class="voice"><span class="pb">${I.play}</span><span class="wave">${[10,18,26,14,22,30,16,24,12,20,28,14,18,10,22,16].map(h=>`<i style="height:${h}px"></i>`).join('')}</span><small>0:12</small></div><button class="pill-in" data-voice><span>Показать текст</span></button></div></div>
+  <div class="ai" data-msg data-gen><span class="ava think">${I.star}</span><div class="body">
+    <span class="live anchor" data-status><span class="d"></span><span class="shimmer">Создаю видео · ≈ 20 с</span></span>
+    <div class="magic anchor">${pin(9)}<span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+      ${[[12,22],[78,18],[60,62],[28,70],[88,72]].map(([x,y],i)=>`<span class="sp" style="left:${x}%;top:${y}%;animation-delay:${i*.5}s">${I.star}</span>`).join('')}
+      <img class="reveal" src="img/giraffe.jpg" alt=""><span class="play">${I.play}</span>
+      <div class="cap">Жираф на закате, плавный пролёт камеры<small>≈ 20 с</small></div></div>
+    <div class="gen-actions" hidden>${actionsAI()}</div>
+  </div></div>
+</div></div>
+<div class="dock anchor">${pin(10).replace('class="pin"','class="pin" style="left:calc(50% - 130px);top:-48px"')}
+  <div class="dock-in">
+    <button class="newans" data-newans>${I.arrowDown}Новый ответ</button>
+    <div class="composer anchor">${pin(11).replace('class="pin"','class="pin" style="left:-36px;top:12px"')}
+      ${ib('plus','','Прикрепить')}<textarea rows="1" placeholder="${st.device==='mv'?'Спросить Нейро…':'Спросить Пикабу Нейро…'}"></textarea>${ib('filter','','Параметры')}<button class="ib go" data-go aria-label="Голосовой ввод">${I.mic}</button>
+    </div>
+    <div class="disc anchor">${pin(12).replace('class="pin"','class="pin" style="left:-34px;top:-4px"')}ИИ может ошибаться. Проверяйте важную информацию<span class="mb">Gemini 2.5</span></div>
+  </div>
+</div></div></div>`;
+
+const bsmall = (copyAttr) => `<div class="small"><button data-noop>${I.pen}</button><button ${copyAttr}>${I.copy}</button><button data-noop>${I.share}</button></div>`;
+const before = () => `<div class="app before">${side()}<div class="main">${topbar()}
+<div class="scroll"><div class="col-chat">
+  <div class="me"><div class="files"><img src="img/sea.jpg" alt=""><img src="img/forest.jpg" alt=""></div><span class="file">${I.doc.replace('viewBox','width="16" height="16" viewBox')} FileName.pdf</span>
+    <div class="bub"><div class="bclamp">${LONG}<h2>А теперь погнали разная вёрстка (Это заголовок):</h2><h4>А теперь погнали разная вёрстка</h4><p><b>Жирный</b>, <s>Зачёркнутый</s>, <u>Подчёркнутый</u></p></div></div>
+    <button class="chipbtn" data-bexpand>Показать ещё · 2 340 символов</button>
+    ${bsmall('data-bcopy-me')}
+  </div>
+  <div class="aiw">
+    <div class="acts"><b style="color:var(--accent)">15 действий ⌄</b><div><b>Мышление</b><small>Посмотрел на многих сайтах и использовал библиотеки для генерации фото</small></div><div><b>Поиск в интернете</b></div><div><b>Мышление</b><small>Посмотрел на многих сайтах и использовал библиотеки для генерации фото</small></div><div><b>Поиск по Пикабу</b><small>Смотрю посты с рейтингом выше 500</small></div><div><b>Мышление</b><small>Отбираю три самых быстрых</small></div></div>
+    <div class="pl">Вот три десерта на выходные — все готовятся меньше чем за полтора часа. Если нужно быстрее, берите блины: их можно сделать за 30 минут.</div>
+    <div class="pl"><div class="bh">${I.copy}${I.download}${I.full}</div><table style="font-size:13px"><tr><th>Десерт</th><th>Время</th><th>Ингредиенты</th><th>Сложность</th></tr><tr><td>Классические блины</td><td>30 мин</td><td>Мука, яйца, молоко, сахар</td><td>легко</td></tr><tr><td>Шоколадный кекс</td><td>45 мин</td><td>Яблоки, корица, слоёное тесто</td><td>сложно</td></tr><tr><td>Яблочный пирог</td><td>1 ч 15 мин</td><td>Яблоки, корица, слоёное тесто</td><td>сложно</td></tr></table></div>
+    <div class="pl"><div class="bh">${I.copy}${I.download}${I.full}</div><pre style="background:none;padding:0;font-size:13px">display: flex;
+padding: var(--table-vertical, 12px);
+align-items: flex-start;</pre></div>
+    <div class="pl">Главное — дать тесту для блинов постоять 15–20 минут: клейковина набухнет, и блины не будут рваться.</div>
+    <img src="img/giraffe.jpg" alt="" style="border-radius:12px;aspect-ratio:16/9;object-fit:cover">
+    <div class="srcs"><b style="color:var(--accent);font-size:13px;font-weight:500">Источники ⌃</b>${['https://www.figma.com/design/Aq09uUHNBS6spfgLkDvBPz/%F0%9F%A4%96--AI--Product-Map?node-id=732','https://www.figma.com/design/Aq09uUHNBS6spfgLkDvBPz/%F0%9F%A4%96--AI--Product-Map?node-id=733','https://www.figma.com/design/Aq09uUHNBS6spfgLkDvBPz/%F0%9F%A4%96--AI--Product-Map?node-id=734'].map(u=>`<div><i></i>${u}</div>`).join('')}</div>
+    ${bsmall('data-bcopy-ai').replace(I.pen,I.download).replace('data-noop>','data-bdl>')}
+  </div>
+  <div class="me"><span class="file">${I.doc.replace('viewBox','width="16" height="16" viewBox')} Рецепты_бабушки.pdf</span><div class="bub">Нарисуй постер в стиле fashion по мотивам этого файла</div></div>
+  <div class="aiw"><img src="img/fashion.jpg" alt="" style="width:390px;max-width:100%;border-radius:12px"><div class="small"><button data-bdl>${I.download}</button></div></div>
+  <div class="me"><div class="bub" style="display:flex;gap:8px;align-items:center"><span style="width:32px;height:32px;border-radius:50%;background:#fff;color:#5060D9;display:grid;place-items:center">${I.play}</span><span class="wave">${[10,18,26,14,22,30,16,24,12,20].map(h=>`<i style="height:${h}px;opacity:.55"></i>`).join('')}</span></div></div>
+  <div class="aiw" style="flex-direction:row;align-items:flex-end;gap:8px"><div class="ph"></div><span style="width:16px;height:16px;border-radius:50%;background:#E5594C;color:#fff;font-size:11px;display:grid;place-items:center">✕</span></div>
+</div></div>
+<div class="bdock"><div class="bcomp">${I.plus.replace('viewBox','width="24" height="24" style="color:var(--accent)" viewBox')}<input placeholder="Спросить Пикабу Нейро..." data-binput>${I.filter.replace('viewBox','width="24" height="24" style="color:var(--accent)" viewBox')}<span style="width:40px;height:40px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center">${I.mic.replace('viewBox','width="22" height="22" viewBox')}</span></div><div class="bdisc">ИИ может ошибаться. Проверяйте важную информацию</div></div>
+</div></div>`;
+
+/* ---------- render ---------- */
+function render(){
+  $$('.seg').forEach(s => $$('button', s).forEach(b => b.classList.toggle('on', st[s.dataset.key] === b.dataset.v)));
+  $('#pinsToggle').checked = st.pins;
+  const stage = $('#stage'); stage.innerHTML = '';
+  const views = st.view === 'compare' ? ['before','after'] : [st.view];
+  views.forEach(v => {
+    const col = document.createElement('div'); col.className = 'col';
+    col.innerHTML = `<span class="col-label ${v==='before'?'b':'a'}">${v==='before'?'До — как сейчас':'После — предложение'}</span>`;
+    const d = document.createElement('div');
+    d.className = `device ${st.device} theme-${st.theme} ${st.pins?'':'nopins'}`;
+    d.innerHTML = v === 'before' ? before() : after();
+    col.appendChild(d); stage.appendChild(col);
+    bind(d, v);
+    if (v === 'after') runGen(d);
+  });
+  fit();
+  renderNotes();
+  save();
+}
+function fit(){
+  const cols = $$('#stage .col'); if(!cols.length) return;
+  const avail = window.innerWidth - 32 - (cols.length-1)*32;
+  cols.forEach(c => { const d = $('.device', c); const w = st.device==='dv' ? 1440 : 375; const z = Math.min(1, (avail/cols.length)/w); d.style.zoom = z; if (st.device==='dv') d.style.height = Math.max(700, (window.innerHeight - 150)/z) + 'px'; });
+}
+function renderNotes(){
+  const n = $('#notes');
+  if (st.view === 'before') { n.innerHTML = ''; return; }
+  n.innerHTML = `<h2>Что изменилось</h2>` + NOTES.map((x,i)=>`<div class="note"><span class="pin">${i+1}</span><div>${x[0]}<small>${x[1]==='нашла сама'?'нашла сама':'пункт '+x[1]}</small></div></div>`).join('');
+}
+
+/* ---------- interactions ---------- */
+function bind(d, v){
+  const isMV = st.device === 'mv';
+  const closeOv = () => $$('.menu,.scrim,.sheet,.panel,.full,.bmenu', d).forEach(e => e.remove());
+  const scrim = () => { const s = document.createElement('div'); s.className='scrim'; s.onclick = closeOv; d.appendChild(s); };
+  const sheet = (html) => { closeOv(); scrim(); const s = document.createElement('div'); s.className='sheet'; s.innerHTML = `<div class="hd"></div>${html}`; d.appendChild(s); s.onclick = e => { if (e.target.closest('button')) closeOv(); }; };
+  const flashCopy = (btn) => {
+    const orig = btn.innerHTML; btn.classList.add('done','pop');
+    btn.innerHTML = I.check + (isMV ? '' : '<span class="tip">Скопировано</span>');
+    if (isMV && navigator.vibrate) navigator.vibrate(10);
+    clearTimeout(btn._t); btn._t = setTimeout(() => { btn.innerHTML = orig; btn.classList.remove('done','pop'); }, 2000);
+  };
+  const copyText = (t) => { try { navigator.clipboard && navigator.clipboard.writeText(t); } catch(e){} };
+  const exportItems = (mv) => mv
+    ? `<h4>Ответ Нейро</h4><button>${I.copy}Копировать текст</button><button>${I.md}Копировать Markdown</button><hr><button>${I.doc}Скачать PDF</button><button>${I.doc}Скачать Word</button><button>${I.post}Сделать пост на Пикабу</button><hr><button>${I.link}Поделиться ссылкой</button>`
+    : `<div class="g">Копировать</div><button>${I.copy}Как текст</button><button>${I.md}Как Markdown</button><hr><div class="g">Скачать</div><button>${I.doc}PDF</button><button>${I.doc}Word (.docx)</button><button>${I.md}Markdown (.md)</button><hr><button>${I.post}Сделать пост на Пикабу</button><button>${I.link}Поделиться ссылкой</button>`;
+  const srcHTML = (focus) => SRC.map((s,i)=>`<div class="src-i" style="${i===focus?'background:var(--hover)':''}"><span class="n">${i+1}</span><div><small><i style="width:14px;height:14px;border-radius:50%;background:${s[0]}"></i>${s[1]}</small><b>${s[2]}</b><p>${s[3]}</p></div></div>`).join('');
+
+  d.addEventListener('click', e => {
+    const t = e.target;
+    const p = t.closest('.pin'); if (p) { p.classList.toggle('open'); e.stopPropagation(); return; }
+    if (v === 'after') {
+      let b;
+      if ((b = t.closest('[data-copy]'))) { const m = b.closest('[data-msg]'); copyText($$('[data-text]', m).map(x=>x.textContent).join('\n\n')); flashCopy(b); return; }
+      if ((b = t.closest('[data-copy-block]'))) { copyText(b.closest('.block').innerText); flashCopy(b); return; }
+      if ((b = t.closest('[data-share]'))) { const o=b.innerHTML; b.innerHTML = I.check + (isMV?'':'<span class="tip">Ссылка скопирована</span>'); b.classList.add('done','pop'); setTimeout(()=>{b.innerHTML=o;b.classList.remove('done','pop')},2000); return; }
+      if ((b = t.closest('[data-like]'))) { const bar = b.closest('.actions'); const was = b.classList.contains('on'); $$('[data-like]', bar).forEach(x=>x.classList.remove('on')); if(!was) b.classList.add('on','pop'); return; }
+      if ((b = t.closest('[data-expand]'))) { const c = $('.clamp', b.parentElement); c.classList.toggle('open'); $('span', b).textContent = c.classList.contains('open') ? 'Свернуть' : 'Развернуть'; return; }
+      if ((b = t.closest('[data-voice]'))) { if (!b.dataset.shown){ b.insertAdjacentHTML('beforebegin','<div class="tx" style="animation:fadein .3s">Нарисуй жирафа на закате, чтобы камера плавно пролетала мимо</div>'); b.dataset.shown=1; $('span',b).textContent='Скрыть текст'; } else { b.previousElementSibling.remove(); delete b.dataset.shown; $('span',b).textContent='Показать текст'; } return; }
+      if ((b = t.closest('[data-think]'))) { b.classList.toggle('open'); b.nextElementSibling.classList.toggle('open'); return; }
+      if (t.closest('.timeline .more')) { const tl = t.closest('.timeline'); t.closest('.more').remove(); tl.insertAdjacentHTML('beforeend', '<div><b>Проверяю факты</b>Сверяю время готовки по трём источникам</div><div><b>Форматирую ответ</b></div>'); return; }
+      if ((b = t.closest('[data-more]'))) {
+        if (isMV) { sheet(exportItems(true)); return; }
+        closeOv(); const m = document.createElement('div'); m.className='menu'; m.innerHTML = exportItems(false);
+        const r = b.getBoundingClientRect(), dr = d.getBoundingClientRect(), z = parseFloat(d.style.zoom)||1;
+        d.appendChild(m); let top = (r.bottom - dr.top)/z + 6; const h = m.offsetHeight; if (top + h > d.clientHeight - 8) top = (r.top - dr.top)/z - h - 6;
+        m.style.left = Math.min((r.left - dr.left)/z, d.clientWidth - 310) + 'px'; m.style.top = top + 'px';
+        m.onclick = ev => { if (ev.target.closest('button')) closeOv(); };
+        setTimeout(()=>document.addEventListener('click', function h(ev){ if(!m.contains(ev.target)){ m.remove(); document.removeEventListener('click',h);} }),0);
+        return; }
+      if ((b = t.closest('[data-src]'))) {
+        const f = +b.dataset.src;
+        if (isMV) { sheet(`<h4>Источники · 3</h4>${srcHTML(f)}`); return; }
+        closeOv(); const pnl = document.createElement('div'); pnl.className='panel'; pnl.innerHTML = `<div style="display:flex;align-items:center"><b style="flex:1;font-size:17px">Источники · 3</b>${ib('close','data-closep','Закрыть')}</div>${srcHTML(f)}`; d.appendChild(pnl); return; }
+      if (t.closest('[data-closep]')) { closeOv(); return; }
+      if ((b = t.closest('[data-full]'))) {
+        const open = () => { closeOv(); scrim(); const f = document.createElement('div'); f.className='full'; f.innerHTML = `<div class="block-h" style="padding:8px 8px 8px 20px;font-size:15px;color:var(--text)"><span>Что приготовить</span>${ib('copy','data-copy-block','Копировать')}${ib('download','','Скачать .xlsx')}${ib('close','data-closep','Закрыть')}</div><div style="overflow:auto">${$('table', b.closest('.block')).outerHTML}</div>`; f.classList.add('block'); d.appendChild(f); };
+        document.startViewTransition ? document.startViewTransition(open) : open(); return; }
+      if (t.closest('[data-dl]')) { return; }
+      if (t.closest('[data-newans]')) { const sc = $('.scroll', d); sc.scrollTop = sc.scrollHeight; return; }
+      if (t.closest('[data-retrygen]')) { runGen(d); return; }
+      if ((b = t.closest('[data-go]'))) { if (d._streaming) { d._stop = true; return; } const ta = $('textarea', d); if (ta.value.trim()) { send(d, ta.value.trim()); ta.value=''; ta.style.height=''; updGo(d); } else { b.classList.toggle('on'); } return; }
+    } else {
+      let b;
+      if ((b = t.closest('[data-bcopy-ai]'))) { const to = document.createElement('div'); to.className='toast'; to.style.background='#292A2E'; to.textContent='Текст скопирован'; d.appendChild(to); setTimeout(()=>to.remove(),1800); return; }
+      if (t.closest('[data-bcopy-me]')) { return; /* сейчас — никакой реакции */ }
+      if ((b = t.closest('[data-bexpand]'))) { const c = $('.bclamp', b.parentElement); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? 'Свернуть' : 'Показать ещё · 2 340 символов'; return; }
+      if ((b = t.closest('[data-bdl]'))) { closeOv(); const m=document.createElement('div'); m.className='bmenu'; m.innerHTML='<button>Скачать PDF</button><button>Скачать DOCX</button><button>Скачать TXT</button>'; const r=b.getBoundingClientRect(), dr=d.getBoundingClientRect(), z=parseFloat(d.style.zoom)||1; m.style.left=(r.left-dr.left)/z+'px'; m.style.top=(r.bottom-dr.top)/z+4+'px'; d.appendChild(m); m.onclick=()=>m.remove(); return; }
+    }
+  });
+  if (v === 'after') {
+    const ta = $('textarea', d);
+    ta.addEventListener('input', () => { ta.style.height=''; ta.style.height = Math.min(ta.scrollHeight,160)+'px'; updGo(d); });
+    ta.addEventListener('keydown', e => { if (e.key==='Enter' && !e.shiftKey){ e.preventDefault(); $('[data-go]', d).click(); } });
+    const sc = $('.scroll', d);
+    sc.addEventListener('scroll', () => { if (sc.scrollHeight - sc.scrollTop - sc.clientHeight < 60) $('[data-newans]', d).classList.remove('show'); });
+  } else {
+    const inp = $('[data-binput]', d);
+    inp.addEventListener('keydown', e => { if (e.key==='Enter' && inp.value.trim()){ const c=$('.col-chat', d); c.insertAdjacentHTML('beforeend', `<div class="me"><div class="bub">${esc(inp.value)}</div></div><div class="aiw"><div class="pl">Это пример ответа в текущем дизайне: отдельная плашка с мелким текстом 14 px.</div></div>`); inp.value=''; const sc=$('.scroll',d); sc.scrollTop=sc.scrollHeight; } });
+  }
+  document.addEventListener('keydown', e => { if (e.key==='Escape') closeOv(); });
+}
+const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function updGo(d){
+  const ta = $('textarea', d), g = $('[data-go]', d);
+  if (d._streaming) { g.innerHTML = I.stop; g.setAttribute('aria-label','Остановить'); return; }
+  const has = ta.value.trim().length > 0;
+  g.innerHTML = has ? I.send : I.mic; g.setAttribute('aria-label', has ? 'Отправить' : 'Голосовой ввод');
+}
+
+/* ---------- generation magic ---------- */
+function runGen(d, fail){
+  const wrap = $('[data-gen]', d); if (!wrap) return;
+  (wrap._timers||[]).forEach(clearTimeout); wrap._timers = [];
+  const body = $('.body', wrap), ava = $('.ava', wrap);
+  const err = $('.errbox', body); if (err) err.remove();
+  let m = $('.magic', body), status = $('[data-status]', body), acts = $('.gen-actions', body);
+  m.style.display=''; m.className = 'magic anchor'; acts.hidden = true; ava.className = 'ava think';
+  status.innerHTML = '<span class="d"></span><span class="shimmer">Создаю видео · ≈ 20 с</span>';
+  const T = (ms, f) => wrap._timers.push(setTimeout(f, ms));
+  if (fail) {
+    T(2200, () => { m.style.display='none'; ava.className='ava'; status.innerHTML = '<span style="color:var(--error)">Не получилось создать видео</span>';
+      body.insertAdjacentHTML('beforeend', `<div class="errbox"><span class="ic">${I.warn}</span><b>Не получилось создать видео</b><p>Сервис сейчас перегружен. Обычно помогает повторить через минуту.</p><span class="tok">Токены не списаны</span><button class="btnp" data-retrygen>${I.retry.replace('viewBox','width="18" height="18" viewBox')}Попробовать снова</button></div>`); });
+    return;
+  }
+  let s = 20; const tick = () => { s -= 2; if (s > 4) { const sh = $('.shimmer', status); if (sh) sh.textContent = `Создаю видео · ≈ ${s} с`; $('.cap small', m).textContent = `≈ ${s} с`; T(700, tick); } };
+  T(700, tick);
+  T(3600, () => { m.classList.add('phase2'); status.innerHTML = '<span class="d"></span><span class="shimmer">Проявляю детали…</span>'; $('.cap', m).firstChild.textContent = 'Проявляю детали…'; });
+  T(5600, () => { m.classList.remove('phase2'); m.classList.add('done'); ava.className='ava'; status.innerHTML = '<span style="color:var(--accent)">Видео готово · 0:08</span>'; acts.hidden = false; });
+}
+
+/* ---------- streaming answer ---------- */
+const ANSWERS = [
+  'Хороший вопрос. Коротко: да, это можно сделать без лишних сложностей. Начните с простого шага, проверьте результат и только потом усложняйте. Если что-то пойдёт не так — напишите, что именно получилось, и я подскажу, как поправить.',
+  'Вот что получилось. Сначала соберите всё необходимое, затем действуйте по шагам: подготовка, основная часть и проверка. На каждый шаг уйдёт 5–10 минут. Главное — не торопиться на последнем этапе, там чаще всего ошибаются.'
+];
+async function send(d, text){
+  const c = $('.col-chat', d), sc = $('.scroll', d), comp = $('.composer', d);
+  c.insertAdjacentHTML('beforeend', `<div class="me" data-msg style="animation:fadein .25s"><div class="bubble"><div class="tx" data-text>${esc(text)}</div></div><div class="actions">${ib('copy','data-copy','Копировать')}${ib('pen','','Редактировать')}</div></div>`);
+  c.insertAdjacentHTML('beforeend', `<div class="ai" data-msg style="animation:fadein .25s"><span class="ava think">${I.star}</span><div class="body"><span class="live"><span class="d"></span><span class="shimmer">Думаю…</span></span></div></div>`);
+  const ai = c.lastElementChild, body = $('.body', ai), ava = $('.ava', ai);
+  const near = () => sc.scrollHeight - sc.scrollTop - sc.clientHeight < 140;
+  const follow = () => { if (near()) sc.scrollTop = sc.scrollHeight; else $('[data-newans]', d).classList.add('show'); };
+  sc.scrollTop = sc.scrollHeight;
+  d._streaming = true; d._stop = false; comp.classList.add('gen'); updGo(d);
+  const wait = ms => new Promise(r => setTimeout(r, ms));
+  for (const step of ['Ищу на Пикабу…','Читаю 6 постов…','Сверяю факты…']) { if (d._stop) break; $('.shimmer', body).textContent = step; await wait(800); }
+  const t0 = 3;
+  body.innerHTML = `<button class="think-t" data-think><span>Думала ${t0} с · 4 шага</span>${I.down}</button><div class="timeline"><div><b>Поиск по Пикабу</b>Нашла 6 постов по теме</div><div><b>Чтение</b>Выделяю главное</div><div><b>Проверка</b>Сверяю факты</div><div><b>Ответ</b></div></div><p data-text></p>`;
+  ava.className = 'ava write';
+  const p = $('p', body); const words = ANSWERS[Math.floor(Math.random()*ANSWERS.length)].split(' ');
+  const cur = document.createElement('span'); cur.className='cursor'; cur.innerHTML = I.star; p.appendChild(cur);
+  for (const w of words) { if (d._stop) break; const s = document.createElement('span'); s.className='w'; s.textContent = w + ' '; p.insertBefore(s, cur); follow(); await wait(55 + Math.random()*60); }
+  cur.remove(); if (d._stop) p.insertAdjacentHTML('beforeend', '<span style="color:var(--muted);font-size:14px">— остановлено</span>');
+  body.insertAdjacentHTML('beforeend', actionsAI());
+  ava.className = 'ava'; d._streaming = false; comp.classList.remove('gen'); updGo(d); follow();
+}
+
+/* ---------- toolbar ---------- */
+$$('.seg').forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st[s.dataset.key] = b.dataset.v; render(); }));
+$('#pinsToggle').addEventListener('change', e => { st.pins = e.target.checked; $$('.device').forEach(d => d.classList.toggle('nopins', !st.pins)); save(); });
+$('#replayGen').addEventListener('click', () => $$('.device').forEach(d => runGen(d)));
+const errBtn = document.createElement('button'); errBtn.className='bar-btn'; errBtn.textContent='⚠ Ошибка'; errBtn.style.background='#7a2a3a';
+errBtn.onclick = () => $$('.device').forEach(d => runGen(d, true)); $('.bar-controls').appendChild(errBtn);
+window.addEventListener('resize', fit);
+render();
+})();
