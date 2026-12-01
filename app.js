@@ -113,9 +113,8 @@ gap: var(--s-gap-elementsExtra, 12px);</pre></div>
   <div class="me" data-msg><div class="bubble anchor">${pin(8)}<div class="voice"><span class="pb">${I.play}</span><span class="wave">${[10,18,26,14,22,30,16,24,12,20,28,14,18,10,22,16].map(h=>`<i style="height:${h}px"></i>`).join('')}</span><small>0:12</small></div><button class="pill-in" data-voice><span>Показать текст</span></button></div></div>
   <div class="ai" data-msg data-gen><span class="ava think">${I.star}</span><div class="body">
     <span class="live anchor" data-status><span class="d"></span><span class="shimmer">Создаю видео · ≈ 20 с</span></span>
-    <div class="anchor magic-wrap">${pin(9)}<div class="magic"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
-      ${[[12,22],[78,18],[60,62],[28,70],[88,72]].map(([x,y],i)=>`<span class="sp" style="left:${x}%;top:${y}%;animation-delay:${i*.5}s">${I.star}</span>`).join('')}
-      <img class="reveal" src="img/giraffe.jpg" alt=""><span class="play">${I.play}</span></div></div>
+    <div class="anchor magic-wrap">${pin(9)}<div class="magic"></div></div>
+    <div class="genvar"><small>Вариант заглушки:</small><button data-gv="blobs">1 · Пятна</button><button data-gv="orb">2 · Магический шар</button><button data-gv="mascot">3 · Нейро колдует</button><button data-gv="dust">4 · Звёздная пыль</button></div>
     <div class="gen-actions" hidden>${actionsAI()}</div>
   </div></div>
 </div></div>
@@ -236,6 +235,7 @@ function bind(d, v){
         document.startViewTransition ? document.startViewTransition(open) : open(); return; }
       if (t.closest('[data-dl]')) { return; }
       if (t.closest('[data-newans]')) { const sc = $('.scroll', d); sc.scrollTop = sc.scrollHeight; return; }
+      if ((b = t.closest('[data-gv]'))) { st.gv = b.dataset.gv; save(); runGen(d); return; }
       if (t.closest('[data-retrygen]')) { runGen(d); return; }
       if ((b = t.closest('[data-go]'))) { if (d._streaming) { d._stop = true; return; } const ta = $('textarea', d); if (ta.value.trim()) { send(d, ta.value.trim()); ta.value=''; ta.style.height=''; updGo(d); } else { b.classList.toggle('on'); } return; }
     } else {
@@ -267,24 +267,44 @@ function updGo(d){
 }
 
 /* ---------- generation magic ---------- */
+const SPARK = (x, y, sz, dl) => `<span class="sp" style="left:${x}%;top:${y}%;width:${sz}px;height:${sz}px;animation-delay:${dl}s">${I.star}</span>`;
+function genHTML(gv){
+  const play = `<span class="play">${I.play}</span>`, reveal = `<img class="reveal" src="img/giraffe.jpg" alt="">`, pline = `<div class="pline"><i></i></div>`;
+  if (gv === 'orb') return `<div class="orb"><svg class="pring" viewBox="0 0 100 100"><circle class="trk" cx="50" cy="50" r="47"/><circle class="bar" cx="50" cy="50" r="47" pathLength="100"/></svg><span class="ring r1"></span><span class="ring r2"></span><span class="orbit o1"><i>${I.star}</i></span><span class="orbit o2"><i>${I.star}</i></span><span class="orbit o3"><i>${I.star}</i></span><span class="core"></span></div>${[[14,20,10,0],[84,24,14,.8],[22,76,12,1.4],[80,78,10,.4],[50,10,8,1.1]].map(a=>SPARK(...a)).join('')}${reveal}${play}`;
+  if (gv === 'mascot') return `<span class="mglow"></span><img class="masc" src="img/mascot.svg" alt="">${[[36,22,16,0],[64,18,22,.5],[70,70,14,1],[30,72,18,1.5],[50,84,10,.7],[24,44,10,1.2],[76,44,12,.3]].map(a=>SPARK(...a)).join('')}<span class="mdot d1"></span><span class="mdot d2"></span>${reveal}${pline}${play}`;
+  if (gv === 'dust') return `<canvas class="dust" width="560" height="315"></canvas>${reveal}${pline}${play}`;
+  return `<span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>${[[12,22],[78,18],[60,62],[28,70],[88,72]].map(([x,y],i)=>`<span class="sp" style="left:${x}%;top:${y}%;animation-delay:${i*.5}s">${I.star}</span>`).join('')}${reveal}${play}`;
+}
 function runGen(d, fail){
   const wrap = $('[data-gen]', d); if (!wrap) return;
-  (wrap._timers||[]).forEach(clearTimeout); wrap._timers = [];
+  (wrap._timers||[]).forEach(clearTimeout); wrap._timers = []; cancelAnimationFrame(wrap._raf);
   const body = $('.body', wrap), ava = $('.ava', wrap);
   const err = $('.errbox', body); if (err) err.remove();
-  let m = $('.magic', body), status = $('[data-status]', body), acts = $('.gen-actions', body);
-  m.style.display=''; m.className = 'magic'; acts.hidden = true; ava.className = 'ava think';
+  const m = $('.magic', body), status = $('[data-status]', body), acts = $('.gen-actions', body);
+  const gv = st.gv || 'blobs';
+  $$('[data-gv]', body).forEach(x => x.classList.toggle('on', x.dataset.gv === gv));
+  m.innerHTML = genHTML(gv); m.style.display = ''; m.className = 'magic v-' + gv; m.style.setProperty('--p', 0);
+  acts.hidden = true; ava.className = 'ava think';
   status.innerHTML = '<span class="d"></span><span class="shimmer">Создаю видео · ≈ 20 с</span>';
   const T = (ms, f) => wrap._timers.push(setTimeout(f, ms));
   if (fail) {
-    T(2200, () => { m.style.display='none'; ava.className='ava'; status.innerHTML = '<span style="color:var(--error)">Не получилось создать видео</span>';
+    T(2200, () => { m.style.display='none'; ava.className='ava'; status.innerHTML = '<span style="color:var(--error)">Не получилось создать видео</span>'; cancelAnimationFrame(wrap._raf);
       body.insertAdjacentHTML('beforeend', `<div class="errbox"><span class="ic">${I.warn}</span><b>Не получилось создать видео</b><p>Сервис сейчас перегружен. Обычно помогает повторить через минуту.</p><span class="tok">Токены не списаны</span><button class="btnp" data-retrygen>${I.retry.replace('viewBox','width="18" height="18" viewBox')}Попробовать снова</button></div>`); });
     return;
   }
-  let s = 20; const tick = () => { s -= 2; if (s > 4) { const sh = $('.shimmer', status); if (sh) sh.textContent = `Создаю видео · ≈ ${s} с`;  T(700, tick); } };
+  const DUR = 5600, t0 = performance.now();
+  const cv = $('canvas.dust', m); let P = [];
+  if (cv) { const W = cv.width, H = cv.height; P = Array.from({length:160}, () => ({a: Math.random()*Math.PI*2, r: 40 + Math.random()*260, s: .004 + Math.random()*.012, z: .6 + Math.random()*1.8, c: ['#ADF7FB','#50DFF7','#8C99FF','#FFFFFF','#B26BFF'][Math.floor(Math.random()*5)], tw: Math.random()*6}));
+    cv._draw = (p) => { const x = cv.getContext('2d'); x.clearRect(0,0,W,H); x.globalCompositeOperation = 'lighter';
+      for (const q of P) { q.a += q.s * (1 + p*2.5); const rr = q.r * (1 - p*.82); const px = W/2 + Math.cos(q.a)*rr*1.5, py = H/2 + Math.sin(q.a)*rr*.75; const al = .35 + .65*Math.abs(Math.sin(q.tw + q.a*3));
+        x.globalAlpha = al; x.fillStyle = q.c; x.shadowColor = q.c; x.shadowBlur = 8; x.beginPath(); x.arc(px, py, q.z, 0, 7); x.fill(); }
+      x.globalAlpha = .55*p; const g = x.createRadialGradient(W/2,H/2,0,W/2,H/2,90); g.addColorStop(0,'#ADF7FB'); g.addColorStop(.4,'rgba(80,223,247,.5)'); g.addColorStop(1,'rgba(56,100,240,0)'); x.fillStyle = g; x.shadowBlur = 0; x.beginPath(); x.arc(W/2,H/2,90,0,7); x.fill(); }; }
+  const loop = (now) => { const p = Math.min(1, (now - t0) / DUR); m.style.setProperty('--p', p.toFixed(3)); if (cv) cv._draw(p); if (p < 1 || cv) wrap._raf = requestAnimationFrame(loop); };
+  if (gv !== 'blobs') wrap._raf = requestAnimationFrame(loop);
+  let s = 20; const tick = () => { s -= 2; if (s > 4) { const sh = $('.shimmer', status); if (sh) sh.textContent = `Создаю видео · ≈ ${s} с`; T(700, tick); } };
   T(700, tick);
-  T(3600, () => { m.classList.add('phase2'); status.innerHTML = '<span class="d"></span><span class="shimmer">Проявляю детали…</span>'; });
-  T(5600, () => { m.classList.remove('phase2'); m.classList.add('done'); ava.className='ava'; status.innerHTML = '<span style="color:var(--accent)">Видео готово · 0:08</span>'; acts.hidden = false; });
+  if (gv === 'blobs') T(3600, () => { m.classList.add('phase2'); status.innerHTML = '<span class="d"></span><span class="shimmer">Проявляю детали…</span>'; });
+  T(DUR, () => { m.classList.remove('phase2'); m.classList.add('done'); ava.className='ava'; status.innerHTML = '<span style="color:var(--accent)">Видео готово · 0:08</span>'; acts.hidden = false; setTimeout(() => cancelAnimationFrame(wrap._raf), 1200); });
 }
 
 /* ---------- streaming answer ---------- */
