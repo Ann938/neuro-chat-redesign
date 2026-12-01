@@ -54,6 +54,8 @@ const save = () => { try{ localStorage.setItem('ncr', JSON.stringify(st)); }catc
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const pin = n => `<span class="pin" data-pin="${n}">${n}<span class="pt">${NOTES[n-1][0]}<br><i style="opacity:.6">пункт ${NOTES[n-1][1]}</i></span></span>`;
+const BEFORE = {1:'Фото, файл и текст — три отдельных элемента; «Показать ещё · 2 340 символов» — отдельная кнопка',2:'15 действий раскрыты целиком, свернуть нельзя',3:'Ответ в плашке, текст 14/20',4:'Таблица — отдельная плашка того же цвета, ответ распадается на куски',5:'Непонятно, откуда взят факт',6:'Источники — список полных URL, занимают много места',7:'Кнопки 24×24 с иконкой 16; при копировании ответа ИИ — тост, у сообщения пользователя — ничего; экспорт иконкой «скачать»',8:'Голосовое без длительности и текста, блеклое в светлой теме',9:'Скучная заглушка; ошибка — маленький красный крестик',11:'Композер того же цвета, что ответ ИИ, границы не видно',12:'Дисклеймер 12 px, бледный'};
+const pinB = n => `<span class="pin" data-pin="${n}">${n}<span class="pt"><b>Было:</b> ${BEFORE[n]}<br><i style="opacity:.6">как стало — на «После», тот же номер</i></span></span>`;
 const ib = (k, attr='', tip='') => `<button class="ib" ${attr} aria-label="${tip}">${I[k]}${tip?`<span class="tip">${tip}</span>`:''}</button>`;
 
 const side = () => `<aside class="side">
@@ -132,28 +134,28 @@ const bsmall = (copyAttr) => `<div class="small"><button data-noop>${I.pen}</but
 const before = () => `<div class="app before">${side()}<div class="main">${topbar()}
 <div class="scroll"><div class="col-chat">
   <div class="me"><div class="files"><img src="img/sea.jpg" alt=""><img src="img/forest.jpg" alt=""></div><span class="file">${I.doc.replace('viewBox','width="16" height="16" viewBox')} FileName.pdf</span>
-    <div class="bub"><div class="bclamp">${LONG}<h2>А теперь погнали разная вёрстка (Это заголовок):</h2><h4>А теперь погнали разная вёрстка</h4><p><b>Жирный</b>, <s>Зачёркнутый</s>, <u>Подчёркнутый</u></p></div></div>
+    <div class="bub anchor">${pinB(1)}<div class="bclamp">${LONG}<h2>А теперь погнали разная вёрстка (Это заголовок):</h2><h4>А теперь погнали разная вёрстка</h4><p><b>Жирный</b>, <s>Зачёркнутый</s>, <u>Подчёркнутый</u></p></div></div>
     <button class="chipbtn" data-bexpand>Показать ещё · 2 340 символов</button>
     ${bsmall('data-bcopy-me')}
   </div>
   <div class="aiw">
-    <div class="acts"><b style="color:var(--accent)">15 действий ⌄</b><div><b>Мышление</b><small>Посмотрел на многих сайтах и использовал библиотеки для генерации фото</small></div><div><b>Поиск в интернете</b></div><div><b>Мышление</b><small>Посмотрел на многих сайтах и использовал библиотеки для генерации фото</small></div><div><b>Поиск по Пикабу</b><small>Смотрю посты с рейтингом выше 500</small></div><div><b>Мышление</b><small>Отбираю три самых быстрых</small></div></div>
-    <div class="pl">Вот три десерта на выходные — все готовятся меньше чем за полтора часа. Если нужно быстрее, берите блины: их можно сделать за 30 минут.</div>
-    <div class="pl"><div class="bh">${I.copy}${I.download}${I.full}</div><table style="font-size:13px"><tr><th>Десерт</th><th>Время</th><th>Ингредиенты</th><th>Сложность</th></tr><tr><td>Классические блины</td><td>30 мин</td><td>Мука, яйца, молоко, сахар</td><td>легко</td></tr><tr><td>Шоколадный кекс</td><td>45 мин</td><td>Яблоки, корица, слоёное тесто</td><td>сложно</td></tr><tr><td>Яблочный пирог</td><td>1 ч 15 мин</td><td>Яблоки, корица, слоёное тесто</td><td>сложно</td></tr></table></div>
+    <div class="acts anchor">${pinB(2)}<b style="color:var(--accent)">15 действий ⌄</b><div><b>Мышление</b><small>Посмотрел на многих сайтах и использовал библиотеки для генерации фото</small></div><div><b>Поиск в интернете</b></div><div><b>Мышление</b><small>Посмотрел на многих сайтах и использовал библиотеки для генерации фото</small></div><div><b>Поиск по Пикабу</b><small>Смотрю посты с рейтингом выше 500</small></div><div><b>Мышление</b><small>Отбираю три самых быстрых</small></div></div>
+    <div class="pl anchor">${pinB(3)}Вот три десерта на выходные — все готовятся меньше чем за полтора часа. Если нужно быстрее, берите блины: их можно сделать за 30 минут.</div>
+    <div class="pl anchor">${pinB(4)}<div class="bh">${I.copy}${I.download}${I.full}</div><table style="font-size:13px"><tr><th>Десерт</th><th>Время</th><th>Ингредиенты</th><th>Сложность</th></tr><tr><td>Классические блины</td><td>30 мин</td><td>Мука, яйца, молоко, сахар</td><td>легко</td></tr><tr><td>Шоколадный кекс</td><td>45 мин</td><td>Яблоки, корица, слоёное тесто</td><td>сложно</td></tr><tr><td>Яблочный пирог</td><td>1 ч 15 мин</td><td>Яблоки, корица, слоёное тесто</td><td>сложно</td></tr></table></div>
     <div class="pl"><div class="bh">${I.copy}${I.download}${I.full}</div><pre style="background:none;padding:0;font-size:13px">display: flex;
 padding: var(--table-vertical, 12px);
 align-items: flex-start;</pre></div>
-    <div class="pl">Главное — дать тесту для блинов постоять 15–20 минут: клейковина набухнет, и блины не будут рваться.</div>
+    <div class="pl anchor">${pinB(5)}Главное — дать тесту для блинов постоять 15–20 минут: клейковина набухнет, и блины не будут рваться.</div>
     <img src="img/giraffe.jpg" alt="" style="border-radius:12px;aspect-ratio:16/9;object-fit:cover">
-    <div class="srcs"><b style="color:var(--accent);font-size:13px;font-weight:500">Источники ⌃</b>${['https://www.figma.com/design/Aq09uUHNBS6spfgLkDvBPz/%F0%9F%A4%96--AI--Product-Map?node-id=732','https://www.figma.com/design/Aq09uUHNBS6spfgLkDvBPz/%F0%9F%A4%96--AI--Product-Map?node-id=733','https://www.figma.com/design/Aq09uUHNBS6spfgLkDvBPz/%F0%9F%A4%96--AI--Product-Map?node-id=734'].map(u=>`<div><i></i>${u}</div>`).join('')}</div>
-    ${bsmall('data-bcopy-ai').replace(I.pen,I.download).replace('data-noop>','data-bdl>')}
+    <div class="srcs anchor">${pinB(6)}<b style="color:var(--accent);font-size:13px;font-weight:500">Источники ⌃</b>${['https://www.figma.com/design/Aq09uUHNBS6spfgLkDvBPz/%F0%9F%A4%96--AI--Product-Map?node-id=732','https://www.figma.com/design/Aq09uUHNBS6spfgLkDvBPz/%F0%9F%A4%96--AI--Product-Map?node-id=733','https://www.figma.com/design/Aq09uUHNBS6spfgLkDvBPz/%F0%9F%A4%96--AI--Product-Map?node-id=734'].map(u=>`<div><i></i>${u}</div>`).join('')}</div>
+    <div class="anchor" style="align-self:flex-start">${pinB(7)}${bsmall('data-bcopy-ai').replace(I.pen,I.download).replace('data-noop>','data-bdl>')}</div>
   </div>
   <div class="me"><span class="file">${I.doc.replace('viewBox','width="16" height="16" viewBox')} Рецепты_бабушки.pdf</span><div class="bub">Нарисуй постер в стиле fashion по мотивам этого файла</div></div>
   <div class="aiw"><img src="img/fashion.jpg" alt="" style="width:390px;max-width:100%;border-radius:12px"><div class="small"><button data-bdl>${I.download}</button></div></div>
-  <div class="me"><div class="bub" style="display:flex;gap:8px;align-items:center"><span style="width:32px;height:32px;border-radius:50%;background:#fff;color:#5060D9;display:grid;place-items:center">${I.play}</span><span class="wave">${[10,18,26,14,22,30,16,24,12,20].map(h=>`<i style="height:${h}px;opacity:.55"></i>`).join('')}</span></div></div>
-  <div class="aiw" style="flex-direction:row;align-items:flex-end;gap:8px"><div class="ph"></div><span style="width:16px;height:16px;border-radius:50%;background:#E5594C;color:#fff;font-size:11px;display:grid;place-items:center">✕</span></div>
+  <div class="me"><div class="bub anchor" style="display:flex;gap:8px;align-items:center">${pinB(8)}<span style="width:32px;height:32px;border-radius:50%;background:#fff;color:#5060D9;display:grid;place-items:center">${I.play}</span><span class="wave">${[10,18,26,14,22,30,16,24,12,20].map(h=>`<i style="height:${h}px;opacity:.55"></i>`).join('')}</span></div></div>
+  <div class="aiw" style="flex-direction:row;align-items:flex-end;gap:8px"><div class="ph anchor">${pinB(9)}</div><span style="width:16px;height:16px;border-radius:50%;background:#E5594C;color:#fff;font-size:11px;display:grid;place-items:center">✕</span></div>
 </div></div>
-<div class="bdock"><div class="bcomp">${I.plus.replace('viewBox','width="24" height="24" style="color:var(--accent)" viewBox')}<input placeholder="Спросить Пикабу Нейро..." data-binput>${I.filter.replace('viewBox','width="24" height="24" style="color:var(--accent)" viewBox')}<span style="width:40px;height:40px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center">${I.mic.replace('viewBox','width="22" height="22" viewBox')}</span></div><div class="bdisc">ИИ может ошибаться. Проверяйте важную информацию</div></div>
+<div class="bdock"><div class="bcomp anchor">${pinB(11)}${I.plus.replace('viewBox','width="24" height="24" style="color:var(--accent)" viewBox')}<input placeholder="Спросить Пикабу Нейро..." data-binput>${I.filter.replace('viewBox','width="24" height="24" style="color:var(--accent)" viewBox')}<span style="width:40px;height:40px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center">${I.mic.replace('viewBox','width="22" height="22" viewBox')}</span></div><div class="bdisc anchor">${pinB(12)}ИИ может ошибаться. Проверяйте важную информацию</div></div>
 </div></div>`;
 
 /* ---------- render ---------- */
@@ -164,7 +166,7 @@ function render(){
   document.body.className = 'theme-' + st.theme;
   const v = st.view;
   const d = document.createElement('div');
-  d.className = `device site ${st.device} theme-${st.theme} nopins`;
+  d.className = `device site ${st.device} theme-${st.theme}`;
   d.innerHTML = v === 'before' ? before() : after();
   stage.appendChild(d);
   bind(d, v);

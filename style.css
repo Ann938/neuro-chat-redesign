@@ -325,3 +325,11 @@ body{overflow:hidden}
   .seg button{padding:6px 10px;font-size:13px}
 }
 @media (max-width:1100px){.dv .side{width:240px}}
+.pin .pt b{font-weight:600}
+.before .bub > .pin{left:-36px;top:4px}
+.before .bdisc .pin{left:calc(50% - 250px);top:2px}
+.before .bcomp .pin{left:-36px;top:18px}
+.before .ph .pin{left:-36px}
+@media (max-width:1300px){.dv .after .body .pin{left:auto;right:-8px;top:-12px}.dv .before .pin{left:auto;right:-8px;top:-12px}}
+.mv .before .bdisc .pin{display:none}
+.mv .before .bcomp .pin{left:auto;right:-4px;top:-14px}
