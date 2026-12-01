@@ -316,7 +316,25 @@ async function send(d, text){
 }
 
 /* ---------- toolbar ---------- */
-$$('.seg').forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st[s.dataset.key] = b.dataset.v; render(); }));
+function grabPos(){
+  const sc = $('#stage .scroll'); if (!sc) return null;
+  const top = sc.getBoundingClientRect().top;
+  const pins = $$('.pin[data-pin]', sc).map(p => ({n:p.dataset.pin, y:p.parentElement.getBoundingClientRect().top - top}));
+  // ближайший к верху экрана видимый (или чуть выше) номер
+  let best = null; for (const p of pins) { if (p.y <= sc.clientHeight*0.5 && (!best || p.y > best.y)) best = p; }
+  if (!best && pins.length) best = pins[0];
+  return {pin: best && best.n, y: best ? best.y : 0, ratio: sc.scrollTop / Math.max(1, sc.scrollHeight - sc.clientHeight)};
+}
+function restorePos(pos){
+  if (!pos) return;
+  const sc = $('#stage .scroll'); if (!sc) return;
+  sc.style.scrollBehavior = 'auto';
+  const p = pos.pin && sc.querySelector(`.pin[data-pin="${pos.pin}"]`);
+  if (p) { const top = sc.getBoundingClientRect().top; sc.scrollTop += (p.parentElement.getBoundingClientRect().top - top) - pos.y; }
+  else sc.scrollTop = pos.ratio * (sc.scrollHeight - sc.clientHeight);
+  requestAnimationFrame(() => { sc.style.scrollBehavior = ''; });
+}
+$$('.seg').forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || st[s.dataset.key] === b.dataset.v) return; const pos = grabPos(); st[s.dataset.key] = b.dataset.v; render(); restorePos(pos); setTimeout(() => restorePos(pos), 120); }));
 let _bp = window.innerWidth <= 760;
 window.addEventListener('resize', () => { fit(); const bp = window.innerWidth <= 760; if (bp !== _bp) { _bp = bp; render(); } });
 render();
