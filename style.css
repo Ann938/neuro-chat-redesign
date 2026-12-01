@@ -333,3 +333,150 @@ body{overflow:hidden}
 @media (max-width:1300px){.dv .after .body .pin{left:auto;right:-8px;top:-12px}.dv .before .pin{left:auto;right:-8px;top:-12px}}
 .mv .before .bdisc .pin{display:none}
 .mv .before .bcomp .pin{left:auto;right:-4px;top:-14px}
+
+/* pin 9 / 10 fixes */
+.magic-wrap{position:relative;align-self:flex-start;max-width:100%}
+.mv .magic-wrap{align-self:stretch}
+.before .bdown{position:absolute;left:50%;top:-22px;transform:translateX(-50%);width:40px;height:40px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;z-index:4}
+.before .bdown svg{width:20px;height:20px}
+.before .bdown .pin{left:46px;top:6px}
+.mv .before .bdown .pin{left:auto;right:-30px;top:6px}
+
+/* ---------- мои идеи ---------- */
+.idea{position:relative;outline:1.5px dashed #B26BFF;outline-offset:6px;border-radius:12px;margin-top:26px;transition:outline-color .3s}
+.idea-l{position:absolute;top:-32px;left:-6px;z-index:6;display:inline-flex;align-items:center;gap:4px;white-space:nowrap;background:#B26BFF;color:#fff;font-size:12px;font-weight:600;line-height:16px;padding:3px 10px;border-radius:100px;box-shadow:0 2px 8px rgba(178,107,255,.35);pointer-events:none}
+.me .idea{align-self:flex-end}
+.me .idea .idea-l{left:auto;right:-6px}
+.idea.flash{animation:flash 1.4s ease}
+@keyframes flash{0%,100%{outline-color:#B26BFF}30%{outline-color:#FF7AB8;outline-width:3px;outline-offset:10px}}
+.ideas .side{overflow-y:auto}
+.ideas-h{font-size:20px;font-weight:600;padding:4px 8px}
+.ideas-sub{font-size:13px;color:var(--muted);padding:0 8px 8px;line-height:18px}
+.ilist{display:flex;flex-direction:column;gap:2px}
+.il{display:flex;gap:10px;text-align:left;padding:10px 8px;border-radius:12px;align-items:flex-start}
+.il:hover{background:var(--hover)}
+.il .n{width:24px;height:24px;flex:none;border-radius:50%;background:#B26BFF;color:#fff;font-size:12px;font-weight:600;display:grid;place-items:center}
+.il b{display:block;font-size:14px;font-weight:600;line-height:20px;color:var(--text)}
+.il small{display:block;font-size:12px;line-height:16px;color:var(--text2);opacity:.8}
+.ideafab{position:absolute;right:12px;bottom:118px;z-index:15;background:#B26BFF;color:#fff;font-size:14px;font-weight:600;padding:10px 14px;border-radius:100px;box-shadow:0 6px 20px rgba(178,107,255,.45)}
+.sheet .ilist{max-height:60vh;overflow-y:auto}
+.ver{display:inline-flex;align-items:center;gap:2px;margin-right:6px;font-size:13px;color:var(--muted)}
+.ver button{width:28px;height:28px;border-radius:8px;color:var(--accent);font-size:18px}
+.ver button:hover{background:var(--hover)}
+.ver b{font-weight:500;min-width:34px;text-align:center}
+.vsw{animation:wordin .4s ease}
+.conts{display:flex;flex-wrap:wrap;gap:8px}
+.conts button{padding:8px 14px;border-radius:100px;background:var(--card);border:1px solid var(--stroke);color:var(--accent);font-size:14px;font-weight:500;transition:background .15s,transform .1s}
+.conts button:hover{background:var(--hover)}
+.conts button:active{transform:scale(.96)}
+.selpop{position:absolute;z-index:35;display:flex;gap:2px;padding:4px;background:#1B214C;border-radius:12px;box-shadow:0 8px 24px rgba(0,0,0,.3);animation:fadein .15s}
+.selpop button{color:#fff;font-size:13px;font-weight:500;padding:7px 10px;border-radius:8px;white-space:nowrap}
+.selpop button:hover{background:#3D4CBF}
+.qbar{width:100%;display:flex;gap:8px;align-items:center;padding:8px 8px 8px 14px;border-radius:14px;background:var(--hover);border-left:3px solid var(--accent);font-size:14px;animation:fadein .2s}
+.qbar .qt{flex:1;color:var(--text2);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.qbar button{width:28px;height:28px;display:grid;place-items:center;color:var(--muted)}
+.qbar button svg{width:16px;height:16px}
+.idea-abs{position:absolute;right:0;top:-4px}
+.idea-abs .idea-l{position:absolute;right:0;left:auto;top:-28px}
+.toc{position:absolute;right:24px;top:56px;width:170px;display:flex;flex-direction:column;gap:2px;font-size:13px;padding:10px;background:var(--card);border-radius:14px;margin:0}
+.toc b{font-size:12px;color:var(--muted);font-weight:500;padding:2px 8px 6px}
+.toc a{padding:6px 8px;border-radius:8px;color:var(--text2);cursor:pointer;border-left:2px solid transparent}
+.toc a:hover{background:var(--hover)}
+.toc a.on{color:var(--accent);font-weight:600;border-left-color:var(--accent);background:var(--hover)}
+@media (max-width:1380px){.toc{display:none}}
+.reasons{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.reasons small{font-size:13px;color:var(--text2);margin-right:4px}
+.reasons button{padding:6px 12px;border-radius:100px;background:var(--hover);color:var(--text);font-size:13px}
+.reasons button:hover{background:var(--stroke)}
+.composer.rec{border-color:var(--error)}
+.recw{flex:1;display:flex;align-items:center;gap:10px;height:40px}
+.recw .rd{width:10px;height:10px;border-radius:50%;background:var(--error);animation:pulse 1s infinite}
+.recw .rt{font-size:14px;font-variant-numeric:tabular-nums;color:var(--text2);width:34px}
+.recw .rb{flex:1;display:flex;align-items:center;gap:3px;height:28px;overflow:hidden}
+.recw .rb i{width:3px;border-radius:2px;background:var(--accent);height:6px;transition:height .1s}
+.dropz{position:absolute;inset:0;z-index:45;display:none;place-items:center;background:rgba(var(--fadeTo),.82);backdrop-filter:blur(4px)}
+.dropz.on{display:grid;animation:fade .2s}
+.dropz>div{position:relative;display:flex;flex-direction:column;align-items:center;gap:8px;padding:48px 64px;border-radius:28px;text-align:center;color:var(--text);border:2px dashed transparent;background:linear-gradient(var(--card),var(--card)) padding-box,conic-gradient(from var(--a,0deg),#5060D9,#B26BFF,#FF7AB8,#3DD6F5,#5060D9) border-box;animation:rot 3s linear infinite}
+.dropz .dzi{width:64px;height:64px;border-radius:50%;background:var(--hover);color:var(--accent);display:grid;place-items:center;animation:pulse 1.2s infinite}
+.dropz .dzi svg{width:32px;height:32px}
+.dropz b{font-size:20px}
+.dropz small{color:var(--muted)}
+.dropz .idea-l{top:-14px;left:50%;transform:translateX(-50%)}
+.burst{position:absolute;width:16px;height:16px;z-index:8;pointer-events:none;animation:fly 1.1s cubic-bezier(.2,.8,.3,1) forwards}
+@keyframes fly{0%{transform:translate(-50%,-50%) scale(.3) rotate(0);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(1) rotate(180deg);opacity:0}}
+.empty{position:absolute;inset:0;z-index:25;background:var(--page);overflow:hidden;display:grid;place-items:center;animation:fade .3s}
+.empty .blob{position:absolute;border-radius:50%;filter:blur(80px);opacity:.35;animation:float 10s ease-in-out infinite}
+.empty .b1{width:420px;height:420px;background:#5060D9;left:10%;top:5%}
+.empty .b2{width:380px;height:380px;background:#B26BFF;right:8%;top:30%;animation-delay:-3s}
+.empty .b3{width:340px;height:340px;background:#FF7AB8;left:30%;bottom:-5%;animation-delay:-6s}
+.ein{position:relative;display:flex;flex-direction:column;align-items:center;gap:14px;text-align:center;padding:24px}
+.ein .idea-l{position:static;margin-bottom:8px}
+.ein h2{font-size:28px;font-weight:600}
+.mv .ein h2{font-size:22px}
+.ein .hint{font-size:16px;color:var(--muted);min-height:24px}
+.ein .hint::before{content:'Например: '}
+.ein .hint.sw{animation:wordin .5s ease}
+.echips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.echips button{padding:10px 16px;border-radius:100px;background:var(--card);border:1px solid var(--stroke);color:var(--accent);font-weight:500;font-size:14px}
+.eback{margin-top:12px;color:var(--muted);font-size:14px}
+.postm{position:absolute;z-index:42;left:50%;top:50%;transform:translate(-50%,-50%);width:min(560px,calc(100% - 24px));max-height:calc(100% - 40px);overflow:auto;background:var(--card);border-radius:20px;box-shadow:var(--shadow);padding:20px;display:flex;flex-direction:column;gap:12px;color:var(--text);animation:fadein .25s}
+.postm .idea-l{position:static;align-self:flex-start}
+.postm .ph{display:flex;align-items:center}
+.postm .ph b{flex:1;font-size:18px}
+.postm .ph button{width:32px;height:32px;display:grid;place-items:center;color:var(--muted)}
+.postm .ph svg{width:18px;height:18px}
+.postm input{font:inherit;font-size:18px;font-weight:600;padding:10px 12px;border-radius:12px;border:1px solid var(--stroke);background:var(--surface);color:var(--text)}
+.postm .pb{display:flex;flex-direction:column;gap:10px;font-size:15px;line-height:22px}
+.postm .mini{padding:10px 12px;border-radius:10px;background:var(--hover);font-size:13px;color:var(--text2)}
+.postm .pb img{border-radius:12px;aspect-ratio:16/9;object-fit:cover}
+.postm .tags{display:flex;gap:6px;flex-wrap:wrap}
+.postm .tags span{padding:4px 10px;border-radius:100px;background:#E3F5E9;color:#1E7B45;font-size:13px;font-weight:500}
+.postm .pf{display:flex;gap:8px;flex-wrap:wrap}
+.postm .ghost{padding:10px 16px;border-radius:12px;background:var(--hover);color:var(--accent);font-weight:500}
+.pcard{border:1.5px dashed #B26BFF;margin-top:30px;position:relative}
+.pcard .idea-l{top:-30px;left:-8px}
+.pmeta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);margin:4px 0}
+.pmeta .pa{width:20px;height:20px;border-radius:50%;background:linear-gradient(135deg,#FFB86B,#FF7AB8)}
+.pmeta .pr{color:#1E7B45;font-weight:600;background:#E3F5E9;padding:1px 8px;border-radius:100px}
+.pread{display:inline-block;margin-top:6px;color:var(--accent);font-size:13px;font-weight:500}
+.toc{right:auto;left:calc(50% + 418px);width:156px;top:64px}
+.toc .idea-l{left:auto;right:-6px}
+@media (max-width:1480px){.toc{display:none}}
+
+/* ---------- персонаж Нейро в заглушке видео ---------- */
+.magic .blob{opacity:.75}
+.film{position:absolute;left:0;right:0;top:50%;height:34%;transform:translateY(-50%) rotate(-4deg);background:rgba(10,12,40,.55);overflow:hidden;border-top:6px dashed rgba(255,255,255,.18);border-bottom:6px dashed rgba(255,255,255,.18)}
+.film-track{display:flex;gap:10px;height:100%;padding:8px 0;width:max-content;animation:filmrun 6s linear infinite}
+.fr{height:100%;aspect-ratio:16/10;border-radius:6px;background:url(img/giraffe.jpg) center/cover;filter:blur(calc(10px - var(--i) * .6px)) saturate(.6);opacity:calc(.35 + var(--i) * .05)}
+@keyframes filmrun{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+.hero{position:absolute;left:50%;top:50%;width:96px;height:96px;transform:translate(-50%,-50%);z-index:3;transition:all .7s cubic-bezier(.5,0,.2,1)}
+.mv .hero{width:72px;height:72px}
+.hero-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 10px 24px rgba(10,12,40,.45));animation:bob 2.4s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-8px) rotate(-3deg)}}
+.h-face{transform-box:fill-box;transform-origin:50% 80%;animation:nod 4.8s ease-in-out infinite}
+@keyframes nod{0%,100%{transform:rotate(0)}25%{transform:rotate(-4deg)}75%{transform:rotate(3deg)}}
+.h-eyes{transform-box:fill-box;transform-origin:center;animation:look 3s ease-in-out infinite}
+@keyframes look{0%,100%{transform:translateX(-1.2px)}45%,55%{transform:translateX(1.4px)}}
+.h-eye{transform-box:fill-box;transform-origin:center;animation:blink 3.6s infinite}
+@keyframes blink{0%,92%,100%{transform:scaleY(1)}95%{transform:scaleY(.1)}}
+.magic.wink .h-eye-l{animation:none;transform:scaleY(.12)}
+.say{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;background:#fff;color:#1B214C;font-size:13px;font-weight:600;padding:6px 12px;border-radius:12px 12px 12px 4px;box-shadow:0 6px 16px rgba(10,12,40,.3)}
+.say.pop{animation:sayPop .35s cubic-bezier(.3,1.6,.5,1)}
+@keyframes sayPop{from{transform:translateX(-50%) scale(.6);opacity:0}}
+.magic.phase2 .hero{left:44px;top:calc(100% - 52px);width:56px;height:56px}
+.magic.phase2 .film{opacity:0;transition:opacity .6s}
+.magic.done .hero{opacity:0;transform:translate(-50%,-50%) scale(.6)}
+.magic .reveal{z-index:1}
+.magic .cap{z-index:4}
+.magic.phase2 .cap{left:110px}
+@media (prefers-reduced-motion:reduce){.film-track,.hero-svg,.h-face,.h-eyes,.h-eye{animation:none!important}}
+.toc{right:auto;left:calc(50% + 418px);width:156px;top:64px}
+.toc .idea-l{left:auto;right:-6px}
+@media (max-width:1480px){.toc{display:none}}
+.magic-wrap{width:min(560px,100%)}
+.mv .magic-wrap{width:100%}
+.magic-wrap .magic,.dv .magic-wrap .magic{width:100%}
+.idea[data-idea="spark"]{width:min(560px,100%)}
+.mv .idea[data-idea="spark"]{width:100%}
+.magic.phase2 .say{left:0;transform:none;animation:none}
+.magic.phase2 .say.pop{animation:none}
