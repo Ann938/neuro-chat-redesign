@@ -115,8 +115,7 @@ gap: var(--s-gap-elementsExtra, 12px);</pre></div>
     <span class="live anchor" data-status><span class="d"></span><span class="shimmer">Создаю видео · ≈ 20 с</span></span>
     <div class="anchor magic-wrap">${pin(9)}<div class="magic"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
       ${[[12,22],[78,18],[60,62],[28,70],[88,72]].map(([x,y],i)=>`<span class="sp" style="left:${x}%;top:${y}%;animation-delay:${i*.5}s">${I.star}</span>`).join('')}
-      <img class="reveal" src="img/giraffe.jpg" alt=""><span class="play">${I.play}</span>
-      <div class="cap">Жираф на закате, плавный пролёт камеры<small>≈ 20 с</small></div></div></div>
+      <img class="reveal" src="img/giraffe.jpg" alt=""><span class="play">${I.play}</span></div></div>
     <div class="gen-actions" hidden>${actionsAI()}</div>
   </div></div>
 </div></div>
@@ -282,9 +281,9 @@ function runGen(d, fail){
       body.insertAdjacentHTML('beforeend', `<div class="errbox"><span class="ic">${I.warn}</span><b>Не получилось создать видео</b><p>Сервис сейчас перегружен. Обычно помогает повторить через минуту.</p><span class="tok">Токены не списаны</span><button class="btnp" data-retrygen>${I.retry.replace('viewBox','width="18" height="18" viewBox')}Попробовать снова</button></div>`); });
     return;
   }
-  let s = 20; const tick = () => { s -= 2; if (s > 4) { const sh = $('.shimmer', status); if (sh) sh.textContent = `Создаю видео · ≈ ${s} с`; $('.cap small', m).textContent = `≈ ${s} с`; T(700, tick); } };
+  let s = 20; const tick = () => { s -= 2; if (s > 4) { const sh = $('.shimmer', status); if (sh) sh.textContent = `Создаю видео · ≈ ${s} с`;  T(700, tick); } };
   T(700, tick);
-  T(3600, () => { m.classList.add('phase2'); status.innerHTML = '<span class="d"></span><span class="shimmer">Проявляю детали…</span>'; $('.cap', m).firstChild.textContent = 'Проявляю детали…'; });
+  T(3600, () => { m.classList.add('phase2'); status.innerHTML = '<span class="d"></span><span class="shimmer">Проявляю детали…</span>'; });
   T(5600, () => { m.classList.remove('phase2'); m.classList.add('done'); ava.className='ava'; status.innerHTML = '<span style="color:var(--accent)">Видео готово · 0:08</span>'; acts.hidden = false; });
 }
 
