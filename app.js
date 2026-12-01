@@ -46,9 +46,10 @@ const NOTES = [
 ];
 const LONG = 'Текст написан очень длинный, например всё длиннее и длиннее, о нет, он стал длиннее чем одна строка. А теперь добавили фото, видео и файл. А теперь погнали разная вёрстка: заголовок, жирный, зачёркнутый, подчёркнутый. В коде предлагаю сохранить только отступы и писать обычным шрифтом, а ссылки на макеты оставить внизу сообщения — так их проще найти и скопировать.';
 const SRC = [['#2BB673','pikabu.ru','Почему рвутся блины: 5 ошибок, которые делают все','@baker_mom · рейтинг +1 240 · 86 комментариев'],['#FF6B00','eda.ru','Блины на молоке — классический рецепт','Мука, молоко, яйца, сахар — пошаговый рецепт с фото'],['#5060D9','povar.ru','Сколько должно стоять тесто для блинов','15–20 минут достаточно, чтобы клейковина набухла']];
-const st = {view:'after', device:'dv', theme:'light', pins:true};
+const st = {view:'after', device:'dv', theme:'light', pins:false};
 try { Object.assign(st, JSON.parse(localStorage.getItem('ncr')||'{}')); } catch(e){}
 if (st.view !== 'before' && st.view !== 'after') st.view = 'after';
+st.pins = false;
 const save = () => { try{ localStorage.setItem('ncr', JSON.stringify(st)); }catch(e){} };
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
@@ -158,7 +159,6 @@ align-items: flex-start;</pre></div>
 /* ---------- render ---------- */
 function render(){
   $$('.seg').forEach(s => $$('button', s).forEach(b => b.classList.toggle('on', st[s.dataset.key] === b.dataset.v)));
-  $('#pinsToggle').checked = st.pins;
   const stage = $('#stage'); stage.innerHTML = '';
   const views = st.view === 'compare' ? ['before','after'] : [st.view];
   views.forEach(v => {
@@ -172,7 +172,6 @@ function render(){
     if (v === 'after') runGen(d);
   });
   fit();
-  renderNotes();
   save();
 }
 function fit(){
@@ -316,10 +315,6 @@ async function send(d, text){
 
 /* ---------- toolbar ---------- */
 $$('.seg').forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; st[s.dataset.key] = b.dataset.v; render(); }));
-$('#pinsToggle').addEventListener('change', e => { st.pins = e.target.checked; $$('.device').forEach(d => d.classList.toggle('nopins', !st.pins)); save(); });
-$('#replayGen').addEventListener('click', () => $$('.device').forEach(d => runGen(d)));
-const errBtn = document.createElement('button'); errBtn.className='bar-btn'; errBtn.textContent='⚠ Ошибка'; errBtn.style.background='#7a2a3a';
-errBtn.onclick = () => $$('.device').forEach(d => runGen(d, true)); $('.bar-controls').appendChild(errBtn);
 window.addEventListener('resize', fit);
 render();
 })();
