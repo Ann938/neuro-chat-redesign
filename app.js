@@ -48,7 +48,7 @@ const LONG = 'Текст написан очень длинный, наприм�
 const SRC = [['#2BB673','pikabu.ru','Почему рвутся блины: 5 ошибок, которые делают все','@baker_mom · рейтинг +1 240 · 86 комментариев'],['#FF6B00','eda.ru','Блины на молоке — классический рецепт','Мука, молоко, яйца, сахар — пошаговый рецепт с фото'],['#5060D9','povar.ru','Сколько должно стоять тесто для блинов','15–20 минут достаточно, чтобы клейковина набухла']];
 const st = {view:'after', device:'dv', theme:'light', pins:false};
 try { Object.assign(st, JSON.parse(localStorage.getItem('ncr')||'{}')); } catch(e){}
-if (!['before','after','ideas'].includes(st.view)) st.view = 'after';
+if (st.view !== 'before' && st.view !== 'after') st.view = 'after';
 st.pins = false;
 const save = () => { try{ localStorage.setItem('ncr', JSON.stringify(st)); }catch(e){} };
 const $ = (s, r=document) => r.querySelector(s);
@@ -113,8 +113,10 @@ gap: var(--s-gap-elementsExtra, 12px);</pre></div>
   <div class="me" data-msg><div class="bubble anchor">${pin(8)}<div class="voice"><span class="pb">${I.play}</span><span class="wave">${[10,18,26,14,22,30,16,24,12,20,28,14,18,10,22,16].map(h=>`<i style="height:${h}px"></i>`).join('')}</span><small>0:12</small></div><button class="pill-in" data-voice><span>Показать текст</span></button></div></div>
   <div class="ai" data-msg data-gen><span class="ava think">${I.star}</span><div class="body">
     <span class="live anchor" data-status><span class="d"></span><span class="shimmer">Создаю видео · ≈ 20 с</span></span>
-    <div class="anchor magic-wrap">${pin(9)}<div class="magic"></div></div>
-    <div class="genvar"><small>Вариант заглушки:</small><button data-gv="story">1 · Раскадровка</button><button data-gv="noise">2 · Шум → кадр</button><button data-gv="count">3 · Обратный отсчёт</button></div>
+    <div class="anchor magic-wrap">${pin(9)}<div class="magic"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><span class="blob b4"></span>
+      ${[[12,22],[78,18],[60,62],[28,70],[88,72]].map(([x,y],i)=>`<span class="sp" style="left:${x}%;top:${y}%;animation-delay:${i*.5}s">${I.star}</span>`).join('')}
+      <img class="reveal" src="img/giraffe.jpg" alt=""><span class="play">${I.play}</span>
+      <div class="cap">Жираф на закате, плавный пролёт камеры<small>≈ 20 с</small></div></div></div>
     <div class="gen-actions" hidden>${actionsAI()}</div>
   </div></div>
 </div></div>
@@ -164,12 +166,11 @@ function render(){
   document.body.className = 'theme-' + st.theme;
   const v = st.view;
   const d = document.createElement('div');
-  d.className = `device site ${st.device} theme-${st.theme}` + (v === 'ideas' ? ' ideas nopins' : '');
+  d.className = `device site ${st.device} theme-${st.theme}`;
   d.innerHTML = v === 'before' ? before() : after();
   stage.appendChild(d);
-  bind(d, v === 'ideas' ? 'after' : v);
-  if (v === 'ideas') enhanceIdeas(d);
-  if (v !== 'before') runGen(d);
+  bind(d, v);
+  if (v === 'after') runGen(d);
   fit();
   save();
 }
@@ -236,7 +237,6 @@ function bind(d, v){
         document.startViewTransition ? document.startViewTransition(open) : open(); return; }
       if (t.closest('[data-dl]')) { return; }
       if (t.closest('[data-newans]')) { const sc = $('.scroll', d); sc.scrollTop = sc.scrollHeight; return; }
-      if ((b = t.closest('[data-gv]'))) { st.gv = b.dataset.gv; save(); runGen(d); return; }
       if (t.closest('[data-retrygen]')) { runGen(d); return; }
       if ((b = t.closest('[data-go]'))) { if (d._streaming) { d._stop = true; return; } const ta = $('textarea', d); if (ta.value.trim()) { send(d, ta.value.trim()); ta.value=''; ta.style.height=''; updGo(d); } else { b.classList.toggle('on'); } return; }
     } else {
@@ -270,43 +270,22 @@ function updGo(d){
 /* ---------- generation magic ---------- */
 function runGen(d, fail){
   const wrap = $('[data-gen]', d); if (!wrap) return;
-  (wrap._timers||[]).forEach(clearTimeout); wrap._timers = []; cancelAnimationFrame(wrap._raf);
+  (wrap._timers||[]).forEach(clearTimeout); wrap._timers = [];
   const body = $('.body', wrap), ava = $('.ava', wrap);
   const err = $('.errbox', body); if (err) err.remove();
-  const m = $('.magic', body), status = $('[data-status]', body), acts = $('.gen-actions', body);
-  const gv = st.gv || 'story';
-  $$('[data-gv]', body).forEach(x => x.classList.toggle('on', x.dataset.gv === gv));
-  m.style.display = ''; m.className = 'magic v-' + gv; m.style.removeProperty('--p');
-  acts.hidden = true; ava.className = 'ava think';
-  const setStatus = t => { status.innerHTML = `<span class="d"></span><span class="shimmer">${t}</span>`; };
+  let m = $('.magic', body), status = $('[data-status]', body), acts = $('.gen-actions', body);
+  m.style.display=''; m.className = 'magic'; acts.hidden = true; ava.className = 'ava think';
+  status.innerHTML = '<span class="d"></span><span class="shimmer">Создаю видео · ≈ 20 с</span>';
   const T = (ms, f) => wrap._timers.push(setTimeout(f, ms));
-  const DUR = 6400;
-  if (gv === 'story') {
-    m.innerHTML = `<div class="sb">${[0,1,2,3,4,5].map(i => `<i style="--i:${i};background-position:${(i%3)*50}% ${Math.floor(i/3)*100}%"><b>${String(i+1).padStart(2,'0')}</b></i>`).join('')}</div><div class="cap">Жираф на закате, плавный пролёт камеры<small>Раскадровка · 6 сцен</small></div><span class="play">${I.play}</span>`;
-    for (let i = 0; i < 6; i++) T(300 + i*420, () => setStatus(`Рисую раскадровку · кадр ${i+1} из 6`));
-    T(3000, () => { m.classList.add('color'); setStatus('Оживляю кадры…'); });
-    T(4300, () => { m.classList.add('merge'); setStatus('Склеиваю в видео…'); });
-  }
-  if (gv === 'noise') {
-    m.innerHTML = `<img class="nimg" src="img/giraffe.jpg" alt=""><canvas class="grain" width="192" height="108"></canvas><div class="lb t"><span class="rec"><i></i>REC</span><span class="tc">00:00:00</span></div><div class="lb b"><div class="tl"><div class="tlf"></div>${Array.from({length:9},(_,i)=>`<span class="kf" style="left:${(i+1)*10}%"></span>`).join('')}</div></div><span class="play">${I.play}</span>`;
-    const cv = $('canvas', m), cx = cv.getContext('2d'), img = cx.createImageData(cv.width, cv.height); const t0 = performance.now();
-    const loop = (now) => { const p = Math.min(1, (now - t0) / DUR); m.style.setProperty('--p', p.toFixed(3));
-      for (let i = 0; i < img.data.length; i += 4) { const v = Math.random()*255; img.data[i] = v*.85; img.data[i+1] = v*.9; img.data[i+2] = v; img.data[i+3] = 255; }
-      cx.putImageData(img, 0, 0); const tc = $('.tc', m); if (tc) { const f = Math.floor(p*8*24); tc.textContent = `00:00:${String(Math.floor(f/24)).padStart(2,'0')}:${String(f%24).padStart(2,'0')}`; }
-      if (p < 1) wrap._raf = requestAnimationFrame(loop); };
-    wrap._raf = requestAnimationFrame(loop);
-    setStatus('Генерирую кадры из шума…'); T(2400, () => setStatus('Проявляю движение…')); T(4400, () => setStatus('Довожу детали…'));
-  }
-  if (gv === 'count') {
-    m.innerHTML = `<img class="cimg" src="img/giraffe.jpg" alt=""><div class="leader"><span class="ring r1"></span><span class="ring r2"></span><span class="wedge"></span><span class="cross h"></span><span class="cross v"></span><b class="num">5</b></div><div class="scratch"></div><div class="cap">Жираф на закате, плавный пролёт камеры<small>≈ 6 с</small></div><span class="play">${I.play}</span>`;
-    [5,4,3,2,1].forEach((n, i) => T(i*1150, () => { const el = $('.num', m); if (!el) return; el.textContent = n; el.classList.remove('tick'); void el.offsetWidth; el.classList.add('tick'); setStatus(`Создаю видео · ≈ ${n} с`); const c = $('.cap small', m); if (c) c.textContent = `≈ ${n} с`; }));
-  }
   if (fail) {
-    T(2200, () => { m.style.display = 'none'; ava.className = 'ava'; status.innerHTML = '<span style="color:var(--error)">Не получилось создать видео</span>';
-      body.insertAdjacentHTML('beforeend', `<div class="errbox"><span class="ic">${I.warn}</span><b>Не получилось создать видео</b><p>Сервис сейчас перегружен. Обычно помогает повторить через минуту.</p><span class="tok">Токены не списаны</span><button class="btnp" data-retrygen>${I.retry.replace('viewBox','width="18" height="18" viewBox')}Попробовать снова</button></div>`); wrap._timers.forEach(clearTimeout); cancelAnimationFrame(wrap._raf); });
+    T(2200, () => { m.style.display='none'; ava.className='ava'; status.innerHTML = '<span style="color:var(--error)">Не получилось создать видео</span>';
+      body.insertAdjacentHTML('beforeend', `<div class="errbox"><span class="ic">${I.warn}</span><b>Не получилось создать видео</b><p>Сервис сейчас перегружен. Обычно помогает повторить через минуту.</p><span class="tok">Токены не списаны</span><button class="btnp" data-retrygen>${I.retry.replace('viewBox','width="18" height="18" viewBox')}Попробовать снова</button></div>`); });
     return;
   }
-  T(DUR, () => { m.classList.add('done'); ava.className = 'ava'; status.innerHTML = '<span style="color:var(--accent)">Видео готово · 0:08</span>'; acts.hidden = false; if (d.classList.contains('ideas')) burst(m); });
+  let s = 20; const tick = () => { s -= 2; if (s > 4) { const sh = $('.shimmer', status); if (sh) sh.textContent = `Создаю видео · ≈ ${s} с`; $('.cap small', m).textContent = `≈ ${s} с`; T(700, tick); } };
+  T(700, tick);
+  T(3600, () => { m.classList.add('phase2'); status.innerHTML = '<span class="d"></span><span class="shimmer">Проявляю детали…</span>'; $('.cap', m).firstChild.textContent = 'Проявляю детали…'; });
+  T(5600, () => { m.classList.remove('phase2'); m.classList.add('done'); ava.className='ava'; status.innerHTML = '<span style="color:var(--accent)">Видео готово · 0:08</span>'; acts.hidden = false; });
 }
 
 /* ---------- streaming answer ---------- */
@@ -334,127 +313,6 @@ async function send(d, text){
   cur.remove(); if (d._stop) p.insertAdjacentHTML('beforeend', '<span style="color:var(--muted);font-size:14px">— остановлено</span>');
   body.insertAdjacentHTML('beforeend', actionsAI());
   ava.className = 'ava'; d._streaming = false; comp.classList.remove('gen'); updGo(d); follow();
-}
-
-/* ---------- мои идеи ---------- */
-const IDEAS = [
-  ['cont','Продолжения после ответа','Чипы с вопросами-продолжениями — тап сразу отправляет вопрос'],
-  ['ver','Версии ответа','После «Повторить» старый ответ не теряется: переключатель ‹ 2 / 3 ›'],
-  ['sel','Спросить про выделенное','Выделите кусок ответа — появится «Спросить / Объяснить проще / Цитировать»'],
-  ['post','Сделать пост на Пикабу','«Ещё» → «Сделать пост на Пикабу»: ответ становится черновиком поста'],
-  ['src','Пост Пикабу как источник','Источник с Пикабу — карточка поста с автором, рейтингом и комментариями'],
-  ['toc','Оглавление ответа (ДВ)','Мини-карта разделов длинного ответа, подсвечивает текущий'],
-  ['swipe','Свайп — ответить','Потяните сообщение вправо — оно станет цитатой в новом вопросе'],
-  ['dis','Причина дизлайка','👎 открывает быстрые причины — сигнал о качестве модели'],
-  ['voice','Голос в композере','Микрофон: волна реагирует на голос, текст появляется прямо в поле'],
-  ['drop','Дроп-зона на весь экран','Перетащите файл в окно — весь чат станет зоной загрузки'],
-  ['spark','Искры на первой картинке','Один раз после первой генерации — маленький праздник'],
-  ['empty','Пустой чат дышит','Новый чат: плывущие пятна и подсказки, которые сменяют друг друга'],
-];
-const ideaN = k => IDEAS.findIndex(x => x[0] === k) + 1;
-const ideaLabel = k => `<span class="idea-l">💡 Идея ${ideaN(k)} · ${IDEAS[ideaN(k)-1][1]}</span>`;
-function wrapIdea(el, k){ if (!el) return null; const w = document.createElement('div'); w.className = 'idea'; w.dataset.idea = k; el.parentNode.insertBefore(w, el); w.appendChild(el); w.insertAdjacentHTML('afterbegin', ideaLabel(k)); return w; }
-const VERS = ['Вот три десерта на выходные — все готовятся меньше чем за полтора часа. Если нужно быстрее, берите блины: их можно сделать за 30 минут.','Подобрала три десерта, которые успеете приготовить за вечер: блины, шоколадный кекс и яблочный пирог. Самый быстрый — блины, 30 минут.','Если коротко: блины (30 мин), кекс (45 мин) и пирог (1 ч 15 мин). Начните с блинов — это проще всего.'];
-const HINTS = ['Придумай подпись к посту про кота','Нарисуй дракона в стиле аниме','Объясни, как работает ипотека, на пальцах','Сделай таблицу сравнения смартфонов до 30 000 ₽'];
-function burst(m){
-  const host = m.parentElement; const r = host.getBoundingClientRect(), mr = m.getBoundingClientRect();
-  for (let i = 0; i < 16; i++) { const s = document.createElement('span'); s.className = 'burst'; s.innerHTML = I.star; const a = Math.random()*Math.PI*2, dist = 90 + Math.random()*140;
-    s.style.left = (mr.left - r.left + mr.width/2) + 'px'; s.style.top = (mr.top - r.top + mr.height/2) + 'px';
-    s.style.setProperty('--dx', Math.cos(a)*dist + 'px'); s.style.setProperty('--dy', Math.sin(a)*dist + 'px'); s.style.color = ['#FFD15C','#FF7AB8','#8C99FF','#3DD6F5'][i%4]; s.style.animationDelay = (Math.random()*.15)+'s';
-    host.appendChild(s); setTimeout(() => s.remove(), 1400); }
-}
-function enhanceIdeas(d){
-  const isMV = st.device === 'mv';
-  const main = $('.main', d), dockIn = $('.dock-in', d), ta = $('textarea', d);
-  const ai1 = $('.ai', d), body1 = $('.body', ai1);
-  const list = IDEAS.map((x,i) => `<button class="il" data-go-idea="${x[0]}"><span class="n">${i+1}</span><span><b>${x[1]}</b><small>${x[2]}</small></span></button>`).join('');
-  const side = $('.side', d);
-  if (side) side.innerHTML = `<div class="ideas-h">💡 Мои идеи</div><p class="ideas-sub">Сверх задачи. Нажмите на идею — покажу её вживую, или найдите подписи прямо в чате.</p><div class="ilist">${list}</div>`;
-  if (isMV) main.insertAdjacentHTML('beforeend', `<button class="ideafab" data-ideas-sheet>💡 ${IDEAS.length} идей</button>`);
-  const acts = $('.actions', body1);
-  acts.insertAdjacentHTML('afterbegin', `<span class="ver"><button data-ver="-1" aria-label="Предыдущая версия">‹</button><b>3 / 3</b><button data-ver="1" aria-label="Следующая версия">›</button></span>`);
-  d._ver = 2; wrapIdea(acts.parentElement, 'ver');
-  const conts = document.createElement('div'); conts.className = 'conts';
-  conts.innerHTML = ['А без яиц можно?','Сделай список покупок','Что из этого проще всего?'].map(q => `<button data-cont>${q}</button>`).join('');
-  body1.appendChild(conts); wrapIdea(conts, 'cont');
-  const p1 = $('p[data-text]', body1); wrapIdea(p1, 'sel');
-  wrapIdea($('.srcpill', body1), 'src');
-  wrapIdea($('.me .bubble', d), 'swipe');
-  wrapIdea($('.magic', d), 'spark');
-  $('.composer', d).insertAdjacentHTML('beforeend', `<span class="idea-abs">${ideaLabel('voice')}</span>`);
-  if (!isMV) {
-    const targets = [p1, $('h3', body1), $$('p[data-text]', body1)[1], $$('.block', body1)[1], $('.media', body1)];
-    main.insertAdjacentHTML('beforeend', `<nav class="toc idea" data-idea="toc">${ideaLabel('toc')}<b>В этом ответе</b>${['Ответ','Что приготовить','Совет про тесто','Код','Видео'].map((t,i)=>`<a data-toc="${i}">${t}</a>`).join('')}</nav>`);
-    const toc = $('.toc', d), sc = $('.scroll', d);
-    toc.addEventListener('click', e => { const a = e.target.closest('[data-toc]'); if (a) targets[+a.dataset.toc].scrollIntoView({block:'center', behavior:'smooth'}); });
-    const upd = () => { const top = sc.getBoundingClientRect().top + sc.clientHeight*0.35; let cur = 0; targets.forEach((el,i) => { if (el && el.getBoundingClientRect().top < top) cur = i; }); $$('[data-toc]', toc).forEach((a,i) => a.classList.toggle('on', i === cur)); };
-    sc.addEventListener('scroll', upd); upd();
-  }
-  const quote = (text) => { $$('.qbar', d).forEach(x => x.remove()); dockIn.insertAdjacentHTML('afterbegin', `<div class="qbar"><span>↩</span><span class="qt">«${esc(text.slice(0,90))}${text.length>90?'…':''}»</span><button data-unq aria-label="Убрать цитату">${I.close}</button></div>`); ta.focus(); };
-  const pop = document.createElement('div'); pop.className = 'selpop'; pop.innerHTML = `<button data-sel="ask">Спросить про это</button><button data-sel="easy">Объяснить проще</button><button data-sel="q">Цитировать</button>`; pop.hidden = true; d.appendChild(pop);
-  const showPop = () => { const sel = window.getSelection(); const txt = sel && sel.toString().trim();
-    if (!txt || txt.length < 3 || !sel.anchorNode || !$('.scroll', d).contains(sel.anchorNode) || !(sel.anchorNode.parentElement && sel.anchorNode.parentElement.closest('.body'))) { pop.hidden = true; return; }
-    const r = sel.getRangeAt(0).getBoundingClientRect(), dr = d.getBoundingClientRect(); pop.hidden = false; pop._txt = txt;
-    pop.style.left = Math.max(8, Math.min(r.left - dr.left + r.width/2 - pop.offsetWidth/2, d.clientWidth - pop.offsetWidth - 8)) + 'px'; pop.style.top = Math.max(8, r.top - dr.top - pop.offsetHeight - 8) + 'px'; };
-  d.addEventListener('mouseup', () => setTimeout(showPop, 10));
-  d.addEventListener('touchend', () => setTimeout(showPop, 250));
-  const startRec = () => { const c = $('.composer', d); if (c.classList.contains('rec')) return; c.classList.add('rec'); ta.style.display = 'none';
-    const w = document.createElement('div'); w.className = 'recw'; w.innerHTML = `<span class="rd"></span><span class="rt">0:00</span><span class="rb">${Array.from({length:28},()=>'<i></i>').join('')}</span>`; ta.after(w);
-    const go = $('[data-go]', d); go.innerHTML = I.stop; const t0 = Date.now();
-    d._rec = setInterval(() => { $$('.rb i', w).forEach(i => i.style.height = (4 + Math.random()*22) + 'px'); const s = Math.floor((Date.now()-t0)/1000); $('.rt', w).textContent = '0:' + String(s).padStart(2,'0'); }, 110); };
-  const stopRec = () => { const c = $('.composer', d); clearInterval(d._rec); c.classList.remove('rec'); $$('.recw', d).forEach(x => x.remove()); ta.style.display = ''; ta.value = 'Нарисуй жирафа на закате, камера плавно пролетает мимо'; ta.focus(); updGo(d); };
-  const dz = document.createElement('div'); dz.className = 'dropz'; dz.innerHTML = `<div>${ideaLabel('drop')}<span class="dzi">${I.plus}</span><b>Отпустите — Нейро посмотрит</b><small>PDF, таблицы, фото и видео до 50 МБ</small></div>`; d.appendChild(dz);
-  let dc = 0; d.addEventListener('dragenter', e => { e.preventDefault(); dc++; dz.classList.add('on'); }); d.addEventListener('dragover', e => e.preventDefault());
-  d.addEventListener('dragleave', () => { if (--dc <= 0) { dc = 0; dz.classList.remove('on'); } });
-  d.addEventListener('drop', e => { e.preventDefault(); dc = 0; dz.classList.remove('on'); const f = e.dataTransfer.files[0]; quote('Файл: ' + (f ? f.name : 'документ')); });
-  const showEmpty = () => { if ($('.empty', d)) return; main.insertAdjacentHTML('beforeend', `<div class="empty"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span><div class="ein">${ideaLabel('empty')}<span class="ava write" style="width:56px;height:56px">${I.star}</span><h2>О чём сегодня поболтаем?</h2><p class="hint">${HINTS[0]}</p><div class="echips"><button>Создать изображение</button><button>Сгенерировать видео</button><button>Найти на Пикабу</button></div><button class="eback" data-eback>← Вернуться к чату</button></div></div>`);
-    let i = 0; clearInterval(d._hint); d._hint = setInterval(() => { const h = $('.empty .hint', d); if (!h) return clearInterval(d._hint); i = (i+1) % HINTS.length; h.classList.remove('sw'); void h.offsetWidth; h.textContent = HINTS[i]; h.classList.add('sw'); }, 3000); };
-  const openPost = () => { $$('.scrim,.postm,.menu,.sheet', d).forEach(x => x.remove()); const s = document.createElement('div'); s.className = 'scrim'; d.appendChild(s);
-    d.insertAdjacentHTML('beforeend', `<div class="postm">${ideaLabel('post')}<div class="ph"><b>Черновик поста</b><button data-closepost aria-label="Закрыть">${I.close}</button></div><input value="Три десерта на выходные: быстрее, чем кажется"><div class="pb"><p>${VERS[0]}</p><div class="mini">Таблица «Что приготовить» · 3 строки</div><img src="img/giraffe.jpg" alt=""></div><div class="tags"><span>#рецепты</span><span>#десерты</span><span>#выходные</span></div><div class="pf"><button class="btnp" data-closepost>Открыть в редакторе Пикабу</button><button data-closepost class="ghost">Отмена</button></div></div>`);
-    s.onclick = () => $$('.scrim,.postm', d).forEach(x => x.remove()); };
-  const pikaCard = () => { setTimeout(() => { const f = $('.panel .src-i, .sheet .src-i', d); if (!f || f.dataset.card) return; f.dataset.card = 1; f.classList.add('pcard');
-    f.innerHTML = `<span class="n">1</span><div style="flex:1">${ideaLabel('src')}<small><i style="width:14px;height:14px;border-radius:50%;background:#2BB673"></i>pikabu.ru · пост</small><b>Почему рвутся блины: 5 ошибок, которые делают все</b><div class="pmeta"><span class="pa"></span>@baker_mom<span class="pr">+1 240</span><span>💬 86</span></div><p>Главная причина — тесто не постояло. Клейковине нужно 15–20 минут…</p><span class="pread">Читать пост →</span></div>`; }, 20); };
-  const flash = (k) => { const el = $(`[data-idea="${k}"]`, d) || (k === 'dis' && $('[data-idea="ver"]', d)) || (k === 'voice' && $('.composer', d)) || (k === 'post' && $('[data-idea="ver"]', d)); if (!el) return; el.scrollIntoView({block:'center', behavior:'smooth'}); el.classList.remove('flash'); void el.offsetWidth; el.classList.add('flash'); };
-  const runIdea = (k) => {
-    if (k !== 'empty' && k !== 'drop') flash(k);
-    const later = (f, ms) => setTimeout(f, ms || 550);
-    if (k === 'sel') later(() => { const n = $('p[data-text]', body1).lastChild; const txt = n.textContent; const frag = 'их можно сделать за 30 минут'; let a = txt.indexOf(frag); if (a < 0) a = 0; const r = document.createRange(); r.setStart(n, a); r.setEnd(n, Math.min(txt.length, a + frag.length)); const sel = window.getSelection(); sel.removeAllRanges(); sel.addRange(r); showPop(); }, 650);
-    if (k === 'post') later(openPost, 300);
-    if (k === 'src') later(() => $('.srcpill', body1).click(), 600);
-    if (k === 'swipe') later(() => { const b = $('[data-idea="swipe"] .bubble', d); b.style.transition = 'transform .35s'; b.style.transform = 'translateX(70px)'; setTimeout(() => { b.style.transform = ''; quote($('.tx', b).textContent); }, 450); }, 650);
-    if (k === 'dis') later(() => { const btn = $$('[data-like]', $('.actions', body1))[1]; if (!btn.classList.contains('on')) btn.click(); }, 650);
-    if (k === 'voice') later(startRec, 300);
-    if (k === 'drop') { dz.classList.add('on'); setTimeout(() => dz.classList.remove('on'), 2600); }
-    if (k === 'spark') later(() => runGen(d), 500);
-    if (k === 'empty') showEmpty();
-    if (k === 'ver') later(() => $('[data-ver="-1"]', d).click(), 700);
-  };
-  $$('.me .bubble', d).forEach(b => { let x0 = null, dx = 0;
-    b.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse') return; x0 = e.clientX; dx = 0; b.style.transition = 'none'; });
-    b.addEventListener('pointermove', e => { if (x0 === null) return; dx = Math.max(0, Math.min(90, e.clientX - x0)); b.style.transform = `translateX(${dx}px)`; });
-    const end = () => { if (x0 === null) return; b.style.transition = 'transform .25s'; b.style.transform = ''; if (dx > 60) { const t = $('.tx', b); quote(t ? t.textContent : 'Сообщение'); if (navigator.vibrate) navigator.vibrate(10); } x0 = null; };
-    b.addEventListener('pointerup', end); b.addEventListener('pointercancel', end); });
-  d.addEventListener('click', e => {
-    const t = e.target; let b;
-    if ((b = t.closest('[data-go-idea]'))) { runIdea(b.dataset.goIdea); return; }
-    if (t.closest('[data-ideas-sheet]')) { $$('.scrim,.sheet', d).forEach(x => x.remove()); const s = document.createElement('div'); s.className = 'scrim'; d.appendChild(s); const sh = document.createElement('div'); sh.className = 'sheet'; sh.innerHTML = `<div class="hd"></div><h4>💡 Мои идеи · ${IDEAS.length}</h4><div class="ilist">${list}</div>`; d.appendChild(sh); s.onclick = () => { s.remove(); sh.remove(); }; sh.addEventListener('click', ev => { if (ev.target.closest('[data-go-idea]')) { s.remove(); sh.remove(); } }); return; }
-    if ((b = t.closest('[data-ver]'))) { d._ver = Math.max(0, Math.min(2, d._ver + +b.dataset.ver)); const p = $('p[data-text]', body1); p.classList.remove('vsw'); void p.offsetWidth; p.lastChild.textContent = VERS[d._ver]; p.classList.add('vsw'); $('.ver b', d).textContent = `${d._ver+1} / 3`; return; }
-    if ((b = t.closest('[data-cont]'))) { send(d, b.textContent); return; }
-    if ((b = t.closest('[data-sel]'))) { const txt = pop._txt || ''; pop.hidden = true; window.getSelection().removeAllRanges(); if (b.dataset.sel === 'easy') send(d, `Объясни проще: «${txt}»`); else quote(txt); return; }
-    if (t.closest('[data-unq]')) { t.closest('.qbar').remove(); return; }
-    if (t.closest('[data-closepost]')) { $$('.scrim,.postm', d).forEach(x => x.remove()); return; }
-    if (t.closest('[data-eback]')) { clearInterval(d._hint); $('.empty', d).remove(); return; }
-    const tb = $$('.topbar .ib', d)[1]; if (tb && tb.contains(t)) { showEmpty(); return; }
-    if ((b = t.closest('.menu button, .sheet button')) && /Сделать пост/.test(b.textContent)) { setTimeout(openPost, 30); return; }
-    if (t.closest('[data-src]')) { pikaCard(); return; }
-    if ((b = t.closest('[data-like]')) && b.parentElement.tagName === 'SPAN') { const host = b.closest('.idea') || b.closest('.actions');
-      $$('[data-idea="dis"]', d).forEach(x => x.remove());
-      if (b.classList.contains('on')) host.insertAdjacentHTML('afterend', `<div class="idea" data-idea="dis">${ideaLabel('dis')}<div class="reasons"><small>Что не так с ответом?</small><button>Неточно</button><button>Не по теме</button><button>Слишком длинно</button><button>Другое</button></div></div>`);
-      return; }
-    if (t.closest('.reasons button')) { t.closest('.reasons').innerHTML = '<small style="color:var(--accent)">Спасибо! Учтём это в следующих ответах ✓</small>'; return; }
-    if (t.closest('[data-go]')) { if ($('.composer', d).classList.contains('rec')) { stopRec(); return; } if (!ta.value.trim() && !d._streaming) startRec(); return; }
-  });
-  document.addEventListener('mousedown', e => { if (!pop.contains(e.target)) pop.hidden = true; });
 }
 
 /* ---------- toolbar ---------- */
