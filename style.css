@@ -630,11 +630,17 @@ body{overflow:hidden}
 .after:is([data-background="clean"],[data-background="answer"]) .body .block .tshadow{
   background:linear-gradient(to right,transparent,var(--surface));
 }
+.after:is([data-background="clean"],[data-background="answer"]) .body .block:not([data-table]){
+  background:var(--page);
+  border-radius:20px;
+  padding:4px 12px 12px;
+}
 .after:is([data-background="clean"],[data-background="answer"]) .body .block:not([data-table]) .block-h{
-  padding-inline:0;
+  padding:0 0 8px;
 }
 .after:is([data-background="clean"],[data-background="answer"]) .body .block pre{
-  padding:4px 0 0;
+  border-top:1px solid var(--stroke);
+  padding:12px 0 0;
 }
 
 @media (max-width:760px){
