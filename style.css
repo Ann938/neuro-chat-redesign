@@ -584,3 +584,9 @@ body{overflow:hidden}
 .sv-d .cite .pvs,.sv-d .cite .pva{display:none}
 .composer.rec{border-color:var(--error)}
 .composer .micb{color:var(--accent);background:none}
+/* иконки действий под сообщениями — серые (s/icon/secondary), при наведении темнеют */
+.theme-light{--icon2:#B6B8BF;--icon2-h:#292A2E}
+.theme-dark{--icon2:#757880;--icon2-h:#E8EAFF}
+.after .actions .ib,.after .block-h .ib{color:var(--icon2)}
+.after .actions .ib:hover,.after .block-h .ib:hover,.after .actions .ib.on{color:var(--icon2-h)}
+.after .actions .ib.done{color:var(--accent)}
