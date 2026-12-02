@@ -669,3 +669,4 @@ body{overflow:hidden}
 .newans.fresh .na-t{display:inline;font-size:13px;font-weight:500}
 .newans:hover{background:var(--hover)}
 .composer .micb[hidden]{display:none!important}
+.mv .clamp.open{max-height:2000px}
