@@ -668,3 +668,4 @@ body{overflow:hidden}
 .newans.fresh{width:auto;padding:0 14px 0 10px;border-radius:100px;color:var(--accent);gap:6px}
 .newans.fresh .na-t{display:inline;font-size:13px;font-weight:500}
 .newans:hover{background:var(--hover)}
+.composer .micb[hidden]{display:none!important}
