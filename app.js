@@ -41,7 +41,7 @@ const NOTES = [
   ['Голосовое: длительность и «Показать текст»','нашла сама'],
   ['Генерация: цветные пятна → размытое превью → проявление. Живой статус со временем','12'],
   ['«Новый ответ ↓» над композером, если ответ пришёл ниже экрана','нашла сама'],
-  ['Композер — белая карточка с тенью; во время генерации по контуру бежит градиент, кнопка «Стоп»; микрофон ↔ отправить по наличию текста','05'],
+  ['Композер — белая карточка с тенью; во время генерации по контуру бежит градиент, кнопка «Стоп». Микрофон доступен и при набранном тексте — можно дописать голосом','05 · 13'],
   ['Дисклеймер 13 px, бейдж модели кликабельный','нашла сама'],
 ];
 const LONG = 'Текст написан очень длинный, например всё длиннее и длиннее, о нет, он стал длиннее чем одна строка. А теперь добавили фото, видео и файл. А теперь погнали разная вёрстка: заголовок, жирный, зачёркнутый, подчёркнутый. В коде предлагаю сохранить только отступы и писать обычным шрифтом, а ссылки на макеты оставить внизу сообщения — так их проще найти и скопировать.';
@@ -146,7 +146,7 @@ gap: var(--s-gap-elementsExtra, 12px);</pre></div>
   <div class="dock-in">
     <button class="newans" data-newans>${I.arrowDown}Новый ответ</button>
     <div class="composer anchor">${pin(11).replace('class="pin"','class="pin" style="left:-36px;top:12px"')}
-      ${ib('plus','','Прикрепить')}<textarea rows="1" placeholder="${st.device==='mv'?'Спросить Нейро…':'Спросить Пикабу Нейро…'}"></textarea>${ib('filter','','Параметры')}<button class="ib go" data-go aria-label="Голосовой ввод">${I.mic}</button>
+      ${ib('plus','','Прикрепить')}<textarea rows="1" placeholder="${st.device==='mv'?'Спросить Нейро…':'Спросить Пикабу Нейро…'}"></textarea>${ib('filter','','Параметры')}<button class="ib micb" data-mic2 aria-label="Продиктовать" hidden>${I.mic}</button><button class="ib go" data-go aria-label="Голосовой ввод">${I.mic}</button>
     </div>
     <div class="disc anchor">${pin(12).replace('class="pin"','class="pin" style="left:-34px;top:-4px"')}ИИ может ошибаться. Проверяйте важную информацию<span class="mb">Gemini 2.5</span></div>
   </div>
@@ -333,6 +333,9 @@ function bind(d, v){
       if (t.closest('[data-newans]')) { const sc = $('.scroll', d); sc.scrollTop = sc.scrollHeight; return; }
       if ((b = t.closest('[data-gv]'))) { st.gv = b.dataset.gv; save(); runGen(d); return; }
       if (t.closest('[data-retrygen]')) { runGen(d); return; }
+      if (t.closest('[data-mic2]')) { const ta = $('textarea', d), comp = $('.composer', d), go = $('[data-go]', d); d._dict = true; comp.classList.add('rec'); $('[data-mic2]', d).hidden = true; go.innerHTML = I.stop;
+        const add = ' и чтобы камера плавно пролетала мимо'; let i = 0; d._dt = setInterval(() => { ta.value += add[i++] || ''; ta.dispatchEvent(new Event('input')); if (i > add.length) { clearInterval(d._dt); d._dict = false; comp.classList.remove('rec'); updGo(d); } }, 45); return; }
+      if (d._dict && t.closest('[data-go]')) { clearInterval(d._dt); d._dict = false; $('.composer', d).classList.remove('rec'); updGo(d); return; }
       if ((b = t.closest('[data-go]'))) { if (d._streaming) { d._stop = true; return; } const ta = $('textarea', d); if (ta.value.trim()) { send(d, ta.value.trim()); ta.value=''; ta.style.height=''; updGo(d); } else { b.classList.toggle('on'); } return; }
     } else {
       let b;
@@ -359,7 +362,7 @@ const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','
 function updGo(d){
   const ta = $('textarea', d), g = $('[data-go]', d);
   if (d._streaming) { g.innerHTML = I.stop; g.setAttribute('aria-label','Остановить'); return; }
-  const has = ta.value.trim().length > 0;
+  const has = ta.value.trim().length > 0; const m2 = $('[data-mic2]', d); if (m2) m2.hidden = !has || d._dict;
   g.innerHTML = has ? I.send : I.mic; g.setAttribute('aria-label', has ? 'Отправить' : 'Голосовой ввод');
 }
 

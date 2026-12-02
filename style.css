@@ -582,3 +582,5 @@ body{overflow:hidden}
 .stc.more{color:var(--cite-tx)}
 .fnn{background:var(--cite-bg);color:var(--cite-tx)}
 .sv-d .cite .pvs,.sv-d .cite .pva{display:none}
+.composer.rec{border-color:var(--error)}
+.composer .micb{color:var(--accent);background:none}
