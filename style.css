@@ -671,3 +671,6 @@ body{overflow:hidden}
 .composer .micb[hidden]{display:none!important}
 .mv .clamp.open{max-height:2000px}
 .mv .pin{display:none!important}
+/* по эталону ДВ-макета: иконки 24 в шапках таблиц/кода тоже серые; play на видео 40/24 */
+.after .block-h .ib{color:var(--icon2)}
+.media .play,.magic .play{width:40px;height:40px}
