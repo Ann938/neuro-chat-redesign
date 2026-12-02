@@ -611,3 +611,6 @@ body{overflow:hidden}
 .before .bnew{position:absolute;top:20px;right:24px;z-index:5;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#5B86FF,#3D4CBF);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(61,76,191,.3)}
 .mv .before .bnew{display:none}
 .before .files img{object-fit:cover;border:0}
+/* иконки действий — s/icon/primary */
+.theme-light{--icon2:#757880}
+.theme-dark{--icon2:#B6B8BF}
