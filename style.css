@@ -547,3 +547,6 @@ body{overflow:hidden}
 .sheet .gs-b{max-height:70vh;padding:0}
 @media (max-width:1200px){.main.withsrc .scroll,.main.withsrc .dock{margin-right:0}}
 .cite.flip .pv{left:auto;right:0}
+.cite .pvall{display:none}
+.pvfoot{justify-content:flex-end}
+.pvfoot:not(:has(.pvnav)){display:none}
