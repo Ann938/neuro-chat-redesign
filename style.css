@@ -670,3 +670,4 @@ body{overflow:hidden}
 .newans:hover{background:var(--hover)}
 .composer .micb[hidden]{display:none!important}
 .mv .clamp.open{max-height:2000px}
+.mv .pin{display:none!important}
