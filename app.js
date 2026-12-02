@@ -45,7 +45,24 @@ const NOTES = [
   ['Дисклеймер 13 px, бейдж модели кликабельный','нашла сама'],
 ];
 const LONG = 'Текст написан очень длинный, например всё длиннее и длиннее, о нет, он стал длиннее чем одна строка. А теперь добавили фото, видео и файл. А теперь погнали разная вёрстка: заголовок, жирный, зачёркнутый, подчёркнутый. В коде предлагаю сохранить только отступы и писать обычным шрифтом, а ссылки на макеты оставить внизу сообщения — так их проще найти и скопировать.';
-const SRC = [['#2BB673','pikabu.ru','Почему рвутся блины: 5 ошибок, которые делают все','@baker_mom · рейтинг +1 240 · 86 комментариев'],['#FF6B00','eda.ru','Блины на молоке — классический рецепт','Мука, молоко, яйца, сахар — пошаговый рецепт с фото'],['#5060D9','povar.ru','Сколько должно стоять тесто для блинов','15–20 минут достаточно, чтобы клейковина набухла']];
+const SRC = [
+  {n:1, type:'pikabu', d:'pikabu.ru', c:'#2BB673', t:'Почему рвутся блины: 5 ошибок, которые делают все', sn:'Главная причина — тесто не постояло. Клейковине нужно 15–20 минут, чтобы набухнуть…', au:'@baker_mom', r:'+1 240', cm:86},
+  {n:2, type:'pikabu', d:'pikabu.ru', c:'#2BB673', t:'Мой рецепт тонких блинов, который не подводит 10 лет', sn:'Секрет в кипятке и в том, что тесто отдыхает, пока греется сковорода…', au:'@vkusno_i_tochka', r:'+3 512', cm:214},
+  {n:3, type:'site', d:'eda.ru', c:'#FF6B00', t:'Блины на молоке — классический рецепт', sn:'Мука, молоко, яйца, сахар — пошаговый рецепт с фото, 30 минут.'},
+  {n:4, type:'site', d:'povar.ru', c:'#5060D9', t:'Шоколадный кекс за 45 минут', sn:'Простой кекс в духовке: какао, яйца, мука, сахар, разрыхлитель.'},
+  {n:5, type:'video', d:'youtube.com', c:'#E5594C', t:'Яблочный пирог из слоёного теста — видео', sn:'Видео-рецепт, 12:40 · 1,2 млн просмотров'},
+  {type:'pikabu', d:'pikabu.ru', c:'#2BB673', t:'Блины-кружева: почему не получаются дырочки', sn:'Разобрался, какая сода и какая температура нужны…', au:'@kitchen_lab', r:'+640', cm:41},
+  {type:'pikabu', d:'pikabu.ru', c:'#2BB673', t:'Пирог за 5 минут работы — проверено на семье', sn:'Слоёное тесто, яблоки, корица и немного терпения…', au:'@mama_pechet', r:'+2 108', cm:132},
+  {type:'site', d:'eda.ru', c:'#FF6B00', t:'Кекс в микроволновке за 5 минут', sn:'Быстрый вариант для тех, у кого нет духовки.'},
+  {type:'site', d:'eda.ru', c:'#FF6B00', t:'Сколько хранить тесто для блинов в холодильнике', sn:'До суток в закрытой посуде, перед жаркой перемешать.'},
+  {type:'site', d:'gastronom.ru', c:'#B26BFF', t:'10 десертов на выходные', sn:'Подборка простых десертов от редакции.'},
+  {type:'site', d:'povar.ru', c:'#5060D9', t:'Яблочный пирог: 7 рецептов', sn:'Шарлотка, пирог на кефире, слоёный и другие.'},
+  {type:'site', d:'food.ru', c:'#2B9AF3', t:'Почему кекс опадает после духовки', sn:'Три причины и как их избежать.'},
+];
+const SRC_BY_N = n => SRC.find(x => x.n === n);
+const favi = (c, ic) => `<i class="fv" style="background:${c}">${ic||''}</i>`;
+const citeChip = (ns, pinN) => { const list = ns.map(SRC_BY_N); const f = list[0];
+  return `<span class="cite anchor" data-cite="${ns.join(',')}">${pinN?pin(pinN):''}${favi(f.c)}${f.d}${list.length>1?`<b>+${list.length-1}</b>`:''}<span class="pv" data-i="0">${list.map((x,i)=>`<span class="pvi" ${i?'hidden':''}><small>${favi(x.c)}${x.d}${x.type==='pikabu'?` · ${x.au} · <em class="rt">${x.r}</em>`:''}</small><b>${x.t}</b>${x.sn}</span>`).join('')}<span class="pvfoot"><span class="pvall" data-allsrc="${ns[0]}">Все источники · ${SRC.length} ↓</span>${list.length>1?`<span class="pvnav"><span data-pv="-1">‹</span><em>1 / ${list.length}</em><span data-pv="1">›</span></span>`:''}</span></span></span>`; };
 const st = {view:'after', device:'dv', theme:'light', pins:false};
 try { Object.assign(st, JSON.parse(localStorage.getItem('ncr')||'{}')); } catch(e){}
 if (st.view !== 'before' && st.view !== 'after') st.view = 'after';
@@ -85,19 +102,19 @@ const after = () => `<div class="app after">${side()}<div class="main">${topbar(
     <div class="body">
       <button class="think-t anchor" data-think>${pin(2)}<span>Думала 14 с · 15 шагов</span>${I.down}</button>
       <div class="timeline"><div><b>Поиск в интернете</b>Нашла 12 рецептов на pikabu.ru и eda.ru</div><div><b>Мышление</b>Сравниваю время готовки и сложность</div><div><b>Поиск по Пикабу</b>Смотрю посты с рейтингом выше 500</div><div><b>Мышление</b>Отбираю три самых быстрых</div><div><b>Составляю таблицу</b></div><div class="more">Показать ещё 10</div></div>
-      <p class="anchor" data-text>${pin(3)}Вот три десерта на выходные — все готовятся меньше чем за полтора часа. Если нужно быстрее, берите блины: их можно сделать за 30 минут.</p>
+      <p class="anchor" data-text>${pin(3)}Вот три десерта на выходные — все готовятся меньше чем за полтора часа. Если нужно быстрее, берите блины: их можно сделать за 30 минут. ${citeChip([1,2,3])}</p>
       <h3>Что приготовить</h3>
       <div class="block anchor" data-table>${pin(4)}
-        <div class="block-h"><span>Таблица</span>${ib('copy','data-copy-block','Копировать таблицу')}${ib('download','data-dl','Скачать .xlsx')}${ib('full','data-full','На весь экран')}</div>
+        <div class="block-h"><span>Таблица ${citeChip([3,4,5])}</span>${ib('copy','data-copy-block','Копировать таблицу')}${ib('download','data-dl','Скачать .xlsx')}${ib('full','data-full','На весь экран')}</div>
         <div class="tscroll"><table><tr><th>Десерт</th><th>Время</th><th>Ингредиенты</th><th>Сложность</th></tr><tr><td>Классические блины</td><td>30 мин</td><td>Мука, яйца, молоко, сахар</td><td>легко</td></tr><tr><td>Шоколадный кекс</td><td>45 мин</td><td>Яблоки, корица, слоёное тесто</td><td>сложно</td></tr><tr><td>Яблочный пирог</td><td>1 ч 15 мин</td><td>Яблоки, корица, слоёное тесто</td><td>сложно</td></tr></table><div class="tshadow"></div></div>
       </div>
-      <p data-text>Главное — дать тесту для блинов постоять 15–20 минут: клейковина набухнет, и блины не будут рваться. <span class="cite anchor" data-src="0">${pin(5)}<i style="background:#2BB673"></i>pikabu.ru<span class="pv"><small>pikabu.ru · @baker_mom · рейтинг +1 240</small><b>Почему рвутся блины: 5 ошибок, которые делают все</b>Главная причина — тесто не постояло. Клейковине нужно 15–20 минут…</span></span></p>
+      <p data-text>Главное — дать тесту для блинов постоять 15–20 минут: клейковина набухнет, и блины не будут рваться. ${citeChip([1],5)}</p>
       <div class="block"><div class="block-h"><span>css</span>${ib('copy','data-copy-block','Копировать код')}</div><pre>display: flex;
 padding: var(--table-vertical, 12px);
 align-items: flex-start;
 gap: var(--s-gap-elementsExtra, 12px);</pre></div>
       <div class="media"><img src="img/giraffe.jpg" alt="Жирафы в саванне"><span class="play">${I.play}</span></div>
-      <button class="srcpill anchor" data-src="-1">${pin(6)}<span class="stk"><i style="background:#2BB673"></i><i style="background:#FF6B00"></i><i style="background:#5060D9"></i></span>3 источника</button>
+      <button class="srcpill anchor" data-src="-1">${pin(6)}<span class="stk"><i style="background:#2BB673"></i><i style="background:#FF6B00"></i><i style="background:#E5594C"></i></span><span class="srcpill-t">12 источников</span></button>
       <div class="anchor">${pin(7)}${actionsAI()}</div>
     </div>
   </div>
@@ -201,7 +218,33 @@ function bind(d, v){
   const exportItems = (mv) => mv
     ? `<h4>Ответ Нейро</h4><button>${I.copy}Копировать текст</button><button>${I.md}Копировать Markdown</button><hr><button>${I.doc}Скачать PDF</button><button>${I.doc}Скачать Word</button><button>${I.post}Сделать пост на Пикабу</button><hr><button>${I.link}Поделиться ссылкой</button>`
     : `<div class="g">Копировать</div><button>${I.copy}Как текст</button><button>${I.md}Как Markdown</button><hr><div class="g">Скачать</div><button>${I.doc}PDF</button><button>${I.doc}Word (.docx)</button><button>${I.md}Markdown (.md)</button><hr><button>${I.post}Сделать пост на Пикабу</button><button>${I.link}Поделиться ссылкой</button>`;
-  const srcHTML = (focus) => SRC.map((s,i)=>`<div class="src-i" style="${i===focus?'background:var(--hover)':''}"><span class="n">${i+1}</span><div><small><i style="width:14px;height:14px;border-radius:50%;background:${s[0]}"></i>${s[1]}</small><b>${s[2]}</b><p>${s[3]}</p></div></div>`).join('');
+  const srcItem = (x) => `<div class="src-i${x.type==='pikabu'?' pk':''}" data-sn="${x.n||''}">${x.n?`<span class="n">${x.n}</span>`:''}<div class="sb"><small>${favi(x.c, x.type==='video'?'▶':'')}${x.d}${x.type==='pikabu'?' · пост':''}${x.type==='video'?' · видео':''}</small><b>${x.t}</b>${x.type==='pikabu'?`<div class="pmeta"><span class="pa"></span>${x.au}<em class="rt">${x.r}</em><span class="cm">${x.cm} комм.</span></div>`:''}<p>${x.sn}</p></div></div>`;
+  const srcBody = (flt, more) => { const L = SRC.filter(x => flt==='all' || x.type===flt); const cited = L.filter(x => x.n), seen = L.filter(x => !x.n);
+    const cnt = k => SRC.filter(x => k==='all' || x.type===k).length;
+    const groups = {}; seen.forEach(x => (groups[x.d] = groups[x.d] || []).push(x));
+    const seenRows = Object.values(groups).flatMap(g => g.length > 1 ? [g[0], {grp:true, d:g[0].d, c:g[0].c, k:g.length-1}] : g);
+    const shown = more ? seenRows : seenRows.slice(0, 3);
+    return `<div class="sfilt">${[['all','Все'],['pikabu','Пикабу'],['site','Сайты'],['video','Видео']].map(([k,l])=>`<span class="sf${k===flt?' on':''}" data-sf="${k}">${l} <em>${cnt(k)}</em></span>`).join('')}</div>
+      ${cited.length?`<div class="ssec">В ответе · ${cited.length}</div>${cited.map(srcItem).join('')}`:''}
+      ${seen.length?`<div class="ssec">Ещё просмотрено · ${seen.length}</div>${shown.map(x => x.grp ? `<div class="sgrp">${favi(x.c)}ещё ${x.k} ${x.k===1?'страница':'страницы'} с ${x.d}</div>` : srcItem(x)).join('')}${!more && seenRows.length>3?`<span class="smore" data-smore>Показать ещё ${seenRows.length-3}</span>`:''}`:''}`; };
+  const srcCard = (x) => `<div class="scard${x.type==='pikabu'?' pk':''}" data-sn="${x.n||''}"><small><span class="n">${x.n}</span>${favi(x.c, x.type==='video'?'▶':'')}${x.d}</small><b>${x.t}</b>${x.type==='pikabu'?`<div class="pmeta"><span class="pa"></span>${x.au}<em class="rt">${x.r}</em><span class="cm">${x.cm} комм.</span></div>`:`<p>${x.sn}</p>`}</div>`;
+  const srcRow = (x) => x.grp ? `<div class="sgrp">${favi(x.c)}ещё ${x.k} ${x.k===1?'страница':'страницы'} с ${x.d}</div>` : `<div class="srow" data-sn="">${favi(x.c, x.type==='video'?'▶':'')}<span class="sd">${x.d}</span><span class="st">${x.t}</span>${x.type==='pikabu'?`<em class="rt">${x.r}</em>`:''}</div>`;
+  const srcInline = (flt, more) => { const L = SRC.filter(x => flt==='all' || x.type===flt); const cited = L.filter(x => x.n), seen = L.filter(x => !x.n);
+    const cnt = k => SRC.filter(x => k==='all' || x.type===k).length;
+    const groups = {}; seen.forEach(x => (groups[x.d] = groups[x.d] || []).push(x));
+    const rows = Object.values(groups).flatMap(g => g.length > 1 ? [g[0], {grp:true, d:g[0].d, c:g[0].c, k:g.length-1}] : g);
+    const shown = more ? rows : rows.slice(0, 3);
+    return `<div class="sihead"><b>Источники · ${SRC.length}</b><div class="sfilt">${[['all','Все'],['pikabu','Пикабу'],['site','Сайты'],['video','Видео']].map(([k,l])=>`<span class="sf${k===flt?' on':''}" data-sf="${k}">${l} <em>${cnt(k)}</em></span>`).join('')}</div></div>
+      ${cited.length?`<div class="ssec">В ответе · ${cited.length}</div><div class="scards">${cited.map(srcCard).join('')}</div>`:''}
+      ${seen.length?`<div class="ssec">Ещё просмотрено · ${seen.length}</div><div class="srows">${shown.map(srcRow).join('')}</div>${!more && rows.length>3?`<span class="smore" data-smore>Показать ещё ${rows.length-3}</span>`:''}`:''}`; };
+  const openInline = (n) => { const pill = $('.srcpill', d); let box = $('.sinline', d);
+    if (!box) { pill.insertAdjacentHTML('afterend', `<div class="sinline sbox" data-mode="inline" data-f="all">${srcInline('all', false)}</div>`); box = $('.sinline', d);
+      box.addEventListener('mouseover', ev => { const it = ev.target.closest('[data-sn]'); $$('.cite.hl', d).forEach(c => c.classList.remove('hl')); if (it && it.dataset.sn) $$('[data-cite]', d).filter(c => c.dataset.cite.split(',').includes(it.dataset.sn)).forEach(c => c.classList.add('hl')); });
+      box.addEventListener('mouseleave', () => $$('.cite.hl', d).forEach(c => c.classList.remove('hl'))); }
+    pill.classList.add('open'); $('.srcpill-t', pill).textContent = 'Скрыть источники';
+    if (n) { box.scrollIntoView({block:'center', behavior:'smooth'}); setTimeout(() => { const it = box.querySelector(`[data-sn="${n}"]`); if (it) { it.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'}); it.classList.remove('flash'); void it.offsetWidth; it.classList.add('flash'); } }, 350); } };
+  const closeInline = () => { const box = $('.sinline', d); if (box) box.remove(); const pill = $('.srcpill', d); pill.classList.remove('open'); $('.srcpill-t', pill).textContent = `${SRC.length} источников`; };
+  const srcFocus = (box, n) => { if (!n) return; const it = box.querySelector(`[data-sn="${n}"]`); if (it) { it.scrollIntoView({block:'center'}); it.classList.remove('flash'); void it.offsetWidth; it.classList.add('flash'); } };
 
   d.addEventListener('click', e => {
     const t = e.target;
@@ -225,7 +268,21 @@ function bind(d, v){
         m.onclick = ev => { if (ev.target.closest('button')) closeOv(); };
         setTimeout(()=>document.addEventListener('click', function h(ev){ if(!m.contains(ev.target)){ m.remove(); document.removeEventListener('click',h);} }),0);
         return; }
-      if ((b = t.closest('[data-src]'))) {
+      if ((b = t.closest('[data-pv]'))) { e.stopPropagation(); const pv = b.closest('.pv'); const items = $$('.pvi', pv); let i = (+pv.dataset.i + +b.dataset.pv + items.length) % items.length; pv.dataset.i = i; items.forEach((x,k) => x.hidden = k!==i); $('.pvnav em', pv).textContent = `${i+1} / ${items.length}`; return; }
+      if ((b = t.closest('[data-sf]'))) { const box = b.closest('.sbox'); box.dataset.f = b.dataset.sf; box.innerHTML = (box.dataset.mode==='inline'?srcInline:srcBody)(box.dataset.f, false); return; }
+      if (t.closest('[data-smore]')) { const box = t.closest('.sbox'); box.innerHTML = (box.dataset.mode==='inline'?srcInline:srcBody)(box.dataset.f||'all', true); return; }
+      if ((b = t.closest('[data-allsrc]'))) { e.stopPropagation(); $$('.cite.open', d).forEach(c => c.classList.remove('open')); if (isMV) { b.closest('.cite').click(); return; } openInline(+b.dataset.allsrc); return; }
+      if (!isMV && t.closest('.cite .pv')) { return; }
+      if (!isMV && (b = t.closest('[data-cite]'))) { const was = b.classList.contains('open'); $$('.cite.open', d).forEach(c => c.classList.remove('open')); if (!was) b.classList.add('open'); return; }
+      if (!isMV && (b = t.closest('.srcpill'))) { $('.sinline', d) ? closeInline() : openInline(); return; }
+      if ((b = t.closest('[data-cite]')) || (b = t.closest('[data-src]'))) {
+        const ns = b.dataset.cite ? b.dataset.cite.split(',').map(Number) : []; const f = ns[0];
+        const head = `<div class="shead"><b>Источники · ${SRC.length}</b>${isMV?'':ib('close','data-closep','Закрыть')}</div><div class="sbox" data-f="all">${srcBody('all', false)}</div>`;
+        if (isMV) { sheet(head); const sh = $('.sheet', d); sh.classList.add('ssheet'); srcFocus(sh, f); return; }
+        closeOv(); const pnl = document.createElement('div'); pnl.className='panel spanel'; pnl.innerHTML = head; d.appendChild(pnl); srcFocus(pnl, f);
+        pnl.addEventListener('mouseover', ev => { const it = ev.target.closest('[data-sn]'); $$('.cite.hl', d).forEach(c => c.classList.remove('hl')); if (it && it.dataset.sn) $$('[data-cite]', d).filter(c => c.dataset.cite.split(',').includes(it.dataset.sn)).forEach(c => c.classList.add('hl')); });
+        return; }
+      if (false) {
         const f = +b.dataset.src;
         if (isMV) { sheet(`<h4>Источники · 3</h4>${srcHTML(f)}`); return; }
         closeOv(); const pnl = document.createElement('div'); pnl.className='panel'; pnl.innerHTML = `<div style="display:flex;align-items:center"><b style="flex:1;font-size:17px">Источники · 3</b>${ib('close','data-closep','Закрыть')}</div>${srcHTML(f)}`; d.appendChild(pnl); return; }

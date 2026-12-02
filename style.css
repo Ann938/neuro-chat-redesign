@@ -387,3 +387,81 @@ body{overflow:hidden}
 .topbar .ib{width:44px;height:44px}
 .magic .play,.media .play{width:40px;height:40px}
 .magic .play svg,.media .play svg{width:24px;height:24px}
+
+/* ---------- источники: много ---------- */
+.cite{cursor:pointer;transition:box-shadow .2s}
+.cite .fv,.src-i .fv,.sgrp .fv{width:14px;height:14px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:8px;font-style:normal;vertical-align:-2px;flex:none}
+.cite b{font-weight:600;margin-left:1px}
+.cite.hl{box-shadow:0 0 0 2px var(--accent)}
+.block-h .cite{margin-left:6px;vertical-align:1px}
+.cite .pv{cursor:default}
+.cite .pvi small{display:flex;gap:6px;align-items:center}
+.rt{font-style:normal;color:#1E7B45;font-weight:600}
+.theme-dark .rt{color:#5FD38D}
+.pvnav{display:flex;gap:10px;align-items:center;justify-content:flex-end;margin-top:8px;color:var(--muted);font-size:12px}
+.pvnav em{font-style:normal}
+.pvnav span{width:24px;height:24px;border-radius:8px;display:grid;place-items:center;color:var(--accent);font-size:16px;cursor:pointer}
+.pvnav span:hover{background:var(--hover)}
+.spanel{overflow:hidden;gap:0;padding:16px 8px 8px}
+.shead{display:flex;align-items:center;padding:0 8px 8px}
+.shead b{flex:1;font-size:17px}
+.sbox{overflow-y:auto;flex:1;display:flex;flex-direction:column;gap:2px;padding:0 4px}
+.sfilt{display:flex;gap:6px;flex-wrap:wrap;padding:4px 4px 10px}
+.sf{padding:6px 12px;border-radius:100px;background:var(--hover);font-size:13px;font-weight:500;color:var(--text2);cursor:pointer}
+.sf em{font-style:normal;color:var(--muted);margin-left:2px}
+.sf.on{background:var(--primary);color:#fff}
+.sf.on em{color:#C9CEFF}
+.ssec{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:12px 8px 6px}
+.src-i .sb{flex:1;min-width:0}
+.src-i .sb b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.src-i .sb p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.src-i:not(:has(.n)) .sb{padding-left:36px}
+.src-i.pk{background:linear-gradient(var(--card),var(--card)) padding-box;border:1px solid var(--stroke)}
+.src-i.flash{animation:sflash 1.6s ease}
+@keyframes sflash{0%,60%{background:var(--hover);box-shadow:0 0 0 2px var(--accent) inset}100%{box-shadow:none}}
+.sgrp{display:flex;gap:8px;align-items:center;padding:4px 12px 10px 48px;font-size:13px;color:var(--muted)}
+.smore{display:block;padding:10px 12px;color:var(--accent);font-weight:500;font-size:14px;cursor:pointer}
+.ssheet{max-height:82%;display:flex;flex-direction:column}
+.ssheet .shead{padding:4px 12px 8px}
+
+/* ---------- источники: инлайн на ДВ ---------- */
+.cite .pv{pointer-events:none}
+.cite:hover .pv,.cite.open .pv{opacity:1;transform:none;pointer-events:auto}
+.cite .pv::before{content:'';position:absolute;left:0;right:0;top:-10px;height:10px}
+.cite.open{box-shadow:0 0 0 2px var(--accent)}
+.after .body .cite .pin{left:auto;right:-12px;top:-20px}
+.pvfoot{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-top:10px;padding-top:8px;border-top:1px solid var(--stroke)}
+.pvall{color:var(--accent);font-weight:500;font-size:13px;cursor:pointer}
+.pvfoot .pvnav{margin:0}
+.pmeta{display:flex;align-items:center;gap:8px;font-size:13px;color:var(--text2);margin:4px 0}
+.pmeta .pa{width:18px;height:18px;border-radius:50%;background:linear-gradient(135deg,#FFB86B,#FF7AB8);flex:none}
+.pmeta .rt{background:#E3F5E9;padding:0 8px;border-radius:100px}
+.theme-dark .pmeta .rt{background:rgba(95,211,141,.15)}
+.srcpill.open{background:var(--hover)}
+.sinline{display:flex;flex-direction:column;gap:2px;padding:14px;border:1px solid var(--stroke);border-radius:16px;background:var(--card);animation:fadein .25s}
+.sihead{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:0 2px 4px}
+.sihead b{font-size:16px;margin-right:auto}
+.sihead .sfilt{padding:0}
+.sinline .ssec{padding:10px 2px 6px}
+.scards{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+.scard{flex:0 0 220px;scroll-snap-align:start;display:flex;flex-direction:column;gap:4px;padding:12px;border-radius:12px;background:var(--surface);border:1px solid var(--stroke);cursor:pointer;transition:border-color .15s,transform .15s}
+.scard:hover{border-color:var(--accent);transform:translateY(-2px)}
+.scard small{display:flex;align-items:center;gap:6px;font-size:12px;color:var(--muted)}
+.scard small .n{width:18px;height:18px;border-radius:50%;background:var(--stroke);color:var(--accent);font-size:11px;font-weight:600;display:grid;place-items:center}
+.scard b{font-size:14px;line-height:20px;font-weight:500;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.scard p{font-size:12px;line-height:16px;color:var(--text2);display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.scard.pk{background:var(--card)}
+.scard.flash{animation:sflash 1.6s ease}
+.srows{display:flex;flex-direction:column}
+.srow{display:flex;align-items:center;gap:8px;padding:8px 6px;border-radius:10px;font-size:14px;cursor:pointer;min-width:0}
+.srow:hover{background:var(--hover)}
+.srow .sd{color:var(--muted);flex:none;width:96px;font-size:13px}
+.srow .st{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.srow .rt{font-size:12px}
+.sinline .sgrp{padding:0 6px 6px 128px}
+.sinline .smore{padding:8px 6px 0}
+.pmeta{flex-wrap:nowrap;white-space:nowrap;min-width:0}
+.pmeta .rt{white-space:nowrap}
+.pmeta .cm{color:var(--muted)}
+.scard .pmeta{font-size:12px;gap:6px;overflow:hidden}
+.after .body .cite .pin{right:-32px;top:-4px}
