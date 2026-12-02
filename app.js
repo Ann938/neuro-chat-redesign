@@ -30,20 +30,6 @@ const I = {
   mail:'<svg viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="3" y="5" width="14" height="10" rx="2"/><path d="M3.5 6l6.5 5 6.5-5"/></svg>',
   warn:'<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="4" width="16" height="16" rx="4"/><path d="M12 8.5v4.5M12 16v.01"/></svg>',
 };
-const NOTES = [
-  ['Вложения внутри бабла; длинный текст свёрнут с затуханием и кнопкой «Развернуть», без счётчика символов','07 · 11'],
-  ['Рассуждения свёрнуты в спокойную серую строку «Работа заняла 14 с ›», по клику — таймлайн; длинные описания шагов — 2 строки + «ещё»','10'],
-  ['Ответ без бабла, как статья. Текст 16/24 вместо 14/20','01 · 04'],
-  ['Таблица — блок внутри ответа: своя поверхность, копировать / скачать / на весь экран','04'],
-  ['Сноска как в ChatGPT: серая плашка с кружком-логотипом сайта у фразы, по ховеру — короткая карточка','06'],
-  ['Источники свёрнуты в плашку со стопкой favicon, по клику — панель (ДВ) или шторка (МВ)','06'],
-  ['Одна панель действий на весь ответ: 36 px ДВ / 44 px МВ, галочка при копировании, отдельная кнопка экспорта','02 · 03 · 08'],
-  ['Голосовое: длительность и «Показать текст»','нашла сама'],
-  ['Генерация: цветные пятна → размытое превью → проявление. Живой статус со временем','12'],
-  ['«Новый ответ ↓» над композером, если ответ пришёл ниже экрана','нашла сама'],
-  ['Композер — белая карточка с тенью; во время генерации по контуру бежит градиент, кнопка «Стоп». Микрофон доступен и при набранном тексте — можно дописать голосом','05 · 13'],
-  ['Дисклеймер 13 px, бейдж модели кликабельный','нашла сама'],
-];
 const LONG = 'Текст написан очень длинный, например всё длиннее и длиннее, о нет, он стал длиннее чем одна строка. А теперь добавили фото, видео и файл. А теперь погнали разная вёрстка: заголовок, жирный, зачёркнутый, подчёркнутый. В коде предлагаю сохранить только отступы и писать обычным шрифтом, а ссылки на макеты оставить внизу сообщения — так их проще найти и скопировать.';
 const SRC = [
   {n:1, type:'pikabu', d:'pikabu.ru', c:'#2BB673', t:'Почему рвутся блины: 5 ошибок, которые делают все', sn:'Главная причина — тесто не постояло. Клейковине нужно 15–20 минут, чтобы набухнуть…', au:'@baker_mom', r:'+1 240', cm:86},
@@ -67,18 +53,17 @@ const srcListA = (more) => { const L = [...SRC.filter(x=>x.n), ...SRC.filter(x=>
   return `<div class="slist">${srcRows(sh)}${!more?`<span class="smore" data-slmore>Ещё ${L.length-5} источников</span>`:''}</div>`; };
 const srcListB = (more) => { const c = SRC.filter(x=>x.n), o = SRC.filter(x=>!x.n);
   return `<div class="slist fnotes"><ol>${c.map(x=>`<li data-sn="${x.n}"><span class="fnn">${x.n}</span><span class="sl-t">${x.t}</span><span class="sl-d">${x.d}${x.type==='pikabu'?` · <em class="rt">${x.r}</em>`:''}</span></li>`).join('')}</ol>${more?`<div class="fn-sub">Также просмотрено</div>${srcRows(o)}`:`<span class="smore" data-slmore>Также просмотрено · ${o.length}</span>`}</div>`; };
-const citeChip = (ns, pinN) => { const list = ns.map(SRC_BY_N); const f = list[0];
-  return `<span class="cite anchor" data-cite="${ns.join(',')}">${pinN?pin(pinN):''}<span class="cd">${favi(f.c)}${f.d}${list.length>1?`<b>+${list.length-1}</b>`:''}</span><span class="cn">${ns.join(', ')}</span><span class="cg">${favi(f.c)}${f.d.replace(/\.(ru|com)$/,'')}${list.length>1?` +${list.length-1}`:''}</span><span class="pv" data-i="0">${list.map((x,i)=>`<span class="pvi" ${i?'hidden':''}><small>${favi(x.c)}${x.d}<span class="pva">${x.type==='pikabu'?` · ${x.au} · <em class="rt">${x.r}</em>`:''}</span></small><b>${x.t}</b><span class="pvs">${x.sn}</span></span>`).join('')}<span class="pvfoot"><span class="pvall" data-allsrc="${ns[0]}">Все источники · ${SRC.length} ↓</span>${list.length>1?`<span class="pvnav"><span data-pv="-1">‹</span><em>1 / ${list.length}</em><span data-pv="1">›</span></span>`:''}</span></span></span>`; };
-const st = {view:'after', device:'dv', theme:'light', pins:false};
+const citeChip = (ns) => { const list = ns.map(SRC_BY_N); const f = list[0];
+  return `<span class="cite anchor" data-cite="${ns.join(',')}"><span class="cd">${favi(f.c)}${f.d}${list.length>1?`<b>+${list.length-1}</b>`:''}</span><span class="cn">${ns.join(', ')}</span><span class="cg">${favi(f.c)}${f.d.replace(/\.(ru|com)$/,'')}${list.length>1?` +${list.length-1}`:''}</span><span class="pv" data-i="0">${list.map((x,i)=>`<span class="pvi" ${i?'hidden':''}><small>${favi(x.c)}${x.d}<span class="pva">${x.type==='pikabu'?` · ${x.au} · <em class="rt">${x.r}</em>`:''}</span></small><b>${x.t}</b><span class="pvs">${x.sn}</span></span>`).join('')}<span class="pvfoot"><span class="pvall" data-allsrc="${ns[0]}">Все источники · ${SRC.length} ↓</span>${list.length>1?`<span class="pvnav"><span data-pv="-1">‹</span><em>1 / ${list.length}</em><span data-pv="1">›</span></span>`:''}</span></span></span>`; };
+const st = {device:'dv', theme:'light', background:'answer'};
 try { Object.assign(st, JSON.parse(localStorage.getItem('ncr')||'{}')); } catch(e){}
-if (st.view !== 'before' && st.view !== 'after') st.view = 'after';
-st.pins = false;
+if (!['light', 'dark'].includes(st.theme)) st.theme = 'light';
+if (!['clean', 'answer', 'current'].includes(st.background)) st.background = 'answer';
+delete st.view;
+delete st.pins;
 const save = () => { try{ localStorage.setItem('ncr', JSON.stringify(st)); }catch(e){} };
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
-const pin = n => `<span class="pin" data-pin="${n}">${n}<span class="pt">${NOTES[n-1][0]}<br><i style="opacity:.6">пункт ${NOTES[n-1][1]}</i></span></span>`;
-const BEFORE = {10:'Кнопка «вниз» висит поверх контента и перекрывает таблицу',1:'Фото, файл и текст — три отдельных элемента; внизу бабла счётчик «2137 симв» и кнопка «Показать всё» — счётчик пользователю не нужен',2:'Свёрнуто в «Мышление / …» на английском, без времени и числа шагов. В раскрытом виде длинные описания идут сплошным текстом — отдельный шаг не свернуть, высота не ограничена',3:'Ответ в плашке, текст 14/20',4:'Таблица — отдельная плашка того же цвета, ответ распадается на куски',5:'Непонятно, откуда взят факт',6:'Источники — список полных URL, занимают много места',7:'Экспорт (PDF / Word / HTML) спрятан под иконкой «Поделиться» — по ней ждёшь ссылку, а получаешь скачивание; меню выпадает поверх бабла. Кнопки 24×24 с иконкой 16; при копировании ответа ИИ — тост, у сообщения пользователя — ничего; экспорт иконкой «скачать»',8:'Голосовое без длительности и текста, блеклое в светлой теме',9:'Скучная заглушка; ошибка — маленький красный крестик',11:'Композер того же цвета, что ответ ИИ, границы не видно',12:'Дисклеймер 12 px, бледный'};
-const pinB = n => `<span class="pin" data-pin="${n}">${n}<span class="pt"><b>Было:</b> ${BEFORE[n]}<br><i style="opacity:.6">как стало — на «После», тот же номер</i></span></span>`;
 const ib = (k, attr='', tip='') => `<button class="ib" ${attr} aria-label="${tip}">${I[k]}${tip?`<span class="tip">${tip}</span>`:''}</button>`;
 
 const side = () => `<aside class="side">
@@ -92,10 +77,10 @@ const topbar = () => `<div class="topbar">${ib('menu','','Меню')}<div class=
 
 const actionsAI = () => `<div class="actions anchor">${ib('retry','data-retry','Повторить')}${ib('copy','data-copy','Копировать')}${ib('download','data-more','Экспорт')}</div>`;
 
-const after = () => `<div class="app after">${side()}<div class="main">${topbar()}
+const chat = () => `<div class="app after" data-background="${st.background}">${side()}<div class="main">${topbar()}
 <div class="scroll"><div class="col-chat">
   <div class="me" data-msg>
-    <div class="bubble anchor">${pin(1)}
+    <div class="bubble anchor">
       <div class="grid"><img src="img/sea.jpg" alt=""><img src="img/forest.jpg" alt=""></div>
       <div class="fchip"><span class="k">PDF</span><span><b>FileName.pdf</b><small>PDF · 2,4 МБ</small></span></div>
       <div class="tx clamp" data-text>${LONG}</div>
@@ -106,22 +91,25 @@ const after = () => `<div class="app after">${side()}<div class="main">${topbar(
   <div class="ai" data-msg>
     <span class="ava">${I.star}</span>
     <div class="body">
-      <button class="think-t anchor" data-think>${pin(2)}<span>Работа заняла 14 с</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l5 5-5 5"/></svg></button>
+      <button class="think-t anchor" data-think><span>Работа заняла 14 с</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l5 5-5 5"/></svg></button>
       <div class="timeline"><div><b>Поиск в интернете</b>Нашла 12 рецептов на pikabu.ru и eda.ru</div><div><b>Мышление</b><span class="tl-d">Сравниваю рецепты по времени готовки, сложности и ингредиентам, отбрасываю те, где нужна духовка, и проверяю, что всё готовится меньше чем за полтора часа — так в ответ попадут только быстрые десерты.</span><span class="tl-more" data-tlmore>ещё</span></div><div><b>Поиск по Пикабу</b>Смотрю посты с рейтингом выше 500</div><div><b>Мышление</b>Отбираю три самых быстрых</div><div><b>Составляю таблицу</b></div><div class="more">Показать ещё 10</div></div>
-      ${srcTopHTML()}<p class="anchor" data-text>${pin(3)}Вот три десерта на выходные — все готовятся меньше чем за полтора часа. Если нужно быстрее, берите блины: их можно сделать за 30 минут. ${citeChip([1,2,3])}</p>
-      <h3>Что приготовить</h3>
-      <div class="block anchor" data-table>${pin(4)}
+      ${srcTopHTML()}
+      <div class="answer-intro">
+        <p data-text>Вот три десерта на выходные — все готовятся меньше чем за полтора часа. Если нужно быстрее, берите блины: их можно сделать за 30 минут. ${citeChip([1,2,3])}</p>
+        <h3>Что приготовить</h3>
+      </div>
+      <div class="block anchor" data-table>
         <div class="block-h"><span>Таблица ${citeChip([3,4,5])}</span>${ib('copy','data-copy-block','Копировать таблицу')}${ib('download','data-dl','Скачать .xlsx')}${ib('full','data-full','На весь экран')}</div>
         <div class="tscroll"><table><tr><th>Десерт</th><th>Время</th><th>Ингредиенты</th><th>Сложность</th></tr><tr><td>Классические блины</td><td>30 мин</td><td>Мука, яйца, молоко, сахар</td><td>легко</td></tr><tr><td>Шоколадный кекс</td><td>45 мин</td><td>Яблоки, корица, слоёное тесто</td><td>сложно</td></tr><tr><td>Яблочный пирог</td><td>1 ч 15 мин</td><td>Яблоки, корица, слоёное тесто</td><td>сложно</td></tr></table><div class="tshadow"></div></div>
       </div>
-      <p data-text>Главное — дать тесту для блинов постоять 15–20 минут: клейковина набухнет, и блины не будут рваться. ${citeChip([1],5)}</p>
+      <p data-text>Главное — дать тесту для блинов постоять 15–20 минут: клейковина набухнет, и блины не будут рваться. ${citeChip([1])}</p>
       <div class="block"><div class="block-h"><span>css</span>${ib('copy','data-copy-block','Копировать код')}</div><pre>display: flex;
 padding: var(--table-vertical, 12px);
 align-items: flex-start;
 gap: var(--s-gap-elementsExtra, 12px);</pre></div>
       <div class="media"><img src="img/giraffe.jpg" alt="Жирафы в саванне"><span class="play">${I.play}</span></div>
-      <button class="srcpill anchor" data-src="-1">${pin(6)}<span class="stk"><i style="background:#2BB673"></i><i style="background:#FF6B00"></i><i style="background:#E5594C"></i></span><span class="srcpill-t">12 источников</span><span class="srcpill-c">▾</span></button>
-      <div class="anchor">${pin(7)}${actionsAI()}</div>
+      <button class="srcpill anchor" data-src="-1"><span class="stk"><i style="background:#2BB673"></i><i style="background:#FF6B00"></i><i style="background:#E5594C"></i></span><span class="srcpill-t">12 источников</span><span class="srcpill-c">▾</span></button>
+      <div class="anchor">${actionsAI()}</div>
     </div>
   </div>
   <div class="me" data-msg>
@@ -133,64 +121,47 @@ gap: var(--s-gap-elementsExtra, 12px);</pre></div>
     <div class="poster"><img src="img/fashion.jpg" alt="Постер Fashion Icon"></div>
     ${actionsAI()}
   </div></div>
-  <div class="me" data-msg><div class="bubble anchor">${pin(8)}<div class="voice"><span class="pb">${I.play}</span><span class="wave">${[10,18,26,14,22,30,16,24,12,20,28,14,18,10,22,16].map(h=>`<i style="height:${h}px"></i>`).join('')}</span><small>0:12</small></div><button class="pill-in" data-voice><span>Показать текст</span></button></div></div>
+  <div class="me" data-msg><div class="bubble anchor"><div class="voice"><span class="pb">${I.play}</span><span class="wave">${[10,18,26,14,22,30,16,24,12,20,28,14,18,10,22,16].map(h=>`<i style="height:${h}px"></i>`).join('')}</span><small>0:12</small></div><button class="pill-in" data-voice><span>Показать текст</span></button></div></div>
   <div class="ai" data-msg data-gen><span class="ava think">${I.star}</span><div class="body">
     <span class="live anchor" data-status><span class="d"></span><span class="shimmer">Создаю видео · ≈ 20 с</span></span>
-    <div class="anchor magic-wrap">${pin(9)}<div class="magic"></div></div>
+    <div class="anchor magic-wrap"><div class="magic"></div></div>
     <div class="gen-actions" hidden>${actionsAI()}</div>
   </div></div>
 </div></div>
-<div class="dock anchor">${pin(10).replace('class="pin"','class="pin" style="left:max(4px, calc(50% - 436px));top:-34px"')}
+<div class="dock anchor">
   <div class="dock-in">
     <button class="newans" data-newans aria-label="Вниз">${I.arrowDown}<span class="na-t">Новый ответ</span></button>
-    <div class="composer anchor">${pin(11).replace('class="pin"','class="pin" style="left:-36px;top:12px"')}
+    <div class="composer anchor">
       ${ib('plus','','Прикрепить')}<textarea rows="1" placeholder="${st.device==='mv'?'Спросить Нейро…':'Спросить Пикабу Нейро…'}"></textarea>${ib('filter','','Параметры')}<button class="ib micb" data-mic2 aria-label="Продиктовать" hidden>${I.mic}</button><button class="ib go" data-go aria-label="Голосовой ввод">${I.mic}</button>
     </div>
-    <div class="disc anchor">${pin(12).replace('class="pin"','class="pin" style="left:-34px;top:-4px"')}ИИ может ошибаться. Проверяйте важную информацию<span class="mb">Gemini 2.5</span></div>
+    <div class="disc anchor">ИИ может ошибаться. Проверяйте важную информацию<span class="mb">Gemini 2.5</span></div>
   </div>
 </div></div></div>`;
 
-const bsmall = (copyAttr) => `<div class="small"><button data-noop>${I.pen}</button><button ${copyAttr}>${I.copy}</button><button data-bexport aria-label="Поделиться">${I.share}</button></div>`;
-const before = () => `<div class="app before">${side()}<div class="main">${topbar()}<button class="bnew" aria-label="Новый чат"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M17.5 3.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg></button>
-<div class="scroll"><div class="col-chat">
-  <div class="me"><div class="files"><img src="img/sea.jpg" alt=""></div><span class="file">${I.doc.replace('viewBox','width="16" height="16" viewBox')} FileName.pdf</span>
-    <div class="bub anchor">${pinB(1)}<div class="bclamp">${LONG}<h2>А теперь погнали разная вёрстка (Это заголовок):</h2><h4>А теперь погнали разная вёрстка</h4><p><b>Жирный</b>, <s>Зачёркнутый</s>, <u>Подчёркнутый</u></p></div><div class="bfoot"><span class="bcount">2137 симв</span><button class="bshow" data-bexpand><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6"/></svg><span>Показать всё</span></button></div></div>
-    ${bsmall('data-bcopy-me')}
-  </div>
-  <div class="aiw">
-    <div class="bthink anchor">${pinB(2)}<button class="bth" data-bthink><span>Мышление / Developing detailed design concept</span>${I.down}</button><div class="bsteps" hidden><b>Developing detailed design concept</b><b>Refining color and visual themes</b><b>Visualizing dynamic light levels</b><b>Outlining detailed UX and dashboard design</b><p>I'm organizing the UX architecture with clear dashboard sections, typography choices, interaction guidelines, and onboarding flows, focusing on simplicity, clarity, and user trust without overpromising or medical claims.</p><b>Designing multi-screen app with detailed prompts</b></div></div>
-    <div class="pl anchor">${pinB(3)}Вот три десерта на выходные — все готовятся меньше чем за полтора часа. Если нужно быстрее, берите блины: их можно сделать за 30 минут.</div>
-    <div class="pl anchor">${pinB(4)}<span class="bdown anchor">${pinB(10)}${I.arrowDown}</span><div class="bh">${I.copy}${I.download}${I.full}</div><table style="font-size:13px"><tr><th>Десерт</th><th>Время</th><th>Ингредиенты</th><th>Сложность</th></tr><tr><td>Классические блины</td><td>30 мин</td><td>Мука, яйца, молоко, сахар</td><td>легко</td></tr><tr><td>Шоколадный кекс</td><td>45 мин</td><td>Яблоки, корица, слоёное тесто</td><td>сложно</td></tr><tr><td>Яблочный пирог</td><td>1 ч 15 мин</td><td>Яблоки, корица, слоёное тесто</td><td>сложно</td></tr></table></div>
-    <div class="pl"><div class="bh">${I.copy}${I.download}${I.full}</div><pre style="background:none;padding:0;font-size:13px">display: flex;
-padding: var(--table-vertical, 12px);
-align-items: flex-start;</pre></div>
-    <div class="pl anchor">${pinB(5)}Главное — дать тесту для блинов постоять 15–20 минут: клейковина набухнет, и блины не будут рваться.</div>
-    <img src="img/giraffe.jpg" alt="" style="border-radius:12px;aspect-ratio:16/9;object-fit:cover">
-    <div class="srcs anchor">${pinB(6)}<b style="color:var(--accent);font-size:13px;font-weight:500">Источники ⌃</b>${['https://www.figma.com/design/Aq09uUHNBS6spfgLkDvBPz/%F0%9F%A4%96--AI--Product-Map?node-id=732','https://www.figma.com/design/Aq09uUHNBS6spfgLkDvBPz/%F0%9F%A4%96--AI--Product-Map?node-id=733','https://www.figma.com/design/Aq09uUHNBS6spfgLkDvBPz/%F0%9F%A4%96--AI--Product-Map?node-id=734'].map(u=>`<div><i></i>${u}</div>`).join('')}</div>
-    <div class="anchor" style="align-self:flex-start">${pinB(7)}${bsmall('data-bcopy-ai').replace(I.pen,I.download)}</div>
-  </div>
-  <div class="me"><span class="file">${I.doc.replace('viewBox','width="16" height="16" viewBox')} Рецепты_бабушки.pdf</span><div class="bub">Нарисуй постер в стиле fashion по мотивам этого файла</div></div>
-  <div class="aiw"><img src="img/fashion.jpg" alt="" style="width:390px;max-width:100%;border-radius:12px"><div class="small"><button data-bdl>${I.download}</button></div></div>
-  <div class="me"><div class="bub anchor" style="display:flex;gap:8px;align-items:center">${pinB(8)}<span style="width:32px;height:32px;border-radius:50%;background:#fff;color:#5060D9;display:grid;place-items:center">${I.play}</span><span class="wave">${[10,18,26,14,22,30,16,24,12,20].map(h=>`<i style="height:${h}px;opacity:.55"></i>`).join('')}</span></div></div>
-  <div class="aiw" style="flex-direction:row;align-items:flex-end;gap:8px"><div class="ph anchor">${pinB(9)}</div><span style="width:16px;height:16px;border-radius:50%;background:#E5594C;color:#fff;font-size:11px;display:grid;place-items:center">✕</span></div>
-</div></div>
-<div class="bdock"><div class="bcomp anchor">${pinB(11)}${I.plus.replace('viewBox','width="24" height="24" style="color:var(--accent)" viewBox')}<input placeholder="Введите запрос" data-binput>${I.filter.replace('viewBox','width="24" height="24" style="color:var(--accent)" viewBox')}<span class="bmic">${I.mic.replace('viewBox','width="24" height="24" viewBox')}</span></div><div class="bdisc anchor">${pinB(12)}ИИ может ошибаться. Проверяйте важную информацию</div></div>
-</div></div>`;
-
 /* ---------- render ---------- */
+function updateControls(){
+  $$('.seg').forEach(group => {
+    const key = group.dataset.key;
+    $$('button', group).forEach(button => {
+      const selected = st[key] === button.dataset.v;
+      button.classList.toggle('on', selected);
+      button.setAttribute('aria-pressed', String(selected));
+    });
+  });
+}
+
 function render(){
-  $$('.seg').forEach(s => $$('button', s).forEach(b => b.classList.toggle('on', st[s.dataset.key] === b.dataset.v)));
+  updateControls();
   const stage = $('#stage'); stage.innerHTML = '';
   st.device = window.innerWidth <= 760 ? 'mv' : 'dv';
   document.body.className = 'theme-' + st.theme;
-  const v = st.view;
   const d = document.createElement('div');
   st.sv = 'd';
-  d.className = `device site ${st.device} theme-${st.theme} sv-${st.sv}`;
-  d.innerHTML = v === 'before' ? before() : after();
+  d.className = `device site ${st.device} sv-${st.sv}`;
+  d.innerHTML = chat();
   stage.appendChild(d);
-  bind(d, v);
-  if (v === 'after') runGen(d);
+  bind(d);
+  runGen(d);
   fit();
   save();
 }
@@ -201,16 +172,10 @@ function fit(){
   const avail = window.innerWidth - 32 - (cols.length-1)*32;
   cols.forEach(c => { const d = $('.device', c); const w = st.device==='dv' ? 1440 : 375; const z = Math.min(1, (avail/cols.length)/w); d.style.zoom = z; if (st.device==='dv') d.style.height = Math.max(700, (window.innerHeight - 150)/z) + 'px'; });
 }
-function renderNotes(){
-  const n = $('#notes');
-  if (st.view === 'before') { n.innerHTML = ''; return; }
-  n.innerHTML = `<h2>Что изменилось</h2>` + NOTES.map((x,i)=>`<div class="note"><span class="pin">${i+1}</span><div>${x[0]}<small>${x[1]==='нашла сама'?'нашла сама':'пункт '+x[1]}</small></div></div>`).join('');
-}
-
 /* ---------- interactions ---------- */
-function bind(d, v){
+function bind(d){
   const isMV = st.device === 'mv';
-  const closeOv = () => $$('.menu,.scrim,.sheet,.panel,.full,.bmenu', d).forEach(e => e.remove());
+  const closeOv = () => $$('.menu,.scrim,.sheet,.panel,.full', d).forEach(e => e.remove());
   const scrim = () => { const s = document.createElement('div'); s.className='scrim'; s.onclick = closeOv; d.appendChild(s); };
   const sheet = (html) => { closeOv(); scrim(); const s = document.createElement('div'); s.className='sheet'; s.innerHTML = `<div class="hd"></div>${html}`; d.appendChild(s); s.onclick = e => { if (e.target.closest('button')) closeOv(); }; };
   const flashCopy = (btn) => {
@@ -269,96 +234,77 @@ function bind(d, v){
 
   d.addEventListener('click', e => {
     const t = e.target;
-    const p = t.closest('.pin'); if (p) { p.classList.toggle('open'); e.stopPropagation(); return; }
-    if (v === 'after') {
-      let b;
-      if ((b = t.closest('[data-copy]'))) { const m = b.closest('[data-msg]'); copyText($$('[data-text]', m).map(x=>x.textContent).join('\n\n')); flashCopy(b); return; }
-      if ((b = t.closest('[data-copy-block]'))) { copyText(b.closest('.block').innerText); flashCopy(b); return; }
-      if ((b = t.closest('[data-share]'))) { const o=b.innerHTML; b.innerHTML = I.check + (isMV?'':'<span class="tip">Ссылка скопирована</span>'); b.classList.add('done','pop'); setTimeout(()=>{b.innerHTML=o;b.classList.remove('done','pop')},2000); return; }
-      if ((b = t.closest('[data-like]'))) { const bar = b.closest('.actions'); const was = b.classList.contains('on'); $$('[data-like]', bar).forEach(x=>x.classList.remove('on')); if(!was) b.classList.add('on','pop'); return; }
-      if ((b = t.closest('[data-expand]'))) { const c = $('.clamp', b.parentElement); c.classList.toggle('open'); $('span', b).textContent = c.classList.contains('open') ? 'Свернуть' : 'Развернуть'; return; }
-      if ((b = t.closest('[data-voice]'))) { if (!b.dataset.shown){ b.insertAdjacentHTML('beforebegin','<div class="tx" style="animation:fadein .3s">Нарисуй жирафа на закате, чтобы камера плавно пролетала мимо</div>'); b.dataset.shown=1; $('span',b).textContent='Скрыть текст'; } else { b.previousElementSibling.remove(); delete b.dataset.shown; $('span',b).textContent='Показать текст'; } return; }
-      if ((b = t.closest('[data-tlmore]'))) { const it = b.parentElement; it.classList.toggle('open'); b.textContent = it.classList.contains('open') ? 'свернуть' : 'ещё'; return; }
-      if ((b = t.closest('[data-think]'))) { b.classList.toggle('open'); b.nextElementSibling.classList.toggle('open'); return; }
-      if (t.closest('.timeline .more')) { const tl = t.closest('.timeline'); t.closest('.more').remove(); tl.insertAdjacentHTML('beforeend', '<div><b>Проверяю факты</b>Сверяю время готовки по трём источникам</div><div><b>Форматирую ответ</b></div>'); return; }
-      if ((b = t.closest('[data-more]'))) {
-        if (isMV) { sheet(exportItems(true)); return; }
-        closeOv(); const m = document.createElement('div'); m.className='menu'; m.innerHTML = exportItems(false);
-        const r = b.getBoundingClientRect(), dr = d.getBoundingClientRect(), z = parseFloat(d.style.zoom)||1;
-        d.appendChild(m); let top = (r.bottom - dr.top)/z + 6; const h = m.offsetHeight; if (top + h > d.clientHeight - 8) top = (r.top - dr.top)/z - h - 6;
-        m.style.left = Math.min((r.left - dr.left)/z, d.clientWidth - 310) + 'px'; m.style.top = top + 'px';
-        m.onclick = ev => { if (ev.target.closest('button')) closeOv(); };
-        setTimeout(()=>document.addEventListener('click', function h(ev){ if(!m.contains(ev.target)){ m.remove(); document.removeEventListener('click',h);} }),0);
-        return; }
-      if ((b = t.closest('[data-sv]'))) { st.sv = b.dataset.sv; save(); d.classList.remove('sv-a','sv-b','sv-c','sv-d'); closeSide(); d.classList.add('sv-' + st.sv); closeList(); $$('.cite.open', d).forEach(c => c.classList.remove('open')); $$('[data-sv]', d).forEach(x => x.classList.toggle('on', x.dataset.sv === st.sv)); return; }
-      if (t.closest('[data-slmore]')) { const box = t.closest('.slist'); box.outerHTML = (st.sv === 'b' ? srcListB : srcListA)(true); return; }
-      if (t.closest('[data-srcmore]')) { const rows = `<div class="slist">${srcRows([...SRC.filter(x=>x.n), ...SRC.filter(x=>!x.n)])}</div>`;
-        if (isMV) { sheet(`<h4>Источники · ${SRC.length}</h4>${rows}`); $('.sheet', d).classList.add('ssheet'); return; }
-        closeOv(); const m = document.createElement('div'); m.className = 'menu srcmenu'; m.innerHTML = `<div class="g">Источники · ${SRC.length}</div>${rows}`; const r = t.closest('[data-srcmore]').getBoundingClientRect(), dr = d.getBoundingClientRect(); d.appendChild(m); m.style.left = Math.min(r.left - dr.left, d.clientWidth - 390) + 'px'; m.style.top = (r.bottom - dr.top + 6) + 'px';
-        setTimeout(() => document.addEventListener('click', function h(ev){ if (!m.contains(ev.target)) { m.remove(); document.removeEventListener('click', h); } }), 0); return; }
-      if (t.closest('.srctop .stc')) { return; }
-      if (t.closest('[data-gclose]')) { closeSide(); return; }
-      if (st.sv === 'd' && t.closest('.srcpill')) { $('.gside', d) ? closeSide() : openSide(); return; }
-      if (st.sv === 'd' && (b = t.closest('[data-allsrc]'))) { e.stopPropagation(); $$('.cite.open', d).forEach(c => c.classList.remove('open')); openSide(+b.dataset.allsrc); return; }
-      if (st.sv === 'd' && !isMV && t.closest('[data-cite]')) { return; }
-      if (st.sv === 'd' && isMV && !t.closest('.pv') && (b = t.closest('[data-cite]'))) { const sc0 = b.closest('.scroll'); if (sc0) b.classList.toggle('flip', b.getBoundingClientRect().left + 270 > sc0.getBoundingClientRect().right); const was = b.classList.contains('open'); $$('.cite.open', d).forEach(c => c.classList.remove('open')); if (!was) b.classList.add('open'); return; }
-      if ((b = t.closest('.srcpill'))) { $('.sv-list', d) ? closeList() : openList(); return; }
-      if ((b = t.closest('[data-allsrc]'))) { e.stopPropagation(); $$('.cite.open', d).forEach(c => c.classList.remove('open')); openList(+b.dataset.allsrc); return; }
-      if (!t.closest('.pv') && (b = t.closest('[data-cite]')) && (st.sv === 'b' || isMV)) { openList(+b.dataset.cite.split(',')[0]); return; }
-      if ((b = t.closest('[data-pv]'))) { e.stopPropagation(); const pv = b.closest('.pv'); const items = $$('.pvi', pv); let i = (+pv.dataset.i + +b.dataset.pv + items.length) % items.length; pv.dataset.i = i; items.forEach((x,k) => x.hidden = k!==i); $('.pvnav em', pv).textContent = `${i+1} / ${items.length}`; return; }
-      if ((b = t.closest('[data-sf]'))) { const box = b.closest('.sbox'); box.dataset.f = b.dataset.sf; box.innerHTML = (box.dataset.mode==='inline'?srcInline:srcBody)(box.dataset.f, false); return; }
-      if (t.closest('[data-smore]')) { const box = t.closest('.sbox'); box.innerHTML = (box.dataset.mode==='inline'?srcInline:srcBody)(box.dataset.f||'all', true); return; }
-      if ((b = t.closest('[data-allsrc]'))) { e.stopPropagation(); $$('.cite.open', d).forEach(c => c.classList.remove('open')); if (isMV) { b.closest('.cite').click(); return; } openInline(+b.dataset.allsrc); return; }
-      if (!isMV && t.closest('.cite .pv')) { return; }
-      if (!isMV && (b = t.closest('[data-cite]'))) { const was = b.classList.contains('open'); $$('.cite.open', d).forEach(c => c.classList.remove('open')); if (!was) b.classList.add('open'); return; }
-      if (!isMV && (b = t.closest('.srcpill'))) { $('.sinline', d) ? closeInline() : openInline(); return; }
-      if ((b = t.closest('[data-cite]')) || (b = t.closest('[data-src]'))) {
-        const ns = b.dataset.cite ? b.dataset.cite.split(',').map(Number) : []; const f = ns[0];
-        const head = `<div class="shead"><b>Источники · ${SRC.length}</b>${isMV?'':ib('close','data-closep','Закрыть')}</div><div class="sbox" data-f="all">${srcBody('all', false)}</div>`;
-        if (isMV) { sheet(head); const sh = $('.sheet', d); sh.classList.add('ssheet'); srcFocus(sh, f); return; }
-        closeOv(); const pnl = document.createElement('div'); pnl.className='panel spanel'; pnl.innerHTML = head; d.appendChild(pnl); srcFocus(pnl, f);
-        pnl.addEventListener('mouseover', ev => { const it = ev.target.closest('[data-sn]'); $$('.cite.hl', d).forEach(c => c.classList.remove('hl')); if (it && it.dataset.sn) $$('[data-cite]', d).filter(c => c.dataset.cite.split(',').includes(it.dataset.sn)).forEach(c => c.classList.add('hl')); });
-        return; }
-      if (false) {
-        const f = +b.dataset.src;
-        if (isMV) { sheet(`<h4>Источники · 3</h4>${srcHTML(f)}`); return; }
-        closeOv(); const pnl = document.createElement('div'); pnl.className='panel'; pnl.innerHTML = `<div style="display:flex;align-items:center"><b style="flex:1;font-size:17px">Источники · 3</b>${ib('close','data-closep','Закрыть')}</div>${srcHTML(f)}`; d.appendChild(pnl); return; }
-      if (t.closest('[data-closep]')) { closeOv(); return; }
-      if ((b = t.closest('[data-full]'))) {
-        const open = () => { closeOv(); scrim(); const f = document.createElement('div'); f.className='full'; f.innerHTML = `<div class="block-h" style="padding:8px 8px 8px 20px;font-size:15px;color:var(--text)"><span>Что приготовить</span>${ib('copy','data-copy-block','Копировать')}${ib('download','','Скачать .xlsx')}${ib('close','data-closep','Закрыть')}</div><div style="overflow:auto">${$('table', b.closest('.block')).outerHTML}</div>`; f.classList.add('block'); d.appendChild(f); };
-        document.startViewTransition ? document.startViewTransition(open) : open(); return; }
-      if (t.closest('[data-dl]')) { return; }
-      if (t.closest('[data-newans]')) { const sc = $('.scroll', d); sc.scrollTop = sc.scrollHeight; return; }
-      if (t.closest('[data-retrygen]')) { runGen(d); return; }
-      if (t.closest('[data-mic2]')) { const ta = $('textarea', d), comp = $('.composer', d), go = $('[data-go]', d); d._dict = true; comp.classList.add('rec'); $('[data-mic2]', d).hidden = true; go.innerHTML = I.stop;
-        const add = ' и чтобы камера плавно пролетала мимо'; let i = 0; d._dt = setInterval(() => { ta.value += add[i++] || ''; ta.dispatchEvent(new Event('input')); if (i > add.length) { clearInterval(d._dt); d._dict = false; comp.classList.remove('rec'); updGo(d); } }, 45); return; }
-      if (d._dict && t.closest('[data-go]')) { clearInterval(d._dt); d._dict = false; $('.composer', d).classList.remove('rec'); updGo(d); return; }
-      if ((b = t.closest('[data-go]'))) { if (d._streaming) { d._stop = true; return; } const ta = $('textarea', d); if (ta.value.trim()) { send(d, ta.value.trim()); ta.value=''; ta.style.height=''; updGo(d); } else { b.classList.toggle('on'); } return; }
-    } else {
-      let b;
-      if ((b = t.closest('[data-bcopy-ai]'))) { const to = document.createElement('div'); to.className='toast'; to.style.background='#292A2E'; to.textContent='Текст скопирован'; d.appendChild(to); setTimeout(()=>to.remove(),1800); return; }
-      if (t.closest('[data-bcopy-me]')) { return; /* сейчас — никакой реакции */ }
-      if ((b = t.closest('[data-bthink]'))) { const st2 = b.nextElementSibling; st2.hidden = !st2.hidden; b.classList.toggle('open', !st2.hidden); return; }
-      if ((b = t.closest('[data-bexpand]'))) { const c = $('.bclamp', b.closest('.bub')); c.classList.toggle('open'); $('span', b).textContent = c.classList.contains('open') ? 'Свернуть' : 'Показать всё'; return; }
-      if ((b = t.closest('[data-bexport]'))) { e.stopPropagation(); closeOv(); const fi = (lbl) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>${lbl}</svg>`;
-        const m = document.createElement('div'); m.className = 'bmenu bexp'; m.innerHTML = `<button>${fi('<path d="M9 12h6M9 15h6M9 18h4" stroke-linecap="round"/>')}PDF</button><button>${fi('<path d="M9.5 12h5M12 12v6" stroke-linecap="round"/>')}Word (DOCX)</button><button>${fi('<path d="M10.5 12.5 9 14.5l1.5 2M13.5 12.5l1.5 2-1.5 2" stroke-linecap="round"/>')}HTML</button>`;
-        d.appendChild(m); const r = b.getBoundingClientRect(), dr = d.getBoundingClientRect(); let left = r.left - dr.left - 16; if (left + m.offsetWidth > d.clientWidth - 8) left = d.clientWidth - m.offsetWidth - 8; m.style.left = left + 'px'; m.style.top = Math.max(8, r.top - dr.top - m.offsetHeight - 22) + 'px';
-        m.onclick = () => m.remove(); setTimeout(() => document.addEventListener('click', function h(ev){ if (!m.contains(ev.target)) { m.remove(); document.removeEventListener('click', h); } }), 0); return; }
-      if (t.closest('[data-bdl]')) { return; }
-    }
+    let b;
+    if ((b = t.closest('[data-copy]'))) { const m = b.closest('[data-msg]'); copyText($$('[data-text]', m).map(x=>x.textContent).join('\n\n')); flashCopy(b); return; }
+    if ((b = t.closest('[data-copy-block]'))) { copyText(b.closest('.block').innerText); flashCopy(b); return; }
+    if ((b = t.closest('[data-share]'))) { const o=b.innerHTML; b.innerHTML = I.check + (isMV?'':'<span class="tip">Ссылка скопирована</span>'); b.classList.add('done','pop'); setTimeout(()=>{b.innerHTML=o;b.classList.remove('done','pop')},2000); return; }
+    if ((b = t.closest('[data-like]'))) { const bar = b.closest('.actions'); const was = b.classList.contains('on'); $$('[data-like]', bar).forEach(x=>x.classList.remove('on')); if(!was) b.classList.add('on','pop'); return; }
+    if ((b = t.closest('[data-expand]'))) { const c = $('.clamp', b.parentElement); c.classList.toggle('open'); $('span', b).textContent = c.classList.contains('open') ? 'Свернуть' : 'Развернуть'; return; }
+    if ((b = t.closest('[data-voice]'))) { if (!b.dataset.shown){ b.insertAdjacentHTML('beforebegin','<div class="tx" style="animation:fadein .3s">Нарисуй жирафа на закате, чтобы камера плавно пролетала мимо</div>'); b.dataset.shown=1; $('span',b).textContent='Скрыть текст'; } else { b.previousElementSibling.remove(); delete b.dataset.shown; $('span',b).textContent='Показать текст'; } return; }
+    if ((b = t.closest('[data-tlmore]'))) { const it = b.parentElement; it.classList.toggle('open'); b.textContent = it.classList.contains('open') ? 'свернуть' : 'ещё'; return; }
+    if ((b = t.closest('[data-think]'))) { b.classList.toggle('open'); b.nextElementSibling.classList.toggle('open'); return; }
+    if (t.closest('.timeline .more')) { const tl = t.closest('.timeline'); t.closest('.more').remove(); tl.insertAdjacentHTML('beforeend', '<div><b>Проверяю факты</b>Сверяю время готовки по трём источникам</div><div><b>Форматирую ответ</b></div>'); return; }
+    if ((b = t.closest('[data-more]'))) {
+      if (isMV) { sheet(exportItems(true)); return; }
+      closeOv(); const m = document.createElement('div'); m.className='menu'; m.innerHTML = exportItems(false);
+      const r = b.getBoundingClientRect(), dr = d.getBoundingClientRect(), z = parseFloat(d.style.zoom)||1;
+      d.appendChild(m); let top = (r.bottom - dr.top)/z + 6; const h = m.offsetHeight; if (top + h > d.clientHeight - 8) top = (r.top - dr.top)/z - h - 6;
+      m.style.left = Math.min((r.left - dr.left)/z, d.clientWidth - 310) + 'px'; m.style.top = top + 'px';
+      m.onclick = ev => { if (ev.target.closest('button')) closeOv(); };
+      setTimeout(()=>document.addEventListener('click', function h(ev){ if(!m.contains(ev.target)){ m.remove(); document.removeEventListener('click',h);} }),0);
+      return; }
+    if ((b = t.closest('[data-sv]'))) { st.sv = b.dataset.sv; save(); d.classList.remove('sv-a','sv-b','sv-c','sv-d'); closeSide(); d.classList.add('sv-' + st.sv); closeList(); $$('.cite.open', d).forEach(c => c.classList.remove('open')); $$('[data-sv]', d).forEach(x => x.classList.toggle('on', x.dataset.sv === st.sv)); return; }
+    if (t.closest('[data-slmore]')) { const box = t.closest('.slist'); box.outerHTML = (st.sv === 'b' ? srcListB : srcListA)(true); return; }
+    if (t.closest('[data-srcmore]')) { const rows = `<div class="slist">${srcRows([...SRC.filter(x=>x.n), ...SRC.filter(x=>!x.n)])}</div>`;
+      if (isMV) { sheet(`<h4>Источники · ${SRC.length}</h4>${rows}`); $('.sheet', d).classList.add('ssheet'); return; }
+      closeOv(); const m = document.createElement('div'); m.className = 'menu srcmenu'; m.innerHTML = `<div class="g">Источники · ${SRC.length}</div>${rows}`; const r = t.closest('[data-srcmore]').getBoundingClientRect(), dr = d.getBoundingClientRect(); d.appendChild(m); m.style.left = Math.min(r.left - dr.left, d.clientWidth - 390) + 'px'; m.style.top = (r.bottom - dr.top + 6) + 'px';
+      setTimeout(() => document.addEventListener('click', function h(ev){ if (!m.contains(ev.target)) { m.remove(); document.removeEventListener('click', h); } }), 0); return; }
+    if (t.closest('.srctop .stc')) { return; }
+    if (t.closest('[data-gclose]')) { closeSide(); return; }
+    if (st.sv === 'd' && t.closest('.srcpill')) { $('.gside', d) ? closeSide() : openSide(); return; }
+    if (st.sv === 'd' && (b = t.closest('[data-allsrc]'))) { e.stopPropagation(); $$('.cite.open', d).forEach(c => c.classList.remove('open')); openSide(+b.dataset.allsrc); return; }
+    if (st.sv === 'd' && !isMV && t.closest('[data-cite]')) { return; }
+    if (st.sv === 'd' && isMV && !t.closest('.pv') && (b = t.closest('[data-cite]'))) { const sc0 = b.closest('.scroll'); if (sc0) b.classList.toggle('flip', b.getBoundingClientRect().left + 270 > sc0.getBoundingClientRect().right); const was = b.classList.contains('open'); $$('.cite.open', d).forEach(c => c.classList.remove('open')); if (!was) b.classList.add('open'); return; }
+    if ((b = t.closest('.srcpill'))) { $('.sv-list', d) ? closeList() : openList(); return; }
+    if ((b = t.closest('[data-allsrc]'))) { e.stopPropagation(); $$('.cite.open', d).forEach(c => c.classList.remove('open')); openList(+b.dataset.allsrc); return; }
+    if (!t.closest('.pv') && (b = t.closest('[data-cite]')) && (st.sv === 'b' || isMV)) { openList(+b.dataset.cite.split(',')[0]); return; }
+    if ((b = t.closest('[data-pv]'))) { e.stopPropagation(); const pv = b.closest('.pv'); const items = $$('.pvi', pv); let i = (+pv.dataset.i + +b.dataset.pv + items.length) % items.length; pv.dataset.i = i; items.forEach((x,k) => x.hidden = k!==i); $('.pvnav em', pv).textContent = `${i+1} / ${items.length}`; return; }
+    if ((b = t.closest('[data-sf]'))) { const box = b.closest('.sbox'); box.dataset.f = b.dataset.sf; box.innerHTML = (box.dataset.mode==='inline'?srcInline:srcBody)(box.dataset.f, false); return; }
+    if (t.closest('[data-smore]')) { const box = t.closest('.sbox'); box.innerHTML = (box.dataset.mode==='inline'?srcInline:srcBody)(box.dataset.f||'all', true); return; }
+    if ((b = t.closest('[data-allsrc]'))) { e.stopPropagation(); $$('.cite.open', d).forEach(c => c.classList.remove('open')); if (isMV) { b.closest('.cite').click(); return; } openInline(+b.dataset.allsrc); return; }
+    if (!isMV && t.closest('.cite .pv')) { return; }
+    if (!isMV && (b = t.closest('[data-cite]'))) { const was = b.classList.contains('open'); $$('.cite.open', d).forEach(c => c.classList.remove('open')); if (!was) b.classList.add('open'); return; }
+    if (!isMV && (b = t.closest('.srcpill'))) { $('.sinline', d) ? closeInline() : openInline(); return; }
+    if ((b = t.closest('[data-cite]')) || (b = t.closest('[data-src]'))) {
+      const ns = b.dataset.cite ? b.dataset.cite.split(',').map(Number) : []; const f = ns[0];
+      const head = `<div class="shead"><b>Источники · ${SRC.length}</b>${isMV?'':ib('close','data-closep','Закрыть')}</div><div class="sbox" data-f="all">${srcBody('all', false)}</div>`;
+      if (isMV) { sheet(head); const sh = $('.sheet', d); sh.classList.add('ssheet'); srcFocus(sh, f); return; }
+      closeOv(); const pnl = document.createElement('div'); pnl.className='panel spanel'; pnl.innerHTML = head; d.appendChild(pnl); srcFocus(pnl, f);
+      pnl.addEventListener('mouseover', ev => { const it = ev.target.closest('[data-sn]'); $$('.cite.hl', d).forEach(c => c.classList.remove('hl')); if (it && it.dataset.sn) $$('[data-cite]', d).filter(c => c.dataset.cite.split(',').includes(it.dataset.sn)).forEach(c => c.classList.add('hl')); });
+      return; }
+    if (false) {
+      const f = +b.dataset.src;
+      if (isMV) { sheet(`<h4>Источники · 3</h4>${srcHTML(f)}`); return; }
+      closeOv(); const pnl = document.createElement('div'); pnl.className='panel'; pnl.innerHTML = `<div style="display:flex;align-items:center"><b style="flex:1;font-size:17px">Источники · 3</b>${ib('close','data-closep','Закрыть')}</div>${srcHTML(f)}`; d.appendChild(pnl); return; }
+    if (t.closest('[data-closep]')) { closeOv(); return; }
+    if ((b = t.closest('[data-full]'))) {
+      const open = () => { closeOv(); scrim(); const f = document.createElement('div'); f.className='full'; f.innerHTML = `<div class="block-h" style="padding:8px 8px 8px 20px;font-size:15px;color:var(--text)"><span>Что приготовить</span>${ib('copy','data-copy-block','Копировать')}${ib('download','','Скачать .xlsx')}${ib('close','data-closep','Закрыть')}</div><div style="overflow:auto">${$('table', b.closest('.block')).outerHTML}</div>`; f.classList.add('block'); d.appendChild(f); };
+      document.startViewTransition ? document.startViewTransition(open) : open(); return; }
+    if (t.closest('[data-dl]')) { return; }
+    if (t.closest('[data-newans]')) { const sc = $('.scroll', d); sc.scrollTop = sc.scrollHeight; return; }
+    if (t.closest('[data-retrygen]')) { runGen(d); return; }
+    if (t.closest('[data-mic2]')) { const ta = $('textarea', d), comp = $('.composer', d), go = $('[data-go]', d); d._dict = true; comp.classList.add('rec'); $('[data-mic2]', d).hidden = true; go.innerHTML = I.stop;
+      const add = ' и чтобы камера плавно пролетала мимо'; let i = 0; d._dt = setInterval(() => { ta.value += add[i++] || ''; ta.dispatchEvent(new Event('input')); if (i > add.length) { clearInterval(d._dt); d._dict = false; comp.classList.remove('rec'); updGo(d); } }, 45); return; }
+    if (d._dict && t.closest('[data-go]')) { clearInterval(d._dt); d._dict = false; $('.composer', d).classList.remove('rec'); updGo(d); return; }
+    if ((b = t.closest('[data-go]'))) { if (d._streaming) { d._stop = true; return; } const ta = $('textarea', d); if (ta.value.trim()) { send(d, ta.value.trim()); ta.value=''; ta.style.height=''; updGo(d); } else { b.classList.toggle('on'); } return; }
   });
   d.addEventListener('mouseover', e => { const c = e.target.closest('.cite'); if (!c) return; const sc = c.closest('.scroll'); if (!sc) return; const cr = c.getBoundingClientRect(), sr = sc.getBoundingClientRect(); c.classList.toggle('flip', cr.left + 372 > sr.right); });
-  if (v === 'after') {
-    const ta = $('textarea', d);
-    ta.addEventListener('input', () => { ta.style.height=''; ta.style.height = Math.min(ta.scrollHeight,160)+'px'; updGo(d); });
-    ta.addEventListener('keydown', e => { if (e.key==='Enter' && !e.shiftKey){ e.preventDefault(); $('[data-go]', d).click(); } });
-    const sc = $('.scroll', d);
-    const nb = $('[data-newans]', d); const updDown = () => { const far = sc.scrollHeight - sc.scrollTop - sc.clientHeight > 160; nb.classList.toggle('show', far); if (!far) nb.classList.remove('fresh'); };
-    sc.addEventListener('scroll', updDown); setTimeout(updDown, 50);
-  } else {
-    const inp = $('[data-binput]', d);
-    inp.addEventListener('keydown', e => { if (e.key==='Enter' && inp.value.trim()){ const c=$('.col-chat', d); c.insertAdjacentHTML('beforeend', `<div class="me"><div class="bub">${esc(inp.value)}</div></div><div class="aiw"><div class="pl">Это пример ответа в текущем дизайне: отдельная плашка с мелким текстом 14 px.</div></div>`); inp.value=''; const sc=$('.scroll',d); sc.scrollTop=sc.scrollHeight; } });
-  }
+  const ta = $('textarea', d);
+  ta.addEventListener('input', () => { ta.style.height=''; ta.style.height = Math.min(ta.scrollHeight,160)+'px'; updGo(d); });
+  ta.addEventListener('keydown', e => { if (e.key==='Enter' && !e.shiftKey){ e.preventDefault(); $('[data-go]', d).click(); } });
+  const sc = $('.scroll', d);
+  const nb = $('[data-newans]', d); const updDown = () => { const far = sc.scrollHeight - sc.scrollTop - sc.clientHeight > 160; nb.classList.toggle('show', far); if (!far) nb.classList.remove('fresh'); };
+  sc.addEventListener('scroll', updDown); setTimeout(updDown, 50);
   document.addEventListener('keydown', e => { if (e.key==='Escape') closeOv(); });
 }
 const esc = s => s.replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
@@ -431,25 +377,19 @@ async function send(d, text){
 }
 
 /* ---------- toolbar ---------- */
-function grabPos(){
-  const sc = $('#stage .scroll'); if (!sc) return null;
-  const top = sc.getBoundingClientRect().top;
-  const pins = $$('.pin[data-pin]', sc).filter(p => p.offsetParent).map(p => ({n:p.dataset.pin, y:p.parentElement.getBoundingClientRect().top - top}));
-  // ближайший к верху экрана видимый (или чуть выше) номер
-  let best = null; for (const p of pins) { if (p.y <= sc.clientHeight*0.5 && (!best || p.y > best.y)) best = p; }
-  if (!best && pins.length) best = pins[0];
-  return {pin: best && best.n, y: best ? best.y : 0, ratio: sc.scrollTop / Math.max(1, sc.scrollHeight - sc.clientHeight)};
-}
-function restorePos(pos){
-  if (!pos) return;
-  const sc = $('#stage .scroll'); if (!sc) return;
-  sc.style.scrollBehavior = 'auto';
-  const p = pos.pin && sc.querySelector(`.pin[data-pin="${pos.pin}"]`);
-  if (p) { const top = sc.getBoundingClientRect().top; sc.scrollTop += (p.parentElement.getBoundingClientRect().top - top) - pos.y; }
-  else sc.scrollTop = pos.ratio * (sc.scrollHeight - sc.clientHeight);
-  requestAnimationFrame(() => { sc.style.scrollBehavior = ''; });
-}
-$$('.seg').forEach(s => s.addEventListener('click', e => { const b = e.target.closest('button'); if (!b || st[s.dataset.key] === b.dataset.v) return; const pos = grabPos(); st[s.dataset.key] = b.dataset.v; render(); restorePos(pos); setTimeout(() => restorePos(pos), 120); }));
+$$('.seg').forEach(group => group.addEventListener('click', e => {
+  const button = e.target.closest('button');
+  const key = group.dataset.key;
+  if (!button || st[key] === button.dataset.v) return;
+  st[key] = button.dataset.v;
+  if (key === 'background') {
+    $('#stage .after').dataset.background = st.background;
+  } else {
+    document.body.className = 'theme-' + st.theme;
+  }
+  updateControls();
+  save();
+}));
 let _bp = window.innerWidth <= 760;
 window.addEventListener('resize', () => { fit(); const bp = window.innerWidth <= 760; if (bp !== _bp) { _bp = bp; render(); } });
 render();

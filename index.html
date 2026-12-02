@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Чат Нейро — до и после</title>
-<meta name="description" content="Прототип правок дизайна чата Пикабу Нейро: сравнение текущего макета и предложения, ДВ и МВ, светлая и тёмная тема.">
+<title>Чат Нейро</title>
+<meta name="description" content="Прототип чата Пикабу Нейро со светлой и тёмной темами и вариантами фона.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Golos+Text:wght@400;500;600;700&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
@@ -12,14 +12,17 @@
 <body>
 <header class="bar">
   <div class="bar-title">
-    <b>Чат Нейро</b><span>правки дизайна · прототип</span>
+    <b>Чат Нейро</b><span>прототип</span>
   </div>
   <div class="bar-controls">
-    <div class="seg" data-key="view">
-      <button data-v="before">До</button><button data-v="after">После</button>
+    <div class="seg background-options" data-key="background" role="group" aria-label="Фон чата">
+      <button type="button" data-v="clean">Чистый фон</button>
+      <button type="button" data-v="answer">Фон ответа</button>
+      <button type="button" data-v="current">Как сейчас</button>
     </div>
-    <div class="seg" data-key="theme">
-      <button data-v="light">Светлая</button><button data-v="dark">Тёмная</button>
+    <div class="seg theme-options" data-key="theme" role="group" aria-label="Тема чата">
+      <button type="button" data-v="dark">Тёмная</button>
+      <button type="button" data-v="light">Светлая</button>
     </div>
   </div>
 </header>
