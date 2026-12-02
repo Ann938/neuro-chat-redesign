@@ -77,7 +77,7 @@ const save = () => { try{ localStorage.setItem('ncr', JSON.stringify(st)); }catc
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const pin = n => `<span class="pin" data-pin="${n}">${n}<span class="pt">${NOTES[n-1][0]}<br><i style="opacity:.6">пункт ${NOTES[n-1][1]}</i></span></span>`;
-const BEFORE = {10:'Кнопка «вниз» висит поверх контента и перекрывает таблицу',1:'Фото, файл и текст — три отдельных элемента; внизу бабла счётчик «2137 симв» и кнопка «Показать всё» — счётчик пользователю не нужен',2:'15 действий раскрыты целиком, свернуть нельзя',3:'Ответ в плашке, текст 14/20',4:'Таблица — отдельная плашка того же цвета, ответ распадается на куски',5:'Непонятно, откуда взят факт',6:'Источники — список полных URL, занимают много места',7:'Кнопки 24×24 с иконкой 16; при копировании ответа ИИ — тост, у сообщения пользователя — ничего; экспорт иконкой «скачать»',8:'Голосовое без длительности и текста, блеклое в светлой теме',9:'Скучная заглушка; ошибка — маленький красный крестик',11:'Композер того же цвета, что ответ ИИ, границы не видно',12:'Дисклеймер 12 px, бледный'};
+const BEFORE = {10:'Кнопка «вниз» висит поверх контента и перекрывает таблицу',1:'Фото, файл и текст — три отдельных элемента; внизу бабла счётчик «2137 симв» и кнопка «Показать всё» — счётчик пользователю не нужен',2:'15 действий раскрыты целиком, свернуть нельзя',3:'Ответ в плашке, текст 14/20',4:'Таблица — отдельная плашка того же цвета, ответ распадается на куски',5:'Непонятно, откуда взят факт',6:'Источники — список полных URL, занимают много места',7:'Экспорт (PDF / Word / HTML) спрятан под иконкой «Поделиться» — по ней ждёшь ссылку, а получаешь скачивание; меню выпадает поверх бабла. Кнопки 24×24 с иконкой 16; при копировании ответа ИИ — тост, у сообщения пользователя — ничего; экспорт иконкой «скачать»',8:'Голосовое без длительности и текста, блеклое в светлой теме',9:'Скучная заглушка; ошибка — маленький красный крестик',11:'Композер того же цвета, что ответ ИИ, границы не видно',12:'Дисклеймер 12 px, бледный'};
 const pinB = n => `<span class="pin" data-pin="${n}">${n}<span class="pt"><b>Было:</b> ${BEFORE[n]}<br><i style="opacity:.6">как стало — на «После», тот же номер</i></span></span>`;
 const ib = (k, attr='', tip='') => `<button class="ib" ${attr} aria-label="${tip}">${I[k]}${tip?`<span class="tip">${tip}</span>`:''}</button>`;
 
@@ -152,7 +152,7 @@ gap: var(--s-gap-elementsExtra, 12px);</pre></div>
   </div>
 </div></div></div>`;
 
-const bsmall = (copyAttr) => `<div class="small"><button data-noop>${I.pen}</button><button ${copyAttr}>${I.copy}</button><button data-noop>${I.share}</button></div>`;
+const bsmall = (copyAttr) => `<div class="small"><button data-noop>${I.pen}</button><button ${copyAttr}>${I.copy}</button><button data-bexport aria-label="Поделиться">${I.share}</button></div>`;
 const before = () => `<div class="app before">${side()}<div class="main">${topbar()}<button class="bnew" aria-label="Новый чат"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M17.5 3.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg></button>
 <div class="scroll"><div class="col-chat">
   <div class="me"><div class="files"><img src="img/sea.jpg" alt=""></div><span class="file">${I.doc.replace('viewBox','width="16" height="16" viewBox')} FileName.pdf</span>
@@ -169,7 +169,7 @@ align-items: flex-start;</pre></div>
     <div class="pl anchor">${pinB(5)}Главное — дать тесту для блинов постоять 15–20 минут: клейковина набухнет, и блины не будут рваться.</div>
     <img src="img/giraffe.jpg" alt="" style="border-radius:12px;aspect-ratio:16/9;object-fit:cover">
     <div class="srcs anchor">${pinB(6)}<b style="color:var(--accent);font-size:13px;font-weight:500">Источники ⌃</b>${['https://www.figma.com/design/Aq09uUHNBS6spfgLkDvBPz/%F0%9F%A4%96--AI--Product-Map?node-id=732','https://www.figma.com/design/Aq09uUHNBS6spfgLkDvBPz/%F0%9F%A4%96--AI--Product-Map?node-id=733','https://www.figma.com/design/Aq09uUHNBS6spfgLkDvBPz/%F0%9F%A4%96--AI--Product-Map?node-id=734'].map(u=>`<div><i></i>${u}</div>`).join('')}</div>
-    <div class="anchor" style="align-self:flex-start">${pinB(7)}${bsmall('data-bcopy-ai').replace(I.pen,I.download).replace('data-noop>','data-bdl>')}</div>
+    <div class="anchor" style="align-self:flex-start">${pinB(7)}${bsmall('data-bcopy-ai').replace(I.pen,I.download)}</div>
   </div>
   <div class="me"><span class="file">${I.doc.replace('viewBox','width="16" height="16" viewBox')} Рецепты_бабушки.pdf</span><div class="bub">Нарисуй постер в стиле fashion по мотивам этого файла</div></div>
   <div class="aiw"><img src="img/fashion.jpg" alt="" style="width:390px;max-width:100%;border-radius:12px"><div class="small"><button data-bdl>${I.download}</button></div></div>
@@ -341,7 +341,11 @@ function bind(d, v){
       if ((b = t.closest('[data-bcopy-ai]'))) { const to = document.createElement('div'); to.className='toast'; to.style.background='#292A2E'; to.textContent='Текст скопирован'; d.appendChild(to); setTimeout(()=>to.remove(),1800); return; }
       if (t.closest('[data-bcopy-me]')) { return; /* сейчас — никакой реакции */ }
       if ((b = t.closest('[data-bexpand]'))) { const c = $('.bclamp', b.closest('.bub')); c.classList.toggle('open'); $('span', b).textContent = c.classList.contains('open') ? 'Свернуть' : 'Показать всё'; return; }
-      if ((b = t.closest('[data-bdl]'))) { closeOv(); const m=document.createElement('div'); m.className='bmenu'; m.innerHTML='<button>Скачать PDF</button><button>Скачать DOCX</button><button>Скачать TXT</button>'; const r=b.getBoundingClientRect(), dr=d.getBoundingClientRect(), z=parseFloat(d.style.zoom)||1; m.style.left=(r.left-dr.left)/z+'px'; m.style.top=(r.bottom-dr.top)/z+4+'px'; d.appendChild(m); m.onclick=()=>m.remove(); return; }
+      if ((b = t.closest('[data-bexport]'))) { e.stopPropagation(); closeOv(); const fi = (lbl) => `<svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4"/>${lbl}</svg>`;
+        const m = document.createElement('div'); m.className = 'bmenu bexp'; m.innerHTML = `<button>${fi('<path d="M9 12h6M9 15h6M9 18h4" stroke-linecap="round"/>')}PDF</button><button>${fi('<path d="M9.5 12h5M12 12v6" stroke-linecap="round"/>')}Word (DOCX)</button><button>${fi('<path d="M10.5 12.5 9 14.5l1.5 2M13.5 12.5l1.5 2-1.5 2" stroke-linecap="round"/>')}HTML</button>`;
+        d.appendChild(m); const r = b.getBoundingClientRect(), dr = d.getBoundingClientRect(); let left = r.left - dr.left - 16; if (left + m.offsetWidth > d.clientWidth - 8) left = d.clientWidth - m.offsetWidth - 8; m.style.left = left + 'px'; m.style.top = Math.max(8, r.top - dr.top - m.offsetHeight - 22) + 'px';
+        m.onclick = () => m.remove(); setTimeout(() => document.addEventListener('click', function h(ev){ if (!m.contains(ev.target)) { m.remove(); document.removeEventListener('click', h); } }), 0); return; }
+      if (t.closest('[data-bdl]')) { return; }
     }
   });
   d.addEventListener('mouseover', e => { const c = e.target.closest('.cite'); if (!c) return; const sc = c.closest('.scroll'); if (!sc) return; const cr = c.getBoundingClientRect(), sr = sc.getBoundingClientRect(); c.classList.toggle('flip', cr.left + 372 > sr.right); });

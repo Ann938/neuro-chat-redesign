@@ -614,3 +614,11 @@ body{overflow:hidden}
 /* иконки действий — s/icon/primary */
 .theme-light{--icon2:#757880}
 .theme-dark{--icon2:#B6B8BF}
+
+/* меню экспорта «До» — как на проде */
+.bmenu.bexp{background:#fff;border:0;border-radius:12px;box-shadow:0 4px 20px rgba(20,22,40,.14);padding:8px;font-family:'Golos Text',sans-serif;font-size:17px;color:#1B1D22;min-width:170px}
+.bmenu.bexp button{display:flex;align-items:center;gap:10px;padding:8px 10px;border-radius:8px;white-space:nowrap}
+.bmenu.bexp button:hover{background:#F2F3F7}
+.bmenu.bexp svg{color:#757880;flex:none}
+.theme-dark .bmenu.bexp{background:#1E2245;color:#E8EAFF}
+.theme-dark .bmenu.bexp button:hover{background:#262C66}
