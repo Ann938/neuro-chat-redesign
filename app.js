@@ -121,7 +121,6 @@ align-items: flex-start;
 gap: var(--s-gap-elementsExtra, 12px);</pre></div>
       <div class="media"><img src="img/giraffe.jpg" alt="Жирафы в саванне"><span class="play">${I.play}</span></div>
       <button class="srcpill anchor" data-src="-1">${pin(6)}<span class="stk"><i style="background:#2BB673"></i><i style="background:#FF6B00"></i><i style="background:#E5594C"></i></span><span class="srcpill-t">12 источников</span><span class="srcpill-c">▾</span></button>
-      <div class="genvar srcvar"><small>Вариант источников:</small><button data-sv="a">1 · Список внизу</button><button data-sv="b">2 · Сноски-цифры</button><button data-sv="c">3 · Над ответом</button><button data-sv="d">4 · Как в ChatGPT</button></div>
       <div class="anchor">${pin(7)}${actionsAI()}</div>
     </div>
   </div>
@@ -186,8 +185,7 @@ function render(){
   document.body.className = 'theme-' + st.theme;
   const v = st.view;
   const d = document.createElement('div');
-  if (!st.svPick) { st.sv = 'd'; st.svPick = 1; }
-  if (!['a','b','c','d'].includes(st.sv)) st.sv = 'd';
+  st.sv = 'd';
   d.className = `device site ${st.device} theme-${st.theme} sv-${st.sv}`;
   d.innerHTML = v === 'before' ? before() : after();
   stage.appendChild(d);
