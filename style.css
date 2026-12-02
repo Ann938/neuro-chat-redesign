@@ -657,3 +657,7 @@ body{overflow:hidden}
 .think-t:hover{color:var(--cite-tx-h)}
 .think-t svg{width:16px;height:16px;transition:transform .2s}
 .think-t.open svg{transform:rotate(90deg)}
+/* сноски как в ChatGPT + кружок-логотип сайта */
+.sv-d .cite .cg{display:inline-flex;align-items:center;gap:4px}
+.sv-d .cite .cg .fv{width:14px;height:14px;opacity:1}
+.sv-d .cite{padding:1px 8px 1px 4px}

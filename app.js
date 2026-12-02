@@ -68,7 +68,7 @@ const srcListA = (more) => { const L = [...SRC.filter(x=>x.n), ...SRC.filter(x=>
 const srcListB = (more) => { const c = SRC.filter(x=>x.n), o = SRC.filter(x=>!x.n);
   return `<div class="slist fnotes"><ol>${c.map(x=>`<li data-sn="${x.n}"><span class="fnn">${x.n}</span><span class="sl-t">${x.t}</span><span class="sl-d">${x.d}${x.type==='pikabu'?` · <em class="rt">${x.r}</em>`:''}</span></li>`).join('')}</ol>${more?`<div class="fn-sub">Также просмотрено</div>${srcRows(o)}`:`<span class="smore" data-slmore>Также просмотрено · ${o.length}</span>`}</div>`; };
 const citeChip = (ns, pinN) => { const list = ns.map(SRC_BY_N); const f = list[0];
-  return `<span class="cite anchor" data-cite="${ns.join(',')}">${pinN?pin(pinN):''}<span class="cd">${favi(f.c)}${f.d}${list.length>1?`<b>+${list.length-1}</b>`:''}</span><span class="cn">${ns.join(', ')}</span><span class="cg">${f.d.replace(/\.(ru|com)$/,'')}${list.length>1?` +${list.length-1}`:''}</span><span class="pv" data-i="0">${list.map((x,i)=>`<span class="pvi" ${i?'hidden':''}><small>${favi(x.c)}${x.d}<span class="pva">${x.type==='pikabu'?` · ${x.au} · <em class="rt">${x.r}</em>`:''}</span></small><b>${x.t}</b><span class="pvs">${x.sn}</span></span>`).join('')}<span class="pvfoot"><span class="pvall" data-allsrc="${ns[0]}">Все источники · ${SRC.length} ↓</span>${list.length>1?`<span class="pvnav"><span data-pv="-1">‹</span><em>1 / ${list.length}</em><span data-pv="1">›</span></span>`:''}</span></span></span>`; };
+  return `<span class="cite anchor" data-cite="${ns.join(',')}">${pinN?pin(pinN):''}<span class="cd">${favi(f.c)}${f.d}${list.length>1?`<b>+${list.length-1}</b>`:''}</span><span class="cn">${ns.join(', ')}</span><span class="cg">${favi(f.c)}${f.d.replace(/\.(ru|com)$/,'')}${list.length>1?` +${list.length-1}`:''}</span><span class="pv" data-i="0">${list.map((x,i)=>`<span class="pvi" ${i?'hidden':''}><small>${favi(x.c)}${x.d}<span class="pva">${x.type==='pikabu'?` · ${x.au} · <em class="rt">${x.r}</em>`:''}</span></small><b>${x.t}</b><span class="pvs">${x.sn}</span></span>`).join('')}<span class="pvfoot"><span class="pvall" data-allsrc="${ns[0]}">Все источники · ${SRC.length} ↓</span>${list.length>1?`<span class="pvnav"><span data-pv="-1">‹</span><em>1 / ${list.length}</em><span data-pv="1">›</span></span>`:''}</span></span></span>`; };
 const st = {view:'after', device:'dv', theme:'light', pins:false};
 try { Object.assign(st, JSON.parse(localStorage.getItem('ncr')||'{}')); } catch(e){}
 if (st.view !== 'before' && st.view !== 'after') st.view = 'after';
@@ -187,7 +187,8 @@ function render(){
   document.body.className = 'theme-' + st.theme;
   const v = st.view;
   const d = document.createElement('div');
-  if (!['a','b','c','d'].includes(st.sv)) st.sv = 'a';
+  if (!st.svPick) { st.sv = 'd'; st.svPick = 1; }
+  if (!['a','b','c','d'].includes(st.sv)) st.sv = 'd';
   d.className = `device site ${st.device} theme-${st.theme} sv-${st.sv}`;
   d.innerHTML = v === 'before' ? before() : after();
   stage.appendChild(d);
