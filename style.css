@@ -630,3 +630,10 @@ body{overflow:hidden}
 .after .actions .ib:active,.after .block-h .ib:active{background:var(--btn-c)}
 .mv .after .ib:hover::before,.mv .after .ib.on::before,.mv .after .ib.done::before{background:var(--btn-h)}
 .mv .after .ib:active::before{background:var(--btn-c)}
+/* иконки действий на ДВ снова 24 (подложка 32 на ховере остаётся) */
+.dv .after .actions .ib svg,.dv .after .block-h .ib svg{width:24px;height:24px}
+/* композер: микрофон уезжает левее, «Отправить» появляется на его месте */
+.composer .micb:not([hidden]){animation:micSlide .28s cubic-bezier(.2,.9,.3,1)}
+@keyframes micSlide{from{transform:translateX(48px);opacity:.3}}
+.composer .go.is-send svg{animation:sendIn .28s cubic-bezier(.3,1.5,.5,1)}
+@keyframes sendIn{from{transform:scale(.4) translateY(6px);opacity:0}}

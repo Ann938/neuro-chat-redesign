@@ -366,7 +366,8 @@ function updGo(d){
   const ta = $('textarea', d), g = $('[data-go]', d);
   if (d._streaming) { g.innerHTML = I.stop; g.setAttribute('aria-label','Остановить'); return; }
   const has = ta.value.trim().length > 0; const m2 = $('[data-mic2]', d); if (m2) m2.hidden = !has || d._dict;
-  g.innerHTML = has ? I.send : I.mic; g.setAttribute('aria-label', has ? 'Отправить' : 'Голосовой ввод');
+  if (g.classList.contains('is-send') !== has) { g.innerHTML = has ? I.send : I.mic; g.classList.toggle('is-send', has); }
+  g.setAttribute('aria-label', has ? 'Отправить' : 'Голосовой ввод');
 }
 
 /* ---------- generation magic ---------- */
