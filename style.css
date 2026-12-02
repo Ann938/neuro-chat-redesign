@@ -550,3 +550,14 @@ body{overflow:hidden}
 .cite .pvall{display:none}
 .pvfoot{justify-content:flex-end}
 .pvfoot:not(:has(.pvnav)){display:none}
+/* 4 · как в ChatGPT: только плашки у текста, короткая карточка, без кнопки «Источники» */
+.pvs{display:block}
+.sv-d .srcpill,.sv-d .gside{display:none}
+.sv-d .pvs,.sv-d .pva{display:none}
+.sv-d .cite .pv{width:280px;padding:12px}
+.sv-d .cite .pv b{margin:4px 0 0;font-size:14px;line-height:20px}
+.mv.sv-d .cite .pv{display:block;width:min(260px,72vw)}
+.mv.sv-d .cite.open .pv{opacity:1;transform:none;pointer-events:auto}
+.sv-d .cite.open{box-shadow:none}
+.dv.sv-d .cite.open .pv{opacity:0;pointer-events:none}
+.dv.sv-d .cite:hover .pv{opacity:1;pointer-events:auto;transform:none}
