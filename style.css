@@ -271,12 +271,6 @@ body{overflow:hidden}
 .dv .dock-in{width:min(800px,calc(100% - 48px))}
 .dv .magic,.dv .errbox{width:min(560px,100%)}
 .bar{padding:10px 20px}
-@media (max-width:760px){
-  .bar{padding:8px 12px;gap:8px}
-  .bar-title span{display:none}
-  .bar-title b{font-size:16px}
-  .seg button{padding:6px 10px;font-size:13px}
-}
 @media (max-width:1100px){.dv .side{width:240px}}
 
 .magic-wrap{position:relative;align-self:flex-start;max-width:100%}
@@ -645,7 +639,17 @@ body{overflow:hidden}
 }
 
 @media (max-width:760px){
-  .bar-controls{width:100%;justify-content:space-between;gap:6px}
-  .bar-controls .seg button{padding-inline:8px}
-  .bar-controls .theme-options{margin-left:auto}
+  .bar{padding:4px 6px}
+  .bar-title{display:none}
+  .bar-controls{width:100%;flex-wrap:nowrap;justify-content:space-between;gap:4px}
+  .bar-controls .seg{flex:none;padding:2px;border-radius:9px}
+  .bar-controls .seg button{
+    min-height:32px;
+    padding:4px clamp(2px,1.3vw,8px);
+    border-radius:7px;
+    font-size:clamp(10px,3.06vw,13px);
+    line-height:16px;
+    white-space:nowrap;
+  }
+  .mv .newans.show{display:none}
 }
