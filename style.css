@@ -622,3 +622,11 @@ body{overflow:hidden}
 .bmenu.bexp svg{color:#757880;flex:none}
 .theme-dark .bmenu.bexp{background:#1E2245;color:#E8EAFF}
 .theme-dark .bmenu.bexp button:hover{background:#262C66}
+/* кнопки действий: ДВ — иконка 16, зона 32 с подложкой на ховере (c/btnIcon/secondary/bgHover / bgClick) */
+.theme-light{--btn-h:rgba(178,187,255,.56);--btn-c:rgba(153,165,255,.72)}
+.theme-dark{--btn-h:rgba(36,44,102,.56);--btn-c:rgba(45,54,128,.72)}
+.dv .after .actions .ib svg,.dv .after .block-h .ib svg{width:16px;height:16px}
+.after .actions .ib:hover,.after .block-h .ib:hover,.after .actions .ib.on,.after .actions .ib.done{background:var(--btn-h)}
+.after .actions .ib:active,.after .block-h .ib:active{background:var(--btn-c)}
+.mv .after .ib:hover::before,.mv .after .ib.on::before,.mv .after .ib.done::before{background:var(--btn-h)}
+.mv .after .ib:active::before{background:var(--btn-c)}
