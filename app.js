@@ -138,13 +138,12 @@ gap: var(--s-gap-elementsExtra, 12px);</pre></div>
   <div class="ai" data-msg data-gen><span class="ava think">${I.star}</span><div class="body">
     <span class="live anchor" data-status><span class="d"></span><span class="shimmer">Создаю видео · ≈ 20 с</span></span>
     <div class="anchor magic-wrap">${pin(9)}<div class="magic"></div></div>
-    <div class="genvar"><small>Вариант заглушки:</small><button data-gv="blobs">1 · Пятна</button><button data-gv="glow">2 · Свечение и искры</button></div>
     <div class="gen-actions" hidden>${actionsAI()}</div>
   </div></div>
 </div></div>
 <div class="dock anchor">${pin(10).replace('class="pin"','class="pin" style="left:max(4px, calc(50% - 436px));top:-34px"')}
   <div class="dock-in">
-    <button class="newans" data-newans>${I.arrowDown}Новый ответ</button>
+    <button class="newans" data-newans aria-label="Вниз">${I.arrowDown}<span class="na-t">Новый ответ</span></button>
     <div class="composer anchor">${pin(11).replace('class="pin"','class="pin" style="left:-36px;top:12px"')}
       ${ib('plus','','Прикрепить')}<textarea rows="1" placeholder="${st.device==='mv'?'Спросить Нейро…':'Спросить Пикабу Нейро…'}"></textarea>${ib('filter','','Параметры')}<button class="ib micb" data-mic2 aria-label="Продиктовать" hidden>${I.mic}</button><button class="ib go" data-go aria-label="Голосовой ввод">${I.mic}</button>
     </div>
@@ -332,7 +331,6 @@ function bind(d, v){
         document.startViewTransition ? document.startViewTransition(open) : open(); return; }
       if (t.closest('[data-dl]')) { return; }
       if (t.closest('[data-newans]')) { const sc = $('.scroll', d); sc.scrollTop = sc.scrollHeight; return; }
-      if ((b = t.closest('[data-gv]'))) { st.gv = b.dataset.gv; save(); runGen(d); return; }
       if (t.closest('[data-retrygen]')) { runGen(d); return; }
       if (t.closest('[data-mic2]')) { const ta = $('textarea', d), comp = $('.composer', d), go = $('[data-go]', d); d._dict = true; comp.classList.add('rec'); $('[data-mic2]', d).hidden = true; go.innerHTML = I.stop;
         const add = ' и чтобы камера плавно пролетала мимо'; let i = 0; d._dt = setInterval(() => { ta.value += add[i++] || ''; ta.dispatchEvent(new Event('input')); if (i > add.length) { clearInterval(d._dt); d._dict = false; comp.classList.remove('rec'); updGo(d); } }, 45); return; }
@@ -357,7 +355,8 @@ function bind(d, v){
     ta.addEventListener('input', () => { ta.style.height=''; ta.style.height = Math.min(ta.scrollHeight,160)+'px'; updGo(d); });
     ta.addEventListener('keydown', e => { if (e.key==='Enter' && !e.shiftKey){ e.preventDefault(); $('[data-go]', d).click(); } });
     const sc = $('.scroll', d);
-    sc.addEventListener('scroll', () => { if (sc.scrollHeight - sc.scrollTop - sc.clientHeight < 60) $('[data-newans]', d).classList.remove('show'); });
+    const nb = $('[data-newans]', d); const updDown = () => { const far = sc.scrollHeight - sc.scrollTop - sc.clientHeight > 160; nb.classList.toggle('show', far); if (!far) nb.classList.remove('fresh'); };
+    sc.addEventListener('scroll', updDown); setTimeout(updDown, 50);
   } else {
     const inp = $('[data-binput]', d);
     inp.addEventListener('keydown', e => { if (e.key==='Enter' && inp.value.trim()){ const c=$('.col-chat', d); c.insertAdjacentHTML('beforeend', `<div class="me"><div class="bub">${esc(inp.value)}</div></div><div class="aiw"><div class="pl">Это пример ответа в текущем дизайне: отдельная плашка с мелким текстом 14 px.</div></div>`); inp.value=''; const sc=$('.scroll',d); sc.scrollTop=sc.scrollHeight; } });
@@ -386,7 +385,7 @@ function runGen(d, fail){
   const body = $('.body', wrap), ava = $('.ava', wrap);
   const err = $('.errbox', body); if (err) err.remove();
   const m = $('.magic', body), status = $('[data-status]', body), acts = $('.gen-actions', body);
-  const gv = ['blobs','glow'].includes(st.gv) ? st.gv : 'blobs';
+  const gv = 'blobs';
   $$('[data-gv]', body).forEach(x => x.classList.toggle('on', x.dataset.gv === gv));
   m.innerHTML = genHTML(gv); m.style.display = ''; m.className = 'magic v-' + gv; m.style.setProperty('--p', 0);
   acts.hidden = true; ava.className = 'ava think';
@@ -417,7 +416,7 @@ async function send(d, text){
   c.insertAdjacentHTML('beforeend', `<div class="ai" data-msg style="animation:fadein .25s"><span class="ava think">${I.star}</span><div class="body"><span class="live"><span class="d"></span><span class="shimmer">Думаю…</span></span></div></div>`);
   const ai = c.lastElementChild, body = $('.body', ai), ava = $('.ava', ai);
   const near = () => sc.scrollHeight - sc.scrollTop - sc.clientHeight < 140;
-  const follow = () => { if (near()) sc.scrollTop = sc.scrollHeight; else $('[data-newans]', d).classList.add('show'); };
+  const follow = () => { if (near()) sc.scrollTop = sc.scrollHeight; else $('[data-newans]', d).classList.add('show','fresh'); };
   sc.scrollTop = sc.scrollHeight;
   d._streaming = true; d._stop = false; comp.classList.add('gen'); updGo(d);
   const wait = ms => new Promise(r => setTimeout(r, ms));

@@ -661,3 +661,10 @@ body{overflow:hidden}
 .sv-d .cite .cg{display:inline-flex;align-items:center;gap:4px}
 .sv-d .cite .cg .fv{width:14px;height:14px;opacity:1}
 .sv-d .cite{padding:1px 8px 1px 4px}
+/* кнопка «вниз»: круглая, появляется, когда прокрутка не внизу; «Новый ответ» — когда пришло новое */
+.newans{width:40px;height:40px;padding:0;justify-content:center;border-radius:50%;color:var(--icon2);gap:0;transition:opacity .2s}
+.newans svg{width:24px;height:24px}
+.newans .na-t{display:none}
+.newans.fresh{width:auto;padding:0 14px 0 10px;border-radius:100px;color:var(--accent);gap:6px}
+.newans.fresh .na-t{display:inline;font-size:13px;font-weight:500}
+.newans:hover{background:var(--hover)}
