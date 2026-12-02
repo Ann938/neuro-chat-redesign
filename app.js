@@ -77,7 +77,7 @@ const save = () => { try{ localStorage.setItem('ncr', JSON.stringify(st)); }catc
 const $ = (s, r=document) => r.querySelector(s);
 const $$ = (s, r=document) => [...r.querySelectorAll(s)];
 const pin = n => `<span class="pin" data-pin="${n}">${n}<span class="pt">${NOTES[n-1][0]}<br><i style="opacity:.6">пункт ${NOTES[n-1][1]}</i></span></span>`;
-const BEFORE = {10:'Кнопка «вниз» висит поверх контента и перекрывает таблицу',1:'Фото, файл и текст — три отдельных элемента; «Показать ещё · 2 340 символов» — отдельная кнопка',2:'15 действий раскрыты целиком, свернуть нельзя',3:'Ответ в плашке, текст 14/20',4:'Таблица — отдельная плашка того же цвета, ответ распадается на куски',5:'Непонятно, откуда взят факт',6:'Источники — список полных URL, занимают много места',7:'Кнопки 24×24 с иконкой 16; при копировании ответа ИИ — тост, у сообщения пользователя — ничего; экспорт иконкой «скачать»',8:'Голосовое без длительности и текста, блеклое в светлой теме',9:'Скучная заглушка; ошибка — маленький красный крестик',11:'Композер того же цвета, что ответ ИИ, границы не видно',12:'Дисклеймер 12 px, бледный'};
+const BEFORE = {10:'Кнопка «вниз» висит поверх контента и перекрывает таблицу',1:'Фото, файл и текст — три отдельных элемента; внизу бабла счётчик «2137 симв» и кнопка «Показать всё» — счётчик пользователю не нужен',2:'15 действий раскрыты целиком, свернуть нельзя',3:'Ответ в плашке, текст 14/20',4:'Таблица — отдельная плашка того же цвета, ответ распадается на куски',5:'Непонятно, откуда взят факт',6:'Источники — список полных URL, занимают много места',7:'Кнопки 24×24 с иконкой 16; при копировании ответа ИИ — тост, у сообщения пользователя — ничего; экспорт иконкой «скачать»',8:'Голосовое без длительности и текста, блеклое в светлой теме',9:'Скучная заглушка; ошибка — маленький красный крестик',11:'Композер того же цвета, что ответ ИИ, границы не видно',12:'Дисклеймер 12 px, бледный'};
 const pinB = n => `<span class="pin" data-pin="${n}">${n}<span class="pt"><b>Было:</b> ${BEFORE[n]}<br><i style="opacity:.6">как стало — на «После», тот же номер</i></span></span>`;
 const ib = (k, attr='', tip='') => `<button class="ib" ${attr} aria-label="${tip}">${I[k]}${tip?`<span class="tip">${tip}</span>`:''}</button>`;
 
@@ -153,11 +153,10 @@ gap: var(--s-gap-elementsExtra, 12px);</pre></div>
 </div></div></div>`;
 
 const bsmall = (copyAttr) => `<div class="small"><button data-noop>${I.pen}</button><button ${copyAttr}>${I.copy}</button><button data-noop>${I.share}</button></div>`;
-const before = () => `<div class="app before">${side()}<div class="main">${topbar()}
+const before = () => `<div class="app before">${side()}<div class="main">${topbar()}<button class="bnew" aria-label="Новый чат"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4H6a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-6"/><path d="M17.5 3.5a2.1 2.1 0 0 1 3 3L12 15l-4 1 1-4z"/></svg></button>
 <div class="scroll"><div class="col-chat">
-  <div class="me"><div class="files"><img src="img/sea.jpg" alt=""><img src="img/forest.jpg" alt=""></div><span class="file">${I.doc.replace('viewBox','width="16" height="16" viewBox')} FileName.pdf</span>
-    <div class="bub anchor">${pinB(1)}<div class="bclamp">${LONG}<h2>А теперь погнали разная вёрстка (Это заголовок):</h2><h4>А теперь погнали разная вёрстка</h4><p><b>Жирный</b>, <s>Зачёркнутый</s>, <u>Подчёркнутый</u></p></div></div>
-    <button class="chipbtn" data-bexpand>Показать ещё · 2 340 символов</button>
+  <div class="me"><div class="files"><img src="img/sea.jpg" alt=""></div><span class="file">${I.doc.replace('viewBox','width="16" height="16" viewBox')} FileName.pdf</span>
+    <div class="bub anchor">${pinB(1)}<div class="bclamp">${LONG}<h2>А теперь погнали разная вёрстка (Это заголовок):</h2><h4>А теперь погнали разная вёрстка</h4><p><b>Жирный</b>, <s>Зачёркнутый</s>, <u>Подчёркнутый</u></p></div><div class="bfoot"><span class="bcount">2137 симв</span><button class="bshow" data-bexpand><svg viewBox="0 0 20 20" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3h5v5M17 3l-6 6M8 17H3v-5M3 17l6-6"/></svg><span>Показать всё</span></button></div></div>
     ${bsmall('data-bcopy-me')}
   </div>
   <div class="aiw">
@@ -177,7 +176,7 @@ align-items: flex-start;</pre></div>
   <div class="me"><div class="bub anchor" style="display:flex;gap:8px;align-items:center">${pinB(8)}<span style="width:32px;height:32px;border-radius:50%;background:#fff;color:#5060D9;display:grid;place-items:center">${I.play}</span><span class="wave">${[10,18,26,14,22,30,16,24,12,20].map(h=>`<i style="height:${h}px;opacity:.55"></i>`).join('')}</span></div></div>
   <div class="aiw" style="flex-direction:row;align-items:flex-end;gap:8px"><div class="ph anchor">${pinB(9)}</div><span style="width:16px;height:16px;border-radius:50%;background:#E5594C;color:#fff;font-size:11px;display:grid;place-items:center">✕</span></div>
 </div></div>
-<div class="bdock"><div class="bcomp anchor">${pinB(11)}${I.plus.replace('viewBox','width="24" height="24" style="color:var(--accent)" viewBox')}<input placeholder="Спросить Пикабу Нейро..." data-binput>${I.filter.replace('viewBox','width="24" height="24" style="color:var(--accent)" viewBox')}<span style="width:40px;height:40px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center">${I.mic.replace('viewBox','width="22" height="22" viewBox')}</span></div><div class="bdisc anchor">${pinB(12)}ИИ может ошибаться. Проверяйте важную информацию</div></div>
+<div class="bdock"><div class="bcomp anchor">${pinB(11)}${I.plus.replace('viewBox','width="24" height="24" style="color:var(--accent)" viewBox')}<input placeholder="Введите запрос" data-binput>${I.filter.replace('viewBox','width="24" height="24" style="color:var(--accent)" viewBox')}<span class="bmic">${I.mic.replace('viewBox','width="24" height="24" viewBox')}</span></div><div class="bdisc anchor">${pinB(12)}ИИ может ошибаться. Проверяйте важную информацию</div></div>
 </div></div>`;
 
 /* ---------- render ---------- */
@@ -341,7 +340,7 @@ function bind(d, v){
       let b;
       if ((b = t.closest('[data-bcopy-ai]'))) { const to = document.createElement('div'); to.className='toast'; to.style.background='#292A2E'; to.textContent='Текст скопирован'; d.appendChild(to); setTimeout(()=>to.remove(),1800); return; }
       if (t.closest('[data-bcopy-me]')) { return; /* сейчас — никакой реакции */ }
-      if ((b = t.closest('[data-bexpand]'))) { const c = $('.bclamp', b.parentElement); c.classList.toggle('open'); b.textContent = c.classList.contains('open') ? 'Свернуть' : 'Показать ещё · 2 340 символов'; return; }
+      if ((b = t.closest('[data-bexpand]'))) { const c = $('.bclamp', b.closest('.bub')); c.classList.toggle('open'); $('span', b).textContent = c.classList.contains('open') ? 'Свернуть' : 'Показать всё'; return; }
       if ((b = t.closest('[data-bdl]'))) { closeOv(); const m=document.createElement('div'); m.className='bmenu'; m.innerHTML='<button>Скачать PDF</button><button>Скачать DOCX</button><button>Скачать TXT</button>'; const r=b.getBoundingClientRect(), dr=d.getBoundingClientRect(), z=parseFloat(d.style.zoom)||1; m.style.left=(r.left-dr.left)/z+'px'; m.style.top=(r.bottom-dr.top)/z+4+'px'; d.appendChild(m); m.onclick=()=>m.remove(); return; }
     }
   });

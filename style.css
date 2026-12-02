@@ -590,3 +590,24 @@ body{overflow:hidden}
 .after .actions .ib,.after .block-h .ib{color:var(--icon2)}
 .after .actions .ib:hover,.after .block-h .ib:hover,.after .actions .ib.on{color:var(--icon2-h)}
 .after .actions .ib.done{color:var(--accent)}
+
+/* ---------- «До» по реальному проду ---------- */
+.before .col-chat{gap:24px}
+.before .files img{width:300px;height:254px;border-radius:16px}
+.mv .before .files img{width:220px;height:186px}
+.before .bub{max-width:824px;padding:14px 16px;border-radius:20px;font-size:16px;line-height:30px}
+.before .bclamp{max-height:212px}
+.before .bfoot{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.3)}
+.before .bcount{font-family:'JetBrains Mono',monospace;font-weight:700;font-size:15px;opacity:.75}
+.before .bshow{display:inline-flex;align-items:center;gap:6px;background:#fff;color:#1B1D22;font-size:14px;font-weight:500;line-height:20px;padding:5px 12px;border-radius:100px}
+.before .small{gap:12px;padding-right:4px}
+.before .small button{width:24px;height:24px}
+.before .small svg{width:20px;height:20px}
+.before .bcomp{min-height:80px;border-radius:32px;border:1.5px solid #C5CCFF;background:#F5F6FF;padding:14px 16px 14px 22px;gap:12px;box-shadow:0 0 0 4px rgba(197,204,255,.25)}
+.theme-dark .before .bcomp{border-color:rgba(140,153,255,.45);background:#14183A;box-shadow:none}
+.before .bcomp input{font-size:18px}
+.before .bcomp input::placeholder{color:#7A80B8}
+.before .bmic{width:48px;height:48px;border-radius:50%;background:var(--primary);color:#fff;display:grid;place-items:center;flex:none}
+.before .bnew{position:absolute;top:20px;right:24px;z-index:5;width:56px;height:56px;border-radius:50%;background:linear-gradient(135deg,#5B86FF,#3D4CBF);color:#fff;display:grid;place-items:center;box-shadow:0 6px 16px rgba(61,76,191,.3)}
+.mv .before .bnew{display:none}
+.before .files img{object-fit:cover;border:0}
