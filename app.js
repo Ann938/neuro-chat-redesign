@@ -61,8 +61,14 @@ const SRC = [
 ];
 const SRC_BY_N = n => SRC.find(x => x.n === n);
 const favi = (c, ic) => `<i class="fv" style="background:${c}">${ic||''}</i>`;
+const srcTopHTML = () => `<div class="srctop">${SRC.filter(x=>x.n).slice(0,3).map(x=>`<span class="stc" data-sn="${x.n}">${favi(x.c)}<span class="stc-d">${x.d}</span><span class="stc-t">${x.t}</span></span>`).join('')}<span class="stc more" data-srcmore>${favi('#FF6B00')}${favi('#E5594C')}+${SRC.length-3}</span></div>`;
+const srcRows = (list) => list.map(x => `<div class="sl-row" data-sn="${x.n||''}">${favi(x.c, x.type==='video'?'▶':'')}<span class="sl-t">${x.t}</span><span class="sl-d">${x.d}${x.type==='pikabu'?` · <em class="rt">${x.r}</em>`:''}</span></div>`).join('');
+const srcListA = (more) => { const L = [...SRC.filter(x=>x.n), ...SRC.filter(x=>!x.n)]; const sh = more ? L : L.slice(0,5);
+  return `<div class="slist">${srcRows(sh)}${!more?`<span class="smore" data-slmore>Ещё ${L.length-5} источников</span>`:''}</div>`; };
+const srcListB = (more) => { const c = SRC.filter(x=>x.n), o = SRC.filter(x=>!x.n);
+  return `<div class="slist fnotes"><ol>${c.map(x=>`<li data-sn="${x.n}"><span class="fnn">${x.n}</span><span class="sl-t">${x.t}</span><span class="sl-d">${x.d}${x.type==='pikabu'?` · <em class="rt">${x.r}</em>`:''}</span></li>`).join('')}</ol>${more?`<div class="fn-sub">Также просмотрено</div>${srcRows(o)}`:`<span class="smore" data-slmore>Также просмотрено · ${o.length}</span>`}</div>`; };
 const citeChip = (ns, pinN) => { const list = ns.map(SRC_BY_N); const f = list[0];
-  return `<span class="cite anchor" data-cite="${ns.join(',')}">${pinN?pin(pinN):''}${favi(f.c)}${f.d}${list.length>1?`<b>+${list.length-1}</b>`:''}<span class="pv" data-i="0">${list.map((x,i)=>`<span class="pvi" ${i?'hidden':''}><small>${favi(x.c)}${x.d}${x.type==='pikabu'?` · ${x.au} · <em class="rt">${x.r}</em>`:''}</small><b>${x.t}</b>${x.sn}</span>`).join('')}<span class="pvfoot"><span class="pvall" data-allsrc="${ns[0]}">Все источники · ${SRC.length} ↓</span>${list.length>1?`<span class="pvnav"><span data-pv="-1">‹</span><em>1 / ${list.length}</em><span data-pv="1">›</span></span>`:''}</span></span></span>`; };
+  return `<span class="cite anchor" data-cite="${ns.join(',')}">${pinN?pin(pinN):''}<span class="cd">${favi(f.c)}${f.d}${list.length>1?`<b>+${list.length-1}</b>`:''}</span><span class="cn">${ns.join(', ')}</span><span class="pv" data-i="0">${list.map((x,i)=>`<span class="pvi" ${i?'hidden':''}><small>${favi(x.c)}${x.d}${x.type==='pikabu'?` · ${x.au} · <em class="rt">${x.r}</em>`:''}</small><b>${x.t}</b>${x.sn}</span>`).join('')}<span class="pvfoot"><span class="pvall" data-allsrc="${ns[0]}">Все источники · ${SRC.length} ↓</span>${list.length>1?`<span class="pvnav"><span data-pv="-1">‹</span><em>1 / ${list.length}</em><span data-pv="1">›</span></span>`:''}</span></span></span>`; };
 const st = {view:'after', device:'dv', theme:'light', pins:false};
 try { Object.assign(st, JSON.parse(localStorage.getItem('ncr')||'{}')); } catch(e){}
 if (st.view !== 'before' && st.view !== 'after') st.view = 'after';
@@ -102,7 +108,7 @@ const after = () => `<div class="app after">${side()}<div class="main">${topbar(
     <div class="body">
       <button class="think-t anchor" data-think>${pin(2)}<span>Думала 14 с · 15 шагов</span>${I.down}</button>
       <div class="timeline"><div><b>Поиск в интернете</b>Нашла 12 рецептов на pikabu.ru и eda.ru</div><div><b>Мышление</b>Сравниваю время готовки и сложность</div><div><b>Поиск по Пикабу</b>Смотрю посты с рейтингом выше 500</div><div><b>Мышление</b>Отбираю три самых быстрых</div><div><b>Составляю таблицу</b></div><div class="more">Показать ещё 10</div></div>
-      <p class="anchor" data-text>${pin(3)}Вот три десерта на выходные — все готовятся меньше чем за полтора часа. Если нужно быстрее, берите блины: их можно сделать за 30 минут. ${citeChip([1,2,3])}</p>
+      ${srcTopHTML()}<p class="anchor" data-text>${pin(3)}Вот три десерта на выходные — все готовятся меньше чем за полтора часа. Если нужно быстрее, берите блины: их можно сделать за 30 минут. ${citeChip([1,2,3])}</p>
       <h3>Что приготовить</h3>
       <div class="block anchor" data-table>${pin(4)}
         <div class="block-h"><span>Таблица ${citeChip([3,4,5])}</span>${ib('copy','data-copy-block','Копировать таблицу')}${ib('download','data-dl','Скачать .xlsx')}${ib('full','data-full','На весь экран')}</div>
@@ -114,7 +120,8 @@ padding: var(--table-vertical, 12px);
 align-items: flex-start;
 gap: var(--s-gap-elementsExtra, 12px);</pre></div>
       <div class="media"><img src="img/giraffe.jpg" alt="Жирафы в саванне"><span class="play">${I.play}</span></div>
-      <button class="srcpill anchor" data-src="-1">${pin(6)}<span class="stk"><i style="background:#2BB673"></i><i style="background:#FF6B00"></i><i style="background:#E5594C"></i></span><span class="srcpill-t">12 источников</span></button>
+      <button class="srcpill anchor" data-src="-1">${pin(6)}<span class="stk"><i style="background:#2BB673"></i><i style="background:#FF6B00"></i><i style="background:#E5594C"></i></span><span class="srcpill-t">12 источников</span><span class="srcpill-c">▾</span></button>
+      <div class="genvar srcvar"><small>Вариант источников:</small><button data-sv="a">1 · Список внизу</button><button data-sv="b">2 · Сноски-цифры</button><button data-sv="c">3 · Над ответом</button></div>
       <div class="anchor">${pin(7)}${actionsAI()}</div>
     </div>
   </div>
@@ -181,7 +188,8 @@ function render(){
   document.body.className = 'theme-' + st.theme;
   const v = st.view;
   const d = document.createElement('div');
-  d.className = `device site ${st.device} theme-${st.theme}`;
+  if (!['a','b','c'].includes(st.sv)) st.sv = 'a';
+  d.className = `device site ${st.device} theme-${st.theme} sv-${st.sv}`;
   d.innerHTML = v === 'before' ? before() : after();
   stage.appendChild(d);
   bind(d, v);
@@ -244,6 +252,11 @@ function bind(d, v){
     pill.classList.add('open'); $('.srcpill-t', pill).textContent = 'Скрыть источники';
     if (n) { box.scrollIntoView({block:'center', behavior:'smooth'}); setTimeout(() => { const it = box.querySelector(`[data-sn="${n}"]`); if (it) { it.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'}); it.classList.remove('flash'); void it.offsetWidth; it.classList.add('flash'); } }, 350); } };
   const closeInline = () => { const box = $('.sinline', d); if (box) box.remove(); const pill = $('.srcpill', d); pill.classList.remove('open'); $('.srcpill-t', pill).textContent = `${SRC.length} источников`; };
+  const openList = (n) => { const pill = $('.srcpill', d); if (!$('.sv-list', d)) { pill.insertAdjacentHTML('afterend', `<div class="sv-list">${(st.sv === 'b' ? srcListB : srcListA)(false)}</div>`); }
+    pill.classList.add('open'); $('.srcpill-t', pill).textContent = 'Скрыть источники';
+    if (n) { const box = $('.sv-list', d); let it = box.querySelector(`[data-sn="${n}"]`); if (!it) { box.innerHTML = (st.sv === 'b' ? srcListB : srcListA)(true); it = box.querySelector(`[data-sn="${n}"]`); }
+      if (it) { it.scrollIntoView({block:'center', behavior:'smooth'}); it.classList.remove('flash'); void it.offsetWidth; it.classList.add('flash'); } } };
+  const closeList = () => { const l = $('.sv-list', d); if (l) l.remove(); const pill = $('.srcpill', d); if (!pill) return; pill.classList.remove('open'); $('.srcpill-t', pill).textContent = `${SRC.length} источников`; };
   const srcFocus = (box, n) => { if (!n) return; const it = box.querySelector(`[data-sn="${n}"]`); if (it) { it.scrollIntoView({block:'center'}); it.classList.remove('flash'); void it.offsetWidth; it.classList.add('flash'); } };
 
   d.addEventListener('click', e => {
@@ -268,6 +281,16 @@ function bind(d, v){
         m.onclick = ev => { if (ev.target.closest('button')) closeOv(); };
         setTimeout(()=>document.addEventListener('click', function h(ev){ if(!m.contains(ev.target)){ m.remove(); document.removeEventListener('click',h);} }),0);
         return; }
+      if ((b = t.closest('[data-sv]'))) { st.sv = b.dataset.sv; save(); d.classList.remove('sv-a','sv-b','sv-c'); d.classList.add('sv-' + st.sv); closeList(); $$('.cite.open', d).forEach(c => c.classList.remove('open')); $$('[data-sv]', d).forEach(x => x.classList.toggle('on', x.dataset.sv === st.sv)); return; }
+      if (t.closest('[data-slmore]')) { const box = t.closest('.slist'); box.outerHTML = (st.sv === 'b' ? srcListB : srcListA)(true); return; }
+      if (t.closest('[data-srcmore]')) { const rows = `<div class="slist">${srcRows([...SRC.filter(x=>x.n), ...SRC.filter(x=>!x.n)])}</div>`;
+        if (isMV) { sheet(`<h4>Источники · ${SRC.length}</h4>${rows}`); $('.sheet', d).classList.add('ssheet'); return; }
+        closeOv(); const m = document.createElement('div'); m.className = 'menu srcmenu'; m.innerHTML = `<div class="g">Источники · ${SRC.length}</div>${rows}`; const r = t.closest('[data-srcmore]').getBoundingClientRect(), dr = d.getBoundingClientRect(); d.appendChild(m); m.style.left = Math.min(r.left - dr.left, d.clientWidth - 390) + 'px'; m.style.top = (r.bottom - dr.top + 6) + 'px';
+        setTimeout(() => document.addEventListener('click', function h(ev){ if (!m.contains(ev.target)) { m.remove(); document.removeEventListener('click', h); } }), 0); return; }
+      if (t.closest('.srctop .stc')) { return; }
+      if ((b = t.closest('.srcpill'))) { $('.sv-list', d) ? closeList() : openList(); return; }
+      if ((b = t.closest('[data-allsrc]'))) { e.stopPropagation(); $$('.cite.open', d).forEach(c => c.classList.remove('open')); openList(+b.dataset.allsrc); return; }
+      if (!t.closest('.pv') && (b = t.closest('[data-cite]')) && (st.sv === 'b' || isMV)) { openList(+b.dataset.cite.split(',')[0]); return; }
       if ((b = t.closest('[data-pv]'))) { e.stopPropagation(); const pv = b.closest('.pv'); const items = $$('.pvi', pv); let i = (+pv.dataset.i + +b.dataset.pv + items.length) % items.length; pv.dataset.i = i; items.forEach((x,k) => x.hidden = k!==i); $('.pvnav em', pv).textContent = `${i+1} / ${items.length}`; return; }
       if ((b = t.closest('[data-sf]'))) { const box = b.closest('.sbox'); box.dataset.f = b.dataset.sf; box.innerHTML = (box.dataset.mode==='inline'?srcInline:srcBody)(box.dataset.f, false); return; }
       if (t.closest('[data-smore]')) { const box = t.closest('.sbox'); box.innerHTML = (box.dataset.mode==='inline'?srcInline:srcBody)(box.dataset.f||'all', true); return; }

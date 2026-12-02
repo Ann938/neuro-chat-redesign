@@ -465,3 +465,57 @@ body{overflow:hidden}
 .pmeta .cm{color:var(--muted)}
 .scard .pmeta{font-size:12px;gap:6px;overflow:hidden}
 .after .body .cite .pin{right:-32px;top:-4px}
+
+/* ---------- источники: 3 лёгких варианта ---------- */
+.srcvar{margin-top:-4px}
+.cite .cn{display:none}
+.srctop{display:none}
+.srcpill-c{margin-left:2px;transition:transform .2s}
+.srcpill.open .srcpill-c{transform:rotate(180deg)}
+.sv-list{animation:fadein .2s}
+.slist{display:flex;flex-direction:column;border-top:1px solid var(--stroke);padding-top:6px}
+.sl-row,.fnotes li{display:flex;align-items:center;gap:10px;padding:8px 8px;border-radius:10px;font-size:14px;line-height:20px;min-width:0;cursor:pointer}
+.sl-row:hover,.fnotes li:hover{background:var(--hover)}
+.sl-t{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.sl-d{flex:none;font-size:13px;color:var(--muted)}
+.mv .sl-row,.mv .fnotes li{flex-wrap:wrap;row-gap:0}
+.mv .sl-t{flex-basis:calc(100% - 26px);white-space:normal}
+.mv .sl-d{padding-left:24px}
+.sl-row.flash,.fnotes li.flash{animation:sflash 1.6s ease}
+.slist .smore{padding:8px}
+/* 2 · сноски-цифры */
+.fnotes ol{list-style:none;padding:0;margin:0}
+.fnn{width:20px;height:20px;flex:none;border-radius:50%;background:var(--hover);color:var(--accent);font-size:11px;font-weight:600;display:grid;place-items:center}
+.fn-sub{font-size:12px;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;padding:10px 8px 4px}
+.sv-b .cite{padding:0 5px;margin:0 1px;font-size:11px;line-height:16px;min-width:16px;justify-content:center;vertical-align:super;background:var(--hover);box-shadow:none}
+.sv-b .cite .cd{display:none}
+.sv-b .cite .cn{display:inline}
+.sv-b .srcpill{background:none;border:0;padding:4px 0;font-size:14px}
+.sv-b .srcpill .stk{display:none}
+.sv-b .srcpill .srcpill-t::before{content:''}
+/* 3 · над ответом */
+.sv-c .srctop{display:flex;flex-wrap:wrap;gap:8px}
+.sv-c .cite,.sv-c .srcpill{display:none}
+.sv-c .block-h .cite{display:none}
+.stc{display:inline-flex;align-items:center;gap:6px;max-width:240px;padding:6px 12px 6px 8px;border-radius:100px;background:var(--card);border:1px solid var(--stroke);font-size:13px;line-height:18px;cursor:pointer;min-width:0}
+.stc:hover{border-color:var(--accent)}
+.stc-d{color:var(--muted);flex:none}
+.stc-t{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--text)}
+.stc.more{color:var(--accent);font-weight:600;gap:0}
+.stc.more .fv{margin-right:-4px;border:2px solid var(--card)}
+.stc.more .fv:last-of-type{margin-right:6px}
+.mv .stc{max-width:100%}
+.mv .stc:not(.more) .stc-t{display:none}
+.srcmenu{width:380px;max-height:380px;overflow-y:auto;padding:6px}
+.srcmenu .slist{border-top:0;padding-top:0}
+.fv{width:16px;height:16px;border-radius:50%;display:inline-grid;place-items:center;color:#fff;font-size:8px;font-style:normal;flex:none;line-height:1}
+.fnn{background:var(--stroke)}
+.mv .sl-row,.mv .fnotes li{display:grid;grid-template-columns:20px 1fr;column-gap:10px;row-gap:2px;align-items:start}
+.mv .sl-row .fv,.mv .fnotes .fnn{grid-row:span 2;margin-top:2px}
+.mv .sl-t{white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical}
+.mv .sl-d{padding-left:0}
+.mv .stc{max-width:170px}
+.mv .stc:not(.more) .stc-t{display:inline}
+.mv .stc-d{display:none}
+.srctop{margin-bottom:-4px}
+.sv-list{animation:none}
