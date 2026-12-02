@@ -367,3 +367,23 @@ body{overflow:hidden}
 .magic.done .pline{opacity:0}
 .v-glow .sp,.v-glow .mdot,.v-glow .mglow{transition:opacity 2.4s ease}
 .v-glow .play{transition:opacity .6s 2.4s}
+/* ---------- размеры по ДС: btnIcon S 32 / иконка 24, на МВ — зона нажатия 44 ---------- */
+.after .ib,.full .ib,.panel .ib{width:32px;height:32px;border-radius:12px}
+.after .ib svg,.full .ib svg,.panel .ib svg{width:24px;height:24px}
+.after .block-h .ib,.full .block-h .ib{width:32px;height:32px}
+.after .block-h .ib svg,.full .block-h .ib svg{width:24px;height:24px}
+.ava{width:32px;height:32px}
+.menu button svg{width:24px;height:24px}
+.mv .after .ib,.mv .full .ib,.mv .panel .ib,.mv .after .block-h .ib{width:44px;height:44px;background:none!important}
+.mv .after .ib::before,.mv .full .ib::before,.mv .panel .ib::before{content:'';position:absolute;inset:6px;border-radius:12px;transition:background .15s}
+.mv .after .ib:hover::before,.mv .after .ib.on::before,.mv .after .ib.done::before{background:var(--hover)}
+.mv .after .ib:active::before{background:var(--stroke)}
+.mv .after .ib svg{position:relative;width:24px;height:24px}
+.mv .ava{width:24px;height:24px}
+/* композер — btnIcon M 40 */
+.after .composer .ib,.mv .after .composer .ib{width:40px;height:40px;border-radius:12px}
+.after .composer .go,.mv .after .composer .go{border-radius:50%;background:var(--primary)!important}
+.mv .after .composer .ib::before{display:none}
+.topbar .ib{width:44px;height:44px}
+.magic .play,.media .play{width:40px;height:40px}
+.magic .play svg,.media .play svg{width:24px;height:24px}
