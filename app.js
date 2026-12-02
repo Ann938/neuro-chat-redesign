@@ -68,7 +68,7 @@ const srcListA = (more) => { const L = [...SRC.filter(x=>x.n), ...SRC.filter(x=>
 const srcListB = (more) => { const c = SRC.filter(x=>x.n), o = SRC.filter(x=>!x.n);
   return `<div class="slist fnotes"><ol>${c.map(x=>`<li data-sn="${x.n}"><span class="fnn">${x.n}</span><span class="sl-t">${x.t}</span><span class="sl-d">${x.d}${x.type==='pikabu'?` · <em class="rt">${x.r}</em>`:''}</span></li>`).join('')}</ol>${more?`<div class="fn-sub">Также просмотрено</div>${srcRows(o)}`:`<span class="smore" data-slmore>Также просмотрено · ${o.length}</span>`}</div>`; };
 const citeChip = (ns, pinN) => { const list = ns.map(SRC_BY_N); const f = list[0];
-  return `<span class="cite anchor" data-cite="${ns.join(',')}">${pinN?pin(pinN):''}<span class="cd">${favi(f.c)}${f.d}${list.length>1?`<b>+${list.length-1}</b>`:''}</span><span class="cn">${ns.join(', ')}</span><span class="pv" data-i="0">${list.map((x,i)=>`<span class="pvi" ${i?'hidden':''}><small>${favi(x.c)}${x.d}${x.type==='pikabu'?` · ${x.au} · <em class="rt">${x.r}</em>`:''}</small><b>${x.t}</b>${x.sn}</span>`).join('')}<span class="pvfoot"><span class="pvall" data-allsrc="${ns[0]}">Все источники · ${SRC.length} ↓</span>${list.length>1?`<span class="pvnav"><span data-pv="-1">‹</span><em>1 / ${list.length}</em><span data-pv="1">›</span></span>`:''}</span></span></span>`; };
+  return `<span class="cite anchor" data-cite="${ns.join(',')}">${pinN?pin(pinN):''}<span class="cd">${favi(f.c)}${f.d}${list.length>1?`<b>+${list.length-1}</b>`:''}</span><span class="cn">${ns.join(', ')}</span><span class="cg">${f.d.replace(/\.(ru|com)$/,'')}${list.length>1?` +${list.length-1}`:''}</span><span class="pv" data-i="0">${list.map((x,i)=>`<span class="pvi" ${i?'hidden':''}><small>${favi(x.c)}${x.d}${x.type==='pikabu'?` · ${x.au} · <em class="rt">${x.r}</em>`:''}</small><b>${x.t}</b>${x.sn}</span>`).join('')}<span class="pvfoot"><span class="pvall" data-allsrc="${ns[0]}">Все источники · ${SRC.length} ↓</span>${list.length>1?`<span class="pvnav"><span data-pv="-1">‹</span><em>1 / ${list.length}</em><span data-pv="1">›</span></span>`:''}</span></span></span>`; };
 const st = {view:'after', device:'dv', theme:'light', pins:false};
 try { Object.assign(st, JSON.parse(localStorage.getItem('ncr')||'{}')); } catch(e){}
 if (st.view !== 'before' && st.view !== 'after') st.view = 'after';
@@ -121,7 +121,7 @@ align-items: flex-start;
 gap: var(--s-gap-elementsExtra, 12px);</pre></div>
       <div class="media"><img src="img/giraffe.jpg" alt="Жирафы в саванне"><span class="play">${I.play}</span></div>
       <button class="srcpill anchor" data-src="-1">${pin(6)}<span class="stk"><i style="background:#2BB673"></i><i style="background:#FF6B00"></i><i style="background:#E5594C"></i></span><span class="srcpill-t">12 источников</span><span class="srcpill-c">▾</span></button>
-      <div class="genvar srcvar"><small>Вариант источников:</small><button data-sv="a">1 · Список внизу</button><button data-sv="b">2 · Сноски-цифры</button><button data-sv="c">3 · Над ответом</button></div>
+      <div class="genvar srcvar"><small>Вариант источников:</small><button data-sv="a">1 · Список внизу</button><button data-sv="b">2 · Сноски-цифры</button><button data-sv="c">3 · Над ответом</button><button data-sv="d">4 · Как в ChatGPT</button></div>
       <div class="anchor">${pin(7)}${actionsAI()}</div>
     </div>
   </div>
@@ -188,7 +188,7 @@ function render(){
   document.body.className = 'theme-' + st.theme;
   const v = st.view;
   const d = document.createElement('div');
-  if (!['a','b','c'].includes(st.sv)) st.sv = 'a';
+  if (!['a','b','c','d'].includes(st.sv)) st.sv = 'a';
   d.className = `device site ${st.device} theme-${st.theme} sv-${st.sv}`;
   d.innerHTML = v === 'before' ? before() : after();
   stage.appendChild(d);
@@ -252,6 +252,17 @@ function bind(d, v){
     pill.classList.add('open'); $('.srcpill-t', pill).textContent = 'Скрыть источники';
     if (n) { box.scrollIntoView({block:'center', behavior:'smooth'}); setTimeout(() => { const it = box.querySelector(`[data-sn="${n}"]`); if (it) { it.scrollIntoView({block:'nearest', inline:'center', behavior:'smooth'}); it.classList.remove('flash'); void it.offsetWidth; it.classList.add('flash'); } }, 350); } };
   const closeInline = () => { const box = $('.sinline', d); if (box) box.remove(); const pill = $('.srcpill', d); pill.classList.remove('open'); $('.srcpill-t', pill).textContent = `${SRC.length} источников`; };
+  const gItem = x => `<div class="gs-i" data-sn="${x.n||''}"><small>${favi(x.c, x.type==='video'?'▶':'')}${x.d}${x.type==='pikabu'?` · <em class="rt">${x.r}</em>`:''}</small><b>${x.t}</b><p>${x.sn}</p></div>`;
+  const gBody = () => `<div class="gs-sec">Цитаты</div>${SRC.filter(x=>x.n).map(gItem).join('')}<div class="gs-sec">Ещё</div>${SRC.filter(x=>!x.n).map(gItem).join('')}`;
+  const openSide = (n) => {
+    if (isMV) { sheet(`<h4>Источники</h4><div class="gs-b">${gBody()}</div>`); const sh = $('.sheet', d); sh.classList.add('ssheet'); if (n) { const it = sh.querySelector(`[data-sn="${n}"]`); if (it) { it.scrollIntoView({block:'center'}); it.classList.add('flash'); } } return; }
+    const main = $('.main', d); let side = $('.gside', d);
+    if (!side) { main.insertAdjacentHTML('beforeend', `<aside class="gside"><div class="gs-h"><b>Источники</b>${ib('close','data-gclose','Закрыть')}</div><div class="gs-b">${gBody()}</div></aside>`); side = $('.gside', d); main.classList.add('withsrc');
+      side.addEventListener('mouseover', ev => { const it = ev.target.closest('[data-sn]'); $$('.cite.hl', d).forEach(c => c.classList.remove('hl')); if (it && it.dataset.sn) $$('[data-cite]', d).filter(c => c.dataset.cite.split(',').includes(it.dataset.sn)).forEach(c => c.classList.add('hl')); });
+      side.addEventListener('mouseleave', () => $$('.cite.hl', d).forEach(c => c.classList.remove('hl'))); }
+    $('.srcpill', d).classList.add('open');
+    if (n) { const it = side.querySelector(`[data-sn="${n}"]`); if (it) { it.scrollIntoView({block:'center', behavior:'smooth'}); it.classList.remove('flash'); void it.offsetWidth; it.classList.add('flash'); } } };
+  const closeSide = () => { const sd = $('.gside', d); if (sd) sd.remove(); const m = $('.main', d); if (m) m.classList.remove('withsrc'); const p = $('.srcpill', d); if (p) p.classList.remove('open'); };
   const openList = (n) => { const pill = $('.srcpill', d); if (!$('.sv-list', d)) { pill.insertAdjacentHTML('afterend', `<div class="sv-list">${(st.sv === 'b' ? srcListB : srcListA)(false)}</div>`); }
     pill.classList.add('open'); $('.srcpill-t', pill).textContent = 'Скрыть источники';
     if (n) { const box = $('.sv-list', d); let it = box.querySelector(`[data-sn="${n}"]`); if (!it) { box.innerHTML = (st.sv === 'b' ? srcListB : srcListA)(true); it = box.querySelector(`[data-sn="${n}"]`); }
@@ -281,13 +292,17 @@ function bind(d, v){
         m.onclick = ev => { if (ev.target.closest('button')) closeOv(); };
         setTimeout(()=>document.addEventListener('click', function h(ev){ if(!m.contains(ev.target)){ m.remove(); document.removeEventListener('click',h);} }),0);
         return; }
-      if ((b = t.closest('[data-sv]'))) { st.sv = b.dataset.sv; save(); d.classList.remove('sv-a','sv-b','sv-c'); d.classList.add('sv-' + st.sv); closeList(); $$('.cite.open', d).forEach(c => c.classList.remove('open')); $$('[data-sv]', d).forEach(x => x.classList.toggle('on', x.dataset.sv === st.sv)); return; }
+      if ((b = t.closest('[data-sv]'))) { st.sv = b.dataset.sv; save(); d.classList.remove('sv-a','sv-b','sv-c','sv-d'); closeSide(); d.classList.add('sv-' + st.sv); closeList(); $$('.cite.open', d).forEach(c => c.classList.remove('open')); $$('[data-sv]', d).forEach(x => x.classList.toggle('on', x.dataset.sv === st.sv)); return; }
       if (t.closest('[data-slmore]')) { const box = t.closest('.slist'); box.outerHTML = (st.sv === 'b' ? srcListB : srcListA)(true); return; }
       if (t.closest('[data-srcmore]')) { const rows = `<div class="slist">${srcRows([...SRC.filter(x=>x.n), ...SRC.filter(x=>!x.n)])}</div>`;
         if (isMV) { sheet(`<h4>Источники · ${SRC.length}</h4>${rows}`); $('.sheet', d).classList.add('ssheet'); return; }
         closeOv(); const m = document.createElement('div'); m.className = 'menu srcmenu'; m.innerHTML = `<div class="g">Источники · ${SRC.length}</div>${rows}`; const r = t.closest('[data-srcmore]').getBoundingClientRect(), dr = d.getBoundingClientRect(); d.appendChild(m); m.style.left = Math.min(r.left - dr.left, d.clientWidth - 390) + 'px'; m.style.top = (r.bottom - dr.top + 6) + 'px';
         setTimeout(() => document.addEventListener('click', function h(ev){ if (!m.contains(ev.target)) { m.remove(); document.removeEventListener('click', h); } }), 0); return; }
       if (t.closest('.srctop .stc')) { return; }
+      if (t.closest('[data-gclose]')) { closeSide(); return; }
+      if (st.sv === 'd' && t.closest('.srcpill')) { $('.gside', d) ? closeSide() : openSide(); return; }
+      if (st.sv === 'd' && (b = t.closest('[data-allsrc]'))) { e.stopPropagation(); $$('.cite.open', d).forEach(c => c.classList.remove('open')); openSide(+b.dataset.allsrc); return; }
+      if (st.sv === 'd' && isMV && !t.closest('.pv') && (b = t.closest('[data-cite]'))) { openSide(+b.dataset.cite.split(',')[0]); return; }
       if ((b = t.closest('.srcpill'))) { $('.sv-list', d) ? closeList() : openList(); return; }
       if ((b = t.closest('[data-allsrc]'))) { e.stopPropagation(); $$('.cite.open', d).forEach(c => c.classList.remove('open')); openList(+b.dataset.allsrc); return; }
       if (!t.closest('.pv') && (b = t.closest('[data-cite]')) && (st.sv === 'b' || isMV)) { openList(+b.dataset.cite.split(',')[0]); return; }
@@ -326,6 +341,7 @@ function bind(d, v){
       if ((b = t.closest('[data-bdl]'))) { closeOv(); const m=document.createElement('div'); m.className='bmenu'; m.innerHTML='<button>Скачать PDF</button><button>Скачать DOCX</button><button>Скачать TXT</button>'; const r=b.getBoundingClientRect(), dr=d.getBoundingClientRect(), z=parseFloat(d.style.zoom)||1; m.style.left=(r.left-dr.left)/z+'px'; m.style.top=(r.bottom-dr.top)/z+4+'px'; d.appendChild(m); m.onclick=()=>m.remove(); return; }
     }
   });
+  d.addEventListener('mouseover', e => { const c = e.target.closest('.cite'); if (!c) return; const sc = c.closest('.scroll'); if (!sc) return; const cr = c.getBoundingClientRect(), sr = sc.getBoundingClientRect(); c.classList.toggle('flip', cr.left + 372 > sr.right); });
   if (v === 'after') {
     const ta = $('textarea', d);
     ta.addEventListener('input', () => { ta.style.height=''; ta.style.height = Math.min(ta.scrollHeight,160)+'px'; updGo(d); });
