@@ -90,7 +90,7 @@ const side = () => `<aside class="side">
 </aside>`;
 const topbar = () => `<div class="topbar">${ib('menu','','Меню')}<div class="t"><span class="ava">${I.star}</span>Пикабу Нейро</div>${ib('plus','','Новый чат')}</div>`;
 
-const actionsAI = () => `<div class="actions anchor">${ib('retry','data-retry','Повторить')}${ib('copy','data-copy','Копировать')}${ib('share','data-share','Поделиться')}${ib('like','data-like','Хороший ответ')}<span style="display:inline-flex;transform:rotate(180deg)">${ib('like','data-like','Плохой ответ')}</span>${ib('more','data-more','Ещё')}</div>`;
+const actionsAI = () => `<div class="actions anchor">${ib('retry','data-retry','Повторить')}${ib('copy','data-copy','Копировать')}${ib('download','data-more','Экспорт')}${ib('like','data-like','Хороший ответ')}<span style="display:inline-flex;transform:rotate(180deg)">${ib('like','data-like','Плохой ответ')}</span></div>`;
 
 const after = () => `<div class="app after">${side()}<div class="main">${topbar()}
 <div class="scroll"><div class="col-chat">
@@ -101,7 +101,7 @@ const after = () => `<div class="app after">${side()}<div class="main">${topbar(
       <div class="tx clamp" data-text>${LONG}</div>
       <button class="pill-in" data-expand><span>Развернуть</span>${I.down}</button>
     </div>
-    <div class="actions">${ib('copy','data-copy','Копировать')}${ib('pen','','Редактировать')}</div>
+    <div class="actions">${ib('copy','data-copy','Копировать')}${ib('pen','','Редактировать')}${ib('download','data-more','Экспорт')}</div>
   </div>
   <div class="ai" data-msg>
     <span class="ava">${I.star}</span>
@@ -127,7 +127,7 @@ gap: var(--s-gap-elementsExtra, 12px);</pre></div>
   </div>
   <div class="me" data-msg>
     <div class="bubble"><div class="fchip"><span class="k">PDF</span><span><b>Рецепты_бабушки.pdf</b><small>PDF · 2,4 МБ</small></span></div><div class="tx" data-text>Нарисуй постер в стиле fashion по мотивам этого файла</div></div>
-    <div class="actions">${ib('copy','data-copy','Копировать')}${ib('pen','','Редактировать')}</div>
+    <div class="actions">${ib('copy','data-copy','Копировать')}${ib('pen','','Редактировать')}${ib('download','data-more','Экспорт')}</div>
   </div>
   <div class="ai" data-msg><span class="ava">${I.star}</span><div class="body">
     <p data-text>Готово — постер в чёрно-белой графике, формат 3:4.</p>
@@ -223,8 +223,8 @@ function bind(d, v){
   };
   const copyText = (t) => { try { navigator.clipboard && navigator.clipboard.writeText(t); } catch(e){} };
   const exportItems = (mv) => mv
-    ? `<h4>Ответ Нейро</h4><button>${I.copy}Копировать текст</button><button>${I.md}Копировать Markdown</button><hr><button>${I.doc}Скачать PDF</button><button>${I.doc}Скачать Word</button><button>${I.post}Сделать пост на Пикабу</button><hr><button>${I.link}Поделиться ссылкой</button>`
-    : `<div class="g">Копировать</div><button>${I.copy}Как текст</button><button>${I.md}Как Markdown</button><hr><div class="g">Скачать</div><button>${I.doc}PDF</button><button>${I.doc}Word (.docx)</button><button>${I.md}Markdown (.md)</button><hr><button>${I.post}Сделать пост на Пикабу</button><button>${I.link}Поделиться ссылкой</button>`;
+    ? `<h4>Экспорт</h4><button>${I.doc}PDF</button><button>${I.doc}Word (DOCX)</button><button>${I.doc}HTML</button><button>${I.md}Markdown</button><hr><button>${I.md}Копировать как Markdown</button><button>${I.link}Поделиться ссылкой</button>`
+    : `<div class="g">Скачать</div><button>${I.doc}PDF</button><button>${I.doc}Word (DOCX)</button><button>${I.doc}HTML</button><button>${I.md}Markdown (.md)</button><hr><button>${I.md}Копировать как Markdown</button><button>${I.link}Поделиться ссылкой</button>`;
   const srcItem = (x) => `<div class="src-i${x.type==='pikabu'?' pk':''}" data-sn="${x.n||''}">${x.n?`<span class="n">${x.n}</span>`:''}<div class="sb"><small>${favi(x.c, x.type==='video'?'▶':'')}${x.d}${x.type==='pikabu'?' · пост':''}${x.type==='video'?' · видео':''}</small><b>${x.t}</b>${x.type==='pikabu'?`<div class="pmeta"><span class="pa"></span>${x.au}<em class="rt">${x.r}</em><span class="cm">${x.cm} комм.</span></div>`:''}<p>${x.sn}</p></div></div>`;
   const srcBody = (flt, more) => { const L = SRC.filter(x => flt==='all' || x.type===flt); const cited = L.filter(x => x.n), seen = L.filter(x => !x.n);
     const cnt = k => SRC.filter(x => k==='all' || x.type===k).length;
@@ -410,7 +410,7 @@ const ANSWERS = [
 ];
 async function send(d, text){
   const c = $('.col-chat', d), sc = $('.scroll', d), comp = $('.composer', d);
-  c.insertAdjacentHTML('beforeend', `<div class="me" data-msg style="animation:fadein .25s"><div class="bubble"><div class="tx" data-text>${esc(text)}</div></div><div class="actions">${ib('copy','data-copy','Копировать')}${ib('pen','','Редактировать')}</div></div>`);
+  c.insertAdjacentHTML('beforeend', `<div class="me" data-msg style="animation:fadein .25s"><div class="bubble"><div class="tx" data-text>${esc(text)}</div></div><div class="actions">${ib('copy','data-copy','Копировать')}${ib('pen','','Редактировать')}${ib('download','data-more','Экспорт')}</div></div>`);
   c.insertAdjacentHTML('beforeend', `<div class="ai" data-msg style="animation:fadein .25s"><span class="ava think">${I.star}</span><div class="body"><span class="live"><span class="d"></span><span class="shimmer">Думаю…</span></span></div></div>`);
   const ai = c.lastElementChild, body = $('.body', ai), ava = $('.ava', ai);
   const near = () => sc.scrollHeight - sc.scrollTop - sc.clientHeight < 140;
