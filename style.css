@@ -577,18 +577,19 @@ body{overflow:hidden}
 
 /* Варианты фона из карты продукта. */
 .bar-controls .seg button:focus-visible{outline:2px solid #fff;outline-offset:2px}
-.answer-intro{display:contents}
+.answer-section{display:contents}
+.answer-list{display:grid;gap:8px;padding-inline-start:1.4em}
 
 .after[data-background="current"] .body{gap:8px}
-.after[data-background="current"] .body > :is(.answer-intro,p[data-text],.block){
+.after[data-background="current"] .body > :is(.answer-section,p[data-text],.block){
   background:var(--surface);
   border-radius:20px;
 }
-.after[data-background="current"] .answer-intro{
+.after[data-background="current"] .answer-section{
   display:grid;
   gap:8px;
 }
-.after[data-background="current"] .body > :is(.answer-intro,p[data-text]){
+.after[data-background="current"] .body > :is(.answer-section,p[data-text]){
   padding:12px;
 }
 .after[data-background="current"] .body > .block{

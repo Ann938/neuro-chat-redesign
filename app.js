@@ -94,15 +94,24 @@ const chat = () => `<div class="app after" data-background="${st.background}">${
       <button class="think-t anchor" data-think><span>Работа заняла 14 с</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l5 5-5 5"/></svg></button>
       <div class="timeline"><div><b>Поиск в интернете</b>Нашла 12 рецептов на pikabu.ru и eda.ru</div><div><b>Мышление</b><span class="tl-d">Сравниваю рецепты по времени готовки, сложности и ингредиентам, отбрасываю те, где нужна духовка, и проверяю, что всё готовится меньше чем за полтора часа — так в ответ попадут только быстрые десерты.</span><span class="tl-more" data-tlmore>ещё</span></div><div><b>Поиск по Пикабу</b>Смотрю посты с рейтингом выше 500</div><div><b>Мышление</b>Отбираю три самых быстрых</div><div><b>Составляю таблицу</b></div><div class="more">Показать ещё 10</div></div>
       ${srcTopHTML()}
-      <div class="answer-intro">
+      <div class="answer-section">
         <p data-text>Вот три десерта на выходные — все готовятся меньше чем за полтора часа. Если нужно быстрее, берите блины: их можно сделать за 30 минут. ${citeChip([1,2,3])}</p>
         <h3>Что приготовить</h3>
       </div>
       <div class="block anchor" data-table>
         <div class="block-h"><span>Таблица ${citeChip([3,4,5])}</span>${ib('copy','data-copy-block','Копировать таблицу')}${ib('download','data-dl','Скачать .xlsx')}${ib('full','data-full','На весь экран')}</div>
-        <div class="tscroll"><table><tr><th>Десерт</th><th>Время</th><th>Ингредиенты</th><th>Сложность</th></tr><tr><td>Классические блины</td><td>30 мин</td><td>Мука, яйца, молоко, сахар</td><td>легко</td></tr><tr><td>Шоколадный кекс</td><td>45 мин</td><td>Яблоки, корица, слоёное тесто</td><td>сложно</td></tr><tr><td>Яблочный пирог</td><td>1 ч 15 мин</td><td>Яблоки, корица, слоёное тесто</td><td>сложно</td></tr></table><div class="tshadow"></div></div>
+        <div class="tscroll"><table><tr><th>Десерт</th><th>Время</th><th>Ингредиенты</th><th>Сложность</th></tr><tr><td>Классические блины</td><td>30 мин</td><td>Мука, яйца, молоко, сахар</td><td>легко</td></tr><tr><td>Шоколадный кекс</td><td>45 мин</td><td>Мука, какао, яйца, сахар</td><td>средне</td></tr><tr><td>Яблочный пирог</td><td>1 ч 15 мин</td><td>Яблоки, корица, слоёное тесто</td><td>сложно</td></tr></table><div class="tshadow"></div></div>
       </div>
       <p data-text>Главное — дать тесту для блинов постоять 15–20 минут: клейковина набухнет, и блины не будут рваться. ${citeChip([1])}</p>
+      <div class="answer-section">
+        <h3 data-text>Блины на двоих</h3>
+        <p data-text>Возьмите 1 яйцо, 250 мл молока, 100 г муки, 1 ст. л. сахара, щепотку соли и 1 ст. л. растительного масла. Из этой порции получится примерно 6–8 тонких блинов.</p>
+        <ol class="answer-list" data-text>
+          <li><strong>Замесите тесто.</strong> Взбейте яйцо с сахаром и солью. Влейте половину молока, всыпьте муку и перемешайте. Добавьте остальное молоко и масло.</li>
+          <li><strong>Дайте тесту постоять.</strong> За это время подготовьте начинку: нарежьте яблоко и смешайте его с корицей.</li>
+          <li><strong>Пожарьте на горячей сковороде.</strong> Наливайте тесто тонким слоем и переворачивайте блин, когда края начнут отходить от сковороды.</li>
+        </ol>
+      </div>
       <div class="block"><div class="block-h"><span>css</span>${ib('copy','data-copy-block','Копировать код')}</div><pre>display: flex;
 padding: var(--table-vertical, 12px);
 align-items: flex-start;
@@ -110,6 +119,17 @@ gap: var(--s-gap-elementsExtra, 12px);</pre></div>
       <div class="media"><img src="img/giraffe.jpg" alt="Жирафы в саванне"><span class="play">${I.play}</span></div>
       <button class="srcpill anchor" data-src="-1"><span class="stk"><i style="background:#2BB673"></i><i style="background:#FF6B00"></i><i style="background:#E5594C"></i></span><span class="srcpill-t">12 источников</span><span class="srcpill-c">▾</span></button>
       <div class="anchor">${actionsAI()}</div>
+    </div>
+  </div>
+  <div class="me" data-msg>
+    <div class="bubble"><div class="tx" data-text>А если дома нет молока?</div></div>
+    <div class="actions">${ib('copy','data-copy','Копировать')}${ib('pen','','Редактировать')}${ib('download','data-more','Экспорт')}</div>
+  </div>
+  <div class="ai" data-msg>
+    <div class="body">
+      <p data-text>Замените 250 мл молока таким же количеством воды или несладкого овсяного напитка. С водой блины получатся чуть менее румяными.</p>
+      <p data-text>Начните с одного блина. Если тесто плохо растекается, добавьте столовую ложку воды. Если блин рвётся при переворачивании, подождите, пока края подсохнут.</p>
+      ${actionsAI()}
     </div>
   </div>
   <div class="me" data-msg>
