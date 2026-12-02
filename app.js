@@ -106,7 +106,7 @@ const after = () => `<div class="app after">${side()}<div class="main">${topbar(
   <div class="ai" data-msg>
     <span class="ava">${I.star}</span>
     <div class="body">
-      <button class="think-t anchor" data-think>${pin(2)}<span>Думала 14 с · 15 шагов</span>${I.down}</button>
+      <button class="think-t anchor" data-think>${pin(2)}<span>Работа заняла 14 с</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l5 5-5 5"/></svg></button>
       <div class="timeline"><div><b>Поиск в интернете</b>Нашла 12 рецептов на pikabu.ru и eda.ru</div><div><b>Мышление</b><span class="tl-d">Сравниваю рецепты по времени готовки, сложности и ингредиентам, отбрасываю те, где нужна духовка, и проверяю, что всё готовится меньше чем за полтора часа — так в ответ попадут только быстрые десерты.</span><span class="tl-more" data-tlmore>ещё</span></div><div><b>Поиск по Пикабу</b>Смотрю посты с рейтингом выше 500</div><div><b>Мышление</b>Отбираю три самых быстрых</div><div><b>Составляю таблицу</b></div><div class="more">Показать ещё 10</div></div>
       ${srcTopHTML()}<p class="anchor" data-text>${pin(3)}Вот три десерта на выходные — все готовятся меньше чем за полтора часа. Если нужно быстрее, берите блины: их можно сделать за 30 минут. ${citeChip([1,2,3])}</p>
       <h3>Что приготовить</h3>
@@ -422,7 +422,7 @@ async function send(d, text){
   const wait = ms => new Promise(r => setTimeout(r, ms));
   for (const step of ['Ищу на Пикабу…','Читаю 6 постов…','Сверяю факты…']) { if (d._stop) break; $('.shimmer', body).textContent = step; await wait(800); }
   const t0 = 3;
-  body.innerHTML = `<button class="think-t" data-think><span>Думала ${t0} с · 4 шага</span>${I.down}</button><div class="timeline"><div><b>Поиск по Пикабу</b>Нашла 6 постов по теме</div><div><b>Чтение</b>Выделяю главное</div><div><b>Проверка</b>Сверяю факты</div><div><b>Ответ</b></div></div><p data-text></p>`;
+  body.innerHTML = `<button class="think-t" data-think><span>Работа заняла ${t0} с</span><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5l5 5-5 5"/></svg></button><div class="timeline"><div><b>Поиск по Пикабу</b>Нашла 6 постов по теме</div><div><b>Чтение</b>Выделяю главное</div><div><b>Проверка</b>Сверяю факты</div><div><b>Ответ</b></div></div><p data-text></p>`;
   ava.className = 'ava write';
   const p = $('p', body); const words = ANSWERS[Math.floor(Math.random()*ANSWERS.length)].split(' ');
   const cur = document.createElement('span'); cur.className='cursor'; cur.innerHTML = I.star; p.appendChild(cur);

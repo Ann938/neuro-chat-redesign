@@ -650,3 +650,10 @@ body{overflow:hidden}
 .timeline .tl-d{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .timeline .open .tl-d{display:block}
 .timeline .tl-more{color:var(--accent);font-weight:500;cursor:pointer;font-size:13px}
+/* как в ChatGPT: спокойная серая строка «Работа заняла 14 с ›», без аватара у ответа */
+.after .ai > .ava{display:none}
+.after .ai{gap:0}
+.think-t{color:var(--cite-tx);font-weight:400;font-size:15px;gap:4px}
+.think-t:hover{color:var(--cite-tx-h)}
+.think-t svg{width:16px;height:16px;transition:transform .2s}
+.think-t.open svg{transform:rotate(90deg)}
